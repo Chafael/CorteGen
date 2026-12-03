@@ -13,14 +13,15 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Se abre en el navegador. Está pensada para alguien que nunca la ha usado y sigue un recorrido de cuatro pasos, más una página para el maestro:
+Se abre en el navegador y sigue lo que pasa en un taller: llega un cliente, se le cotiza, acepta y se cortan sus piezas. Arriba hay cinco secciones:
 
-1. Datos: aquí se llenan los datos, en tres partes. A, lo que piden los clientes. B, lo que tiene el taller (barras que se pueden comprar, retazos guardados y calidades de aluminio; es la base de conocimiento). C, cómo trabaja la máquina (lo que se come el disco, tiempos y costo por hora). Ya viene un ejemplo lleno y se puede inventar un pedido al azar.
-2. Calcular: explica en palabras qué decide el programa para cada pieza y qué busca, tiene los ajustes del algoritmo (opcionales) y el botón «Calcular el mejor plan». Al terminar muestra la gráfica de cómo fue mejorando la calificación ronda por ronda.
-3. Resultados: una frase que dice qué plan conviene y cuánto mejora a la forma sencilla de cortar, cinco tarjetas (material, sobrantes, tiempo de máquina, ganancia y calificación) y las tres opciones, cada una con su dibujo, hoja de corte, cuentas del pedido, revisión, detalle por barra y movimientos de la máquina. Después la comparación de las tres opciones con la forma sencilla y las descargas.
-4. Taller: el corte en 3D, la carrera contra la forma sencilla y la animación de un solo plan.
+1. Nuevo pedido: se escribe el cliente y las piezas que quiere (tipo de perfil, medida, cuántas, calidad y precio por pieza). La calidad se elige con su explicación: Estándar (6063-T5) para ventanas y canceles, Reforzado (6061-T6) para estructuras. Se puede llenar al azar. Al presionar «Cotizar» el algoritmo genético busca cómo cortar y muestra el precio para el cliente, cuántas barras se usan (nuevas y retazos), cuánto cuesta el material y la máquina, la ganancia, el tiempo, los sobrantes que se le entregan al cliente y la comparación contra la forma sencilla de cortar. Se puede elegir entre tres formas de cortar. «Aceptar pedido» lo guarda y descuenta del almacén los retazos que usa.
+2. Pedidos: cada pedido aceptado con sus cortes dibujados e instrucciones para quien corta, la vista 3D con «Reproducir», la carrera contra la forma sencilla, las cuentas, la opción de agregar piezas y «Cómo se calculó» (gráfica de evolución, comparación de las tres opciones y datos técnicos).
+3. Almacén: la base de conocimiento en tarjetas. Barras nuevas con su largo y precio, retazos guardados con cuántos quedan y calidades de aluminio con su uso y resistencia. Se puede editar.
+4. Configuración: datos de la máquina de corte (lo que se come el disco, tiempos y costo por hora), precio sugerido por metro y ajustes del algoritmo.
+5. Acerca del proyecto: el problema, cómo se resuelve, variables de decisión, qué se optimiza, reglas, base de conocimiento, estructuras de datos, salidas y, como opción, los 10 casos de rendimiento.
 
-Para el maestro: el problema, las variables de decisión, la base de conocimiento, qué se optimiza (C, F, T y la calificación A, en versión corta), las reglas, las estructuras de datos, las salidas y los 10 casos de rendimiento.
+Agregar piezas a un pedido ya aceptado sigue la regla del taller que nos indicaron: si la pieza cabe en uno de los sobrantes del cliente, solo se cobra la pieza; si no cabe, hay que comprar otra barra y se cobra la barra completa. Nunca se baja de calidad. La lógica está en `cortegen/pedido.py` y la prueban `tests/test_pedido.py`.
 
 En la pantalla se habla como en el taller («forma sencilla», «calificación», «sobrantes») y el nombre técnico aparece al lado o en la ayuda de cada dato (First Fit Decreasing, aptitud A).
 
@@ -56,6 +57,7 @@ CorteGen/
     taller.py               línea de tiempo del Taller en vivo
     web/taller.html         animación del Taller en vivo (HTML y JavaScript, sin internet)
     taller3d.py             datos del Taller 3D
+    pedido.py               calidades en palabras, sobrantes del cliente y piezas agregadas después de aceptar
     web/taller3d.html       Taller 3D: barra, línea de corte, disco y carriles por cliente (Three.js)
   datos/escenarios.json     escenarios de demostración
   docs/MODELO.md            ecuaciones, rangos y estructuras de datos
@@ -66,7 +68,7 @@ CorteGen/
   docs/PREGUNTAS_DEFENSA.md preguntas que puede hacer el profesor y cómo responderlas
   experimentos/             protocolo de evaluación
   resultados/               salida del protocolo (CSV y JSON)
-  tests/                    pruebas automáticas (85)
+  tests/                    pruebas automáticas (89)
 ```
 
 ## El modelo en corto
@@ -90,7 +92,7 @@ Función de aptitud: `A = 1/(1 + C/C_ref) * 1/(1 + F/F_ref) * 1/(1 + T/T_ref)`. 
 
 Restricciones: cada pieza sale exactamente una vez; de una barra de su mismo perfil; de su aleación o de una mejor, nunca de una peor; sin pasarse de la longitud de la barra contando los milímetros de cada corte; y sin usar más retazos de los que hay.
 
-Las ecuaciones completas, los rangos de cada variable y las estructuras de datos están en `docs/MODELO.md`; la página «Para el maestro» de la interfaz trae la versión corta.
+Las ecuaciones completas, los rangos de cada variable y las estructuras de datos están en `docs/MODELO.md`; la sección «Acerca del proyecto» de la interfaz trae la versión corta.
 
 ## Decisiones y por qué las tomamos
 
@@ -132,7 +134,7 @@ Al crecer el pedido aparece la diferencia. Con 40 y 80 piezas la búsqueda aleat
 
 ## Casos de rendimiento
 
-La página «Para el maestro» ejecuta 10 casos con semillas fijas y la configuración por defecto. Tardan alrededor de un minuto y `tests/test_rendimiento.py` comprueba que se cumplan.
+La sección «Acerca del proyecto» ejecuta, como opción, 10 casos con semillas fijas y la configuración por defecto. Tardan alrededor de un minuto y `tests/test_rendimiento.py` comprueba que se cumplan.
 
 Casos principales:
 
@@ -160,7 +162,7 @@ Para el corte en 3D buscamos algo ya hecho que se pudiera consumir. No lo encont
 
 El diseño sale del skill UI UX Pro Max. Para un tablero con muchos datos recomendó el estilo Data-Dense Dashboard: indicadores en fila, tarjetas compactas y cifras en Fira Code para que los números se comparen en columna. Su paleta por defecto era azul con ámbar, pero la cambiamos por la gris pizarra del mismo skill, porque el gris no compite con los colores de los clientes y de las piezas, que son los que importan al leer un corte. La decisión y los colores exactos están en `design-system/cortegen/pages/interfaz.md`.
 
-Después de leer los requerimientos otra vez, dejamos la interfaz para quien no sabe del tema: un recorrido de cuatro pasos (Datos, Calcular, Resultados, Taller), letra base de 17 px, títulos en Fira Sans y recuadros que dicen qué hay en cada paso y qué hacer. Quitamos lo que no se pidió y solo confundía: el paso a paso del cromosoma, la demostración de cruce y mutación, las gráficas de la población, la comparación con búsqueda aleatoria y frente exacto, y los 27 casos límite. Lo técnico que sí se pidió (variables, fórmulas, estructuras de datos) quedó en una página corta para el maestro.
+Después de leer los requerimientos otra vez, organizamos la interfaz alrededor del pedido (capturar, cotizar, aceptar y revisar), con letra base de 17 px, títulos en Fira Sans y recuadros que dicen qué hacer. Quitamos lo que no se pidió y solo confundía: el paso a paso del cromosoma, la demostración de cruce y mutación, las gráficas de la población, la comparación con búsqueda aleatoria y frente exacto, los 27 casos límite, los escenarios de ejemplo y la animación de un solo plan. Lo técnico que sí se pidió (variables, fórmulas, estructuras de datos) quedó en «Acerca del proyecto».
 
 También seguimos sus reglas de accesibilidad: contraste mínimo de 4.5:1, anillo de foco visible al navegar con teclado, transiciones de menos de 300 ms y, si el sistema tiene activado "reducir movimiento", el disco del taller deja de girar y no suelta chispas.
 

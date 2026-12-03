@@ -1,6 +1,6 @@
 # Modelo de CorteGen
 
-Ecuaciones, rangos de valores y estructuras de datos. La página «Para el maestro» de la interfaz muestra la versión corta.
+Ecuaciones, rangos de valores y estructuras de datos. La sección «Acerca del proyecto» de la interfaz muestra la versión corta.
 
 ## Base de conocimiento
 

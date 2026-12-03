@@ -14,6 +14,8 @@
   .cabecera { padding: 8px 10px; background: var(--primario-osc); color: #fff; border-radius: 10px 10px 0 0; }
   .cabecera b { font-size: 17px; margin-right: auto; }
   .cabecera select { max-width: 420px; }
+  #reproducir { background: #FFFFFF; color: #0F172A; font-weight: 700; min-width: 130px; border-color: #FFFFFF; }
+  #reproducir:hover { background: #E2E8F0; }
   button, select, input[type=number] { font: inherit; border: 1px solid var(--borde); background: #F8FAFC; color: var(--texto);
     border-radius: 8px; padding: 6px 12px; min-height: 36px; cursor: pointer;
     transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
@@ -73,7 +75,7 @@
   <label for="barra" style="color:#CBD5E1">Barra</label>
   <select id="barra"></select>
   <button id="reiniciar">Reiniciar barra</button>
-  <button id="reproducir">Cortar todo el plan</button>
+  <button id="reproducir">Reproducir</button>
 </div>
 <div class="escena" id="escena">
   <div class="vista"><button id="vista" aria-pressed="false">Ver de cerca</button></div>
@@ -264,7 +266,7 @@ selBarra.onchange = () => abrirBarra(Number(selBarra.value));
 $("otra").onclick = () => abrirBarra(Math.min(actual + 1, DATOS.barras.length - 1));
 $("reiniciar").onclick = () => { reproduciendo = false; estados[actual] = estadoNuevo(actual); abrirBarra(actual); botonReproducir(); };
 
-function botonReproducir() { $("reproducir").textContent = reproduciendo ? "Detener" : "Cortar todo el plan"; }
+function botonReproducir() { $("reproducir").textContent = reproduciendo ? "Detener" : "Reproducir"; }
 $("reproducir").onclick = async () => {
   if (reproduciendo) { reproduciendo = false; botonReproducir(); return; }
   reproduciendo = true; botonReproducir();

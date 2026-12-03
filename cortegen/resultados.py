@@ -244,6 +244,11 @@ def csv_hoja_de_corte(tres: list[dict]) -> str:
     return _csv(filas)
 
 
+def csv_plan(plan: Plan) -> str:
+    """Hoja de corte de un solo plan."""
+    return _csv(hoja_de_corte(plan))
+
+
 def csv_resultados(problema: Problema, tres: list[dict]) -> str:
     filas = []
     for n, e in enumerate(tres, start=1):

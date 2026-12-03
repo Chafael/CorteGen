@@ -14,7 +14,7 @@ Repartir piezas en barras es un problema de corte de material en una dimensión,
 Para tener contra qué comparar. En pedidos chicos sabemos cuál es la respuesta correcta y podemos decir si el algoritmo genético la encontró. Además está comprobado con un segundo método independiente (enumerar todas las particiones) en `tests/test_referencias.py`.
 
 **¿Por qué no usar la regla sencilla de mayor a menor (First Fit Decreasing)?**
-Porque da un solo plan y no mira el tiempo ni los sobrantes. La dejamos como referencia. En el escenario del taller FFD cuesta $2,700, deja 9 sobrantes y tarda 730 s; el algoritmo genético encontró $2,500 de costo, 6 sobrantes y 540 s como mejores valores, y superó a FFD en las 10 semillas. Se ve en el paso 3 (Resultados), en las tarjetas y en la comparación lado a lado.
+Porque da un solo plan y no mira el tiempo ni los sobrantes. La dejamos como referencia. En el escenario del taller FFD cuesta $2,700, deja 9 sobrantes y tarda 730 s; el algoritmo genético encontró $2,500 de costo, 6 sobrantes y 540 s como mejores valores, y superó a FFD en las 10 semillas. Se ve en cada cotización y en la carrera de cada pedido.
 
 ## Sobre las variables de decisión
 
@@ -129,7 +129,7 @@ Lo comparamos con probar planes al azar usando el mismo decodificador y el mismo
 Puede pasar en una corrida. Con la semilla 42 en el escenario del taller, la búsqueda aleatoria encontró un plan de $2,500, 7 sobrantes y 630 s, que supera al de $2,500, 8 sobrantes y 660 s del algoritmo genético. Pero el plan recomendado del algoritmo (aptitud 0.1698) es mejor que todos los de la aleatoria (máximo 0.1601), y en 10 semillas la mediana de cobertura es 100 % a favor del algoritmo y 0 % al revés. Por eso reportamos 10 semillas y no una sola corrida.
 
 **¿Cómo demuestran que el sistema rinde bien y no fue una corrida con suerte?**
-La página «Para el maestro» tiene 3 casos principales y 7 que los respaldan. Por ejemplo, el pedido de 80 piezas gana al método sencillo en los tres objetivos (P1), y eso se repite con 5 semillas distintas (R1), no lo logra probar al azar con el mismo esfuerzo (R2) y mejora conforme avanzan las rondas (R3). Los 10 casos se ejecutan en el momento, delante del profesor.
+La sección «Acerca del proyecto» tiene, como opción, 3 casos principales y 7 que los respaldan. Por ejemplo, el pedido de 80 piezas gana al método sencillo en los tres objetivos (P1), y eso se repite con 5 semillas distintas (R1), no lo logra probar al azar con el mismo esfuerzo (R2) y mejora conforme avanzan las rondas (R3). Los 10 casos se ejecutan en el momento, delante del profesor.
 
 **¿Los retazos de verdad ayudan o solo complican el modelo?**
 Ayudan. El mismo pedido del taller cuesta $3,620 sin retazos y $2,500 con ellos (caso R4). Y el ahorro no viene de romper reglas: de 1,000 planes armados al azar, los 1,000 respetan la calidad y las existencias (caso R5).
@@ -141,7 +141,7 @@ Ahí no hay ventaja: con 3 a 9 piezas la búsqueda aleatoria encuentra práctica
 Con 80 piezas FFD cuesta $10,000, deja 25 sobrantes y tarda 2,450 s. Los mejores valores del algoritmo genético fueron $9,600 (mediana; $9,400 en la mejor semilla), entre 14 y 17 sobrantes según la semilla y 2,300 s de mediana.
 
 **¿Qué ganancia deja el pedido?**
-El paso 3 (Resultados) tiene el informe en «Cuentas del pedido»: ingreso por cliente, gasto en material, gasto en maquinaria (tiempo por tarifa) y utilidad. En el escenario del taller el plan recomendado deja $423.33 de utilidad contra $409.17 del plan FFD, y la gráfica compara los tres planes con FFD.
+La cotización y la pestaña «Cuentas» de cada pedido tienen el informe: ingreso por cliente, gasto en material, gasto en maquinaria (tiempo por tarifa) y utilidad. En el escenario del taller el plan recomendado deja $423.33 de utilidad contra $409.17 del plan FFD, y la gráfica compara los tres planes con FFD.
 
 **¿Qué pasa si meto una pieza que no cabe, un perfil que no existe o una aleación que no se vende?**
 Las entradas inválidas se rechazan con un mensaje que dice qué renglón está mal, y las pruebas automáticas (`tests/test_modelo_y_cortes.py`) revisan esos casos: calidad que sube y nunca baja, retazos que se acaban, pérdida de 0 mm y medidas que no caben.
@@ -162,6 +162,12 @@ Para ver el corte como se hace en la mesa. Uno mueve la línea roja sobre la bar
 
 **¿Por qué no usaron una herramienta 3D ya hecha?**
 La buscamos. Los programas de corte que tienen API devuelven su propio plan y un diagrama plano, y los visores 3D para Streamlit solo muestran un modelo fijo, sin línea de corte. Usamos Three.js, que es la biblioteca 3D más usada en el navegador, y armamos la escena con los datos de nuestro plan.
+
+**¿Qué pasa si el cliente pide otra pieza después de aceptar?**
+En el pedido, «Agregar piezas» busca primero un sobrante del cliente donde quepa (el más chico que sirva, para no desperdiciar los grandes). Si cabe, solo se cobra la pieza. Si no cabe en ninguno, se compra la barra compatible más barata y se cobra completa, porque así se vende en el taller; lo que sobre de esa barra también es del cliente y sirve para las siguientes piezas. Nunca se baja de calidad.
+
+**¿Por qué los sobrantes se le entregan al cliente?**
+Porque el cliente paga las barras que se usan en su pedido. Los retazos del almacén que usa el pedido sí se descuentan del almacén al aceptarlo.
 
 ## Qué no hace
 

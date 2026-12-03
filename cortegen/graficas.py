@@ -45,27 +45,34 @@ def colores_por_cliente(clientes: list[str]) -> dict[str, str]:
 
 
 def figura_plan(plan: Plan, perdida_corte_mm: int, clientes: list[str],
-                longitud_max: int | None = None, compacta: bool = False) -> go.Figure:
-    """Barras segmentadas: piezas (color por cliente), pérdida por corte y sobrante de cada barra.
+                longitud_max: int | None = None, compacta: bool = False, por_medida: bool = False) -> go.Figure:
+    """Barras segmentadas: piezas, pérdida por corte y sobrante de cada barra.
 
-    `longitud_max` fija el eje para comparar varios planes con la misma escala.
+    El color de cada pieza es su cliente o, con `por_medida`, su medida (útil cuando el pedido es de un solo
+    cliente). `longitud_max` fija el eje para comparar varios planes con la misma escala.
     `compacta` pone la leyenda abajo, para gráficas angostas en columnas.
     """
-    colores = colores_por_cliente(clientes)
-    nombres = {c: (c if colores[c] != OTROS else "Otros clientes") for c in clientes}
-    # Un grupo por cliente en el orden del pedido, para que la leyenda siga ese orden.
+    if por_medida:
+        grupos = [f"{m} mm" for m in sorted({p.longitud_mm for b in plan.barras for p in b.piezas}, reverse=True)]
+        grupo_de = lambda pieza: f"{pieza.longitud_mm} mm"  # noqa: E731
+    else:
+        grupos = list(clientes)
+        grupo_de = lambda pieza: pieza.cliente  # noqa: E731
+    colores = colores_por_cliente(grupos)
+    nombres = {g: (g if colores[g] != OTROS else "Otras") for g in grupos}
+    # Un grupo por cliente (o medida) en orden, para que la leyenda siga ese orden.
     piezas: dict[str, dict] = {
-        nombres[c]: dict(x=[], base=[], y=[], text=[], hover=[], color=colores[c]) for c in clientes
+        nombres[g]: dict(x=[], base=[], y=[], text=[], hover=[], color=colores[g]) for g in grupos
     }
     cortes = dict(x=[], base=[], y=[])
     sobrantes = dict(x=[], base=[], y=[], text=[], hover=[])
     etiquetas = []
     for b in plan.barras:
-        etiqueta = b.etiqueta + (" (inventario)" if b.fuente.es_inventario else "")
+        etiqueta = b.etiqueta + (" (retazo)" if b.fuente.es_inventario else "")
         etiquetas.append(etiqueta)
         posicion = 0
         for numero, p in enumerate(b.piezas, start=1):
-            grupo = piezas[nombres[p.cliente]]
+            grupo = piezas[nombres[grupo_de(p)]]
             grupo["x"].append(p.longitud_mm)
             grupo["base"].append(posicion)
             grupo["y"].append(etiqueta)
@@ -105,7 +112,7 @@ def figura_plan(plan: Plan, perdida_corte_mm: int, clientes: list[str],
         marker=dict(color=TINTA),
     )
     fig.add_bar(
-        name="Sobrante disponible", orientation="h", x=sobrantes["x"], base=sobrantes["base"],
+        name="Sobrante", orientation="h", x=sobrantes["x"], base=sobrantes["base"],
         y=sobrantes["y"], text=sobrantes["text"], textposition="inside", insidetextanchor="middle",
         textfont=dict(color=TINTA), hovertext=sobrantes["hover"], hoverinfo="text",
         marker=dict(color=SOBRANTE, line=dict(color="white", width=1)),
