@@ -1,0 +1,402 @@
+{
+  "nota": "Escenarios de demostración con valores didácticos. Los frentes exactos de los escenarios chicos están comprobados en tests/test_referencias.py.",
+  "parametros": {
+    "perdida_por_corte_mm": 3,
+    "tiempo_carga_s": 30,
+    "tiempo_corte_s": 10,
+    "tiempo_ajuste_s": 20,
+    "tarifa_maquina_mxn_h": 300
+  },
+  "escenarios": [
+    {
+      "nombre": "Taller con dos clientes (20 piezas)",
+      "descripcion": "Dos clientes, dos perfiles y dos aleaciones, con retazos en inventario. Es el escenario completo.",
+      "materiales": [
+        {
+          "aleacion": "6063-T5",
+          "nivel": 1
+        },
+        {
+          "aleacion": "6061-T6",
+          "nivel": 2
+        }
+      ],
+      "catalogo": [
+        {
+          "id": "T4-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 4000,
+          "precio_mxn": 400
+        },
+        {
+          "id": "T6-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 6000,
+          "precio_mxn": 600
+        },
+        {
+          "id": "T6-61",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6061-T6",
+          "longitud_mm": 6000,
+          "precio_mxn": 840
+        },
+        {
+          "id": "A6-63",
+          "perfil": "Ángulo 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 6000,
+          "precio_mxn": 480
+        },
+        {
+          "id": "A6-61",
+          "perfil": "Ángulo 1 in",
+          "aleacion": "6061-T6",
+          "longitud_mm": 6000,
+          "precio_mxn": 660
+        }
+      ],
+      "inventario": [
+        {
+          "id": "R1",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6061-T6",
+          "longitud_mm": 2500,
+          "cantidad": 1
+        },
+        {
+          "id": "R2",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 1500,
+          "cantidad": 2
+        },
+        {
+          "id": "R3",
+          "perfil": "Ángulo 1 in",
+          "aleacion": "6061-T6",
+          "longitud_mm": 1800,
+          "cantidad": 1
+        }
+      ],
+      "pedido": [
+        {
+          "cliente": "Cancelería del Valle",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 1450,
+          "cantidad": 6,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 180
+        },
+        {
+          "cliente": "Cancelería del Valle",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 980,
+          "cantidad": 4,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 120
+        },
+        {
+          "cliente": "Herrería San José",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 2100,
+          "cantidad": 3,
+          "aleacion_minima": "6061-T6",
+          "precio_venta_mxn": 320
+        },
+        {
+          "cliente": "Herrería San José",
+          "perfil": "Ángulo 1 in",
+          "longitud_mm": 760,
+          "cantidad": 5,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 70
+        },
+        {
+          "cliente": "Herrería San José",
+          "perfil": "Ángulo 1 in",
+          "longitud_mm": 1200,
+          "cantidad": 2,
+          "aleacion_minima": "6061-T6",
+          "precio_venta_mxn": 150
+        }
+      ]
+    },
+    {
+      "nombre": "El retazo de mejor aleación (3 piezas)",
+      "descripcion": "Una pieza de 6063 puede salir de material 6061 (subir de calidad), pero la de 6061 no puede salir del retazo de 6063 aunque quepa (no se baja de calidad).",
+      "materiales": [
+        {
+          "aleacion": "6063-T5",
+          "nivel": 1
+        },
+        {
+          "aleacion": "6061-T6",
+          "nivel": 2
+        }
+      ],
+      "catalogo": [
+        {
+          "id": "T4-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 4000,
+          "precio_mxn": 400
+        },
+        {
+          "id": "T6-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 6000,
+          "precio_mxn": 600
+        },
+        {
+          "id": "T6-61",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6061-T6",
+          "longitud_mm": 6000,
+          "precio_mxn": 840
+        }
+      ],
+      "inventario": [
+        {
+          "id": "R1",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6061-T6",
+          "longitud_mm": 3000,
+          "cantidad": 1
+        },
+        {
+          "id": "R2",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 2500,
+          "cantidad": 1
+        }
+      ],
+      "pedido": [
+        {
+          "cliente": "Cancelería del Valle",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 1400,
+          "cantidad": 2,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 170
+        },
+        {
+          "cliente": "Herrería San José",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 2000,
+          "cantidad": 1,
+          "aleacion_minima": "6061-T6",
+          "precio_venta_mxn": 300
+        }
+      ]
+    },
+    {
+      "nombre": "Costo contra tiempo (8 piezas)",
+      "descripcion": "Un perfil, una aleación y sin inventario. Tres planes que no se superan entre sí.",
+      "materiales": [
+        {
+          "aleacion": "6063-T5",
+          "nivel": 1
+        },
+        {
+          "aleacion": "6061-T6",
+          "nivel": 2
+        }
+      ],
+      "catalogo": [
+        {
+          "id": "T4-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 4000,
+          "precio_mxn": 400
+        },
+        {
+          "id": "T6-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 6000,
+          "precio_mxn": 600
+        }
+      ],
+      "inventario": [],
+      "pedido": [
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 2400,
+          "cantidad": 2,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 290
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 2000,
+          "cantidad": 2,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 240
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 1000,
+          "cantidad": 2,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 120
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 500,
+          "cantidad": 2,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 60
+        }
+      ]
+    },
+    {
+      "nombre": "Los sobrantes cambian el resultado (9 piezas)",
+      "descripcion": "Dos planes cuestan lo mismo; uno deja menos sobrantes y el otro tarda menos.",
+      "materiales": [
+        {
+          "aleacion": "6063-T5",
+          "nivel": 1
+        },
+        {
+          "aleacion": "6061-T6",
+          "nivel": 2
+        }
+      ],
+      "catalogo": [
+        {
+          "id": "T4-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 4000,
+          "precio_mxn": 400
+        },
+        {
+          "id": "T6-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 6000,
+          "precio_mxn": 600
+        }
+      ],
+      "inventario": [],
+      "pedido": [
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 3500,
+          "cantidad": 1,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 420
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 3300,
+          "cantidad": 1,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 400
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 3200,
+          "cantidad": 1,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 385
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 2800,
+          "cantidad": 1,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 340
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 1700,
+          "cantidad": 3,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 205
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 1600,
+          "cantidad": 1,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 195
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 1200,
+          "cantidad": 1,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 145
+        }
+      ]
+    },
+    {
+      "nombre": "Explicar el decodificador (4 piezas)",
+      "descripcion": "Pedido mínimo para seguir el paso a paso.",
+      "materiales": [
+        {
+          "aleacion": "6063-T5",
+          "nivel": 1
+        },
+        {
+          "aleacion": "6061-T6",
+          "nivel": 2
+        }
+      ],
+      "catalogo": [
+        {
+          "id": "T4-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 4000,
+          "precio_mxn": 400
+        },
+        {
+          "id": "T6-63",
+          "perfil": "Tubular 1 in",
+          "aleacion": "6063-T5",
+          "longitud_mm": 6000,
+          "precio_mxn": 600
+        }
+      ],
+      "inventario": [],
+      "pedido": [
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 1800,
+          "cantidad": 2,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 220
+        },
+        {
+          "cliente": "Cliente único",
+          "perfil": "Tubular 1 in",
+          "longitud_mm": 900,
+          "cantidad": 2,
+          "aleacion_minima": "6063-T5",
+          "precio_venta_mxn": 110
+        }
+      ]
+    }
+  ]
+}

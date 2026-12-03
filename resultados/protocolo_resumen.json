@@ -1,0 +1,1237 @@
+{
+  "configuracion": {
+    "poblacion": 50,
+    "generaciones": 200,
+    "semillas": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "metodos": [
+      "AG dominancia",
+      "AG aptitud",
+      "Aleatoria"
+    ]
+  },
+  "pedidos": [
+    {
+      "pedido": "Taller con dos clientes (20 piezas)",
+      "piezas": 20,
+      "ejecuciones_por_metodo": 10,
+      "FFD_C_F_T": [
+        2700.0,
+        9,
+        730.0
+      ],
+      "frente_exacto_C_F_T": null,
+      "cobertura": {
+        "AG dominancia sobre aleatoria": {
+          "mediana": 1.0,
+          "minimo": 0.0,
+          "maximo": 1.0
+        },
+        "Aleatoria sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG dominancia sobre AG aptitud": {
+          "mediana": 0.3333333333333333,
+          "minimo": 0.0,
+          "maximo": 0.5
+        },
+        "AG aptitud sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.3333333333333333
+        }
+      },
+      "operadores": {
+        "muestras": 500,
+        "mutaciones_que_cambian_el_plan": 0.344,
+        "barras_del_hijo_heredadas_de_los_padres": 0.4894784937284938
+      },
+      "AG dominancia": {
+        "mejor_aptitud": {
+          "mediana": 0.169767,
+          "minimo": 0.169767,
+          "maximo": 0.169767
+        },
+        "menor_C_mxn": {
+          "mediana": 2500.0,
+          "minimo": 2500.0,
+          "maximo": 2500.0
+        },
+        "menor_F": {
+          "mediana": 6.0,
+          "minimo": 6,
+          "maximo": 6
+        },
+        "menor_T_s": {
+          "mediana": 540.0,
+          "minimo": 540.0,
+          "maximo": 560.0
+        },
+        "no_dominados": {
+          "mediana": 3.0,
+          "minimo": 2,
+          "maximo": 3
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 1.6604999999999999,
+          "minimo": 1.435,
+          "maximo": 2.482
+        }
+      },
+      "AG aptitud": {
+        "mejor_aptitud": {
+          "mediana": 0.169767,
+          "minimo": 0.158364,
+          "maximo": 0.169767
+        },
+        "menor_C_mxn": {
+          "mediana": 2500.0,
+          "minimo": 2500.0,
+          "maximo": 2980.0
+        },
+        "menor_F": {
+          "mediana": 6.0,
+          "minimo": 6,
+          "maximo": 6
+        },
+        "menor_T_s": {
+          "mediana": 540.0,
+          "minimo": 540.0,
+          "maximo": 560.0
+        },
+        "no_dominados": {
+          "mediana": 3.0,
+          "minimo": 2,
+          "maximo": 3
+        },
+        "ejecuciones_que_superan_a_FFD": 9,
+        "tiempo_computo_s": {
+          "mediana": 1.2595,
+          "minimo": 1.198,
+          "maximo": 1.413
+        }
+      },
+      "Aleatoria": {
+        "mejor_aptitud": {
+          "mediana": 0.157655,
+          "minimo": 0.14898,
+          "maximo": 0.169767
+        },
+        "menor_C_mxn": {
+          "mediana": 2600.0,
+          "minimo": 2500.0,
+          "maximo": 2740.0
+        },
+        "menor_F": {
+          "mediana": 6.0,
+          "minimo": 6,
+          "maximo": 6
+        },
+        "menor_T_s": {
+          "mediana": 580.0,
+          "minimo": 560.0,
+          "maximo": 580.0
+        },
+        "no_dominados": {
+          "mediana": 4.0,
+          "minimo": 1,
+          "maximo": 6
+        },
+        "ejecuciones_que_superan_a_FFD": 8,
+        "tiempo_computo_s": {
+          "mediana": 1.17,
+          "minimo": 1.019,
+          "maximo": 1.562
+        }
+      }
+    },
+    {
+      "pedido": "El retazo de mejor aleación (3 piezas)",
+      "piezas": 3,
+      "ejecuciones_por_metodo": 10,
+      "FFD_C_F_T": [
+        400.0,
+        3,
+        180.0
+      ],
+      "frente_exacto_C_F_T": [
+        [
+          400.0,
+          2,
+          130.0
+        ],
+        [
+          840.0,
+          1,
+          100.0
+        ]
+      ],
+      "cobertura": {
+        "AG dominancia sobre aleatoria": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "Aleatoria sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG dominancia sobre AG aptitud": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG aptitud sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        }
+      },
+      "operadores": {
+        "muestras": 500,
+        "mutaciones_que_cambian_el_plan": 0.254,
+        "barras_del_hijo_heredadas_de_los_padres": 0.6760000000000002
+      },
+      "AG dominancia": {
+        "mejor_aptitud": {
+          "mediana": 0.174194,
+          "minimo": 0.174194,
+          "maximo": 0.174194
+        },
+        "menor_C_mxn": {
+          "mediana": 400.0,
+          "minimo": 400.0,
+          "maximo": 400.0
+        },
+        "menor_F": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "menor_T_s": {
+          "mediana": 100.0,
+          "minimo": 100.0,
+          "maximo": 100.0
+        },
+        "no_dominados": {
+          "mediana": 2.0,
+          "minimo": 2,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.7635000000000001,
+          "minimo": 0.743,
+          "maximo": 1.041
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 10
+      },
+      "AG aptitud": {
+        "mejor_aptitud": {
+          "mediana": 0.174194,
+          "minimo": 0.174194,
+          "maximo": 0.174194
+        },
+        "menor_C_mxn": {
+          "mediana": 400.0,
+          "minimo": 400.0,
+          "maximo": 400.0
+        },
+        "menor_F": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "menor_T_s": {
+          "mediana": 100.0,
+          "minimo": 100.0,
+          "maximo": 100.0
+        },
+        "no_dominados": {
+          "mediana": 2.0,
+          "minimo": 2,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.58,
+          "minimo": 0.551,
+          "maximo": 0.674
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 10
+      },
+      "Aleatoria": {
+        "mejor_aptitud": {
+          "mediana": 0.174194,
+          "minimo": 0.174194,
+          "maximo": 0.174194
+        },
+        "menor_C_mxn": {
+          "mediana": 400.0,
+          "minimo": 400.0,
+          "maximo": 400.0
+        },
+        "menor_F": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "menor_T_s": {
+          "mediana": 100.0,
+          "minimo": 100.0,
+          "maximo": 100.0
+        },
+        "no_dominados": {
+          "mediana": 2.0,
+          "minimo": 2,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.2525,
+          "minimo": 0.242,
+          "maximo": 0.293
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 10
+      }
+    },
+    {
+      "pedido": "Costo contra tiempo (8 piezas)",
+      "piezas": 8,
+      "ejecuciones_por_metodo": 10,
+      "FFD_C_F_T": [
+        1600.0,
+        4,
+        360.0
+      ],
+      "frente_exacto_C_F_T": [
+        [
+          1200.0,
+          2,
+          300.0
+        ],
+        [
+          1400.0,
+          3,
+          290.0
+        ],
+        [
+          1600.0,
+          3,
+          250.0
+        ]
+      ],
+      "cobertura": {
+        "AG dominancia sobre aleatoria": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "Aleatoria sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG dominancia sobre AG aptitud": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.3333333333333333
+        },
+        "AG aptitud sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        }
+      },
+      "operadores": {
+        "muestras": 500,
+        "mutaciones_que_cambian_el_plan": 0.272,
+        "barras_del_hijo_heredadas_de_los_padres": 0.3824666666666668
+      },
+      "AG dominancia": {
+        "mejor_aptitud": {
+          "mediana": 0.207792,
+          "minimo": 0.207792,
+          "maximo": 0.207792
+        },
+        "menor_C_mxn": {
+          "mediana": 1200.0,
+          "minimo": 1200.0,
+          "maximo": 1200.0
+        },
+        "menor_F": {
+          "mediana": 2.0,
+          "minimo": 2,
+          "maximo": 2
+        },
+        "menor_T_s": {
+          "mediana": 250.0,
+          "minimo": 250.0,
+          "maximo": 250.0
+        },
+        "no_dominados": {
+          "mediana": 3.0,
+          "minimo": 3,
+          "maximo": 3
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 1.1275,
+          "minimo": 0.939,
+          "maximo": 1.399
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 10
+      },
+      "AG aptitud": {
+        "mejor_aptitud": {
+          "mediana": 0.207792,
+          "minimo": 0.207792,
+          "maximo": 0.207792
+        },
+        "menor_C_mxn": {
+          "mediana": 1200.0,
+          "minimo": 1200.0,
+          "maximo": 1200.0
+        },
+        "menor_F": {
+          "mediana": 2.0,
+          "minimo": 2,
+          "maximo": 2
+        },
+        "menor_T_s": {
+          "mediana": 250.0,
+          "minimo": 250.0,
+          "maximo": 270.0
+        },
+        "no_dominados": {
+          "mediana": 3.0,
+          "minimo": 3,
+          "maximo": 3
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.7635000000000001,
+          "minimo": 0.692,
+          "maximo": 0.898
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 0.6666666666666666,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 7
+      },
+      "Aleatoria": {
+        "mejor_aptitud": {
+          "mediana": 0.207792,
+          "minimo": 0.207792,
+          "maximo": 0.207792
+        },
+        "menor_C_mxn": {
+          "mediana": 1200.0,
+          "minimo": 1200.0,
+          "maximo": 1200.0
+        },
+        "menor_F": {
+          "mediana": 2.0,
+          "minimo": 2,
+          "maximo": 2
+        },
+        "menor_T_s": {
+          "mediana": 250.0,
+          "minimo": 250.0,
+          "maximo": 250.0
+        },
+        "no_dominados": {
+          "mediana": 3.0,
+          "minimo": 3,
+          "maximo": 3
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.4505,
+          "minimo": 0.414,
+          "maximo": 0.607
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 10
+      }
+    },
+    {
+      "pedido": "Los sobrantes cambian el resultado (9 piezas)",
+      "piezas": 9,
+      "ejecuciones_por_metodo": 10,
+      "FFD_C_F_T": [
+        2800.0,
+        7,
+        460.0
+      ],
+      "frente_exacto_C_F_T": [
+        [
+          2400.0,
+          4,
+          390.0
+        ],
+        [
+          2400.0,
+          5,
+          380.0
+        ]
+      ],
+      "cobertura": {
+        "AG dominancia sobre aleatoria": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "Aleatoria sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG dominancia sobre AG aptitud": {
+          "mediana": 0.25,
+          "minimo": 0.0,
+          "maximo": 0.5
+        },
+        "AG aptitud sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        }
+      },
+      "operadores": {
+        "muestras": 500,
+        "mutaciones_que_cambian_el_plan": 0.254,
+        "barras_del_hijo_heredadas_de_los_padres": 0.6201214285714286
+      },
+      "AG dominancia": {
+        "mejor_aptitud": {
+          "mediana": 0.185438,
+          "minimo": 0.172009,
+          "maximo": 0.185438
+        },
+        "menor_C_mxn": {
+          "mediana": 2400.0,
+          "minimo": 2400.0,
+          "maximo": 2400.0
+        },
+        "menor_F": {
+          "mediana": 4.0,
+          "minimo": 4,
+          "maximo": 5
+        },
+        "menor_T_s": {
+          "mediana": 380.0,
+          "minimo": 380.0,
+          "maximo": 380.0
+        },
+        "no_dominados": {
+          "mediana": 2.0,
+          "minimo": 1,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.99,
+          "minimo": 0.888,
+          "maximo": 1.124
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 0.5,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 9
+      },
+      "AG aptitud": {
+        "mejor_aptitud": {
+          "mediana": 0.185438,
+          "minimo": 0.185438,
+          "maximo": 0.185438
+        },
+        "menor_C_mxn": {
+          "mediana": 2400.0,
+          "minimo": 2400.0,
+          "maximo": 2400.0
+        },
+        "menor_F": {
+          "mediana": 4.0,
+          "minimo": 4,
+          "maximo": 4
+        },
+        "menor_T_s": {
+          "mediana": 380.0,
+          "minimo": 380.0,
+          "maximo": 380.0
+        },
+        "no_dominados": {
+          "mediana": 2.0,
+          "minimo": 2,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.8105,
+          "minimo": 0.783,
+          "maximo": 0.877
+        },
+        "fraccion_del_exacto": {
+          "mediana": 0.75,
+          "minimo": 0.5,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 5
+      },
+      "Aleatoria": {
+        "mejor_aptitud": {
+          "mediana": 0.185438,
+          "minimo": 0.185438,
+          "maximo": 0.185438
+        },
+        "menor_C_mxn": {
+          "mediana": 2400.0,
+          "minimo": 2400.0,
+          "maximo": 2400.0
+        },
+        "menor_F": {
+          "mediana": 4.0,
+          "minimo": 4,
+          "maximo": 4
+        },
+        "menor_T_s": {
+          "mediana": 380.0,
+          "minimo": 380.0,
+          "maximo": 380.0
+        },
+        "no_dominados": {
+          "mediana": 2.0,
+          "minimo": 2,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.5475000000000001,
+          "minimo": 0.517,
+          "maximo": 0.829
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 10
+      }
+    },
+    {
+      "pedido": "Explicar el decodificador (4 piezas)",
+      "piezas": 4,
+      "ejecuciones_por_metodo": 10,
+      "FFD_C_F_T": [
+        800.0,
+        2,
+        140.0
+      ],
+      "frente_exacto_C_F_T": [
+        [
+          600.0,
+          1,
+          110.0
+        ]
+      ],
+      "cobertura": {
+        "AG dominancia sobre aleatoria": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "Aleatoria sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG dominancia sobre AG aptitud": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG aptitud sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        }
+      },
+      "operadores": {
+        "muestras": 500,
+        "mutaciones_que_cambian_el_plan": 0.27,
+        "barras_del_hijo_heredadas_de_los_padres": 0.5651666666666666
+      },
+      "AG dominancia": {
+        "mejor_aptitud": {
+          "mediana": 0.213333,
+          "minimo": 0.213333,
+          "maximo": 0.213333
+        },
+        "menor_C_mxn": {
+          "mediana": 600.0,
+          "minimo": 600.0,
+          "maximo": 600.0
+        },
+        "menor_F": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "menor_T_s": {
+          "mediana": 110.0,
+          "minimo": 110.0,
+          "maximo": 110.0
+        },
+        "no_dominados": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.524,
+          "minimo": 0.491,
+          "maximo": 0.586
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 10
+      },
+      "AG aptitud": {
+        "mejor_aptitud": {
+          "mediana": 0.213333,
+          "minimo": 0.213333,
+          "maximo": 0.213333
+        },
+        "menor_C_mxn": {
+          "mediana": 600.0,
+          "minimo": 600.0,
+          "maximo": 600.0
+        },
+        "menor_F": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "menor_T_s": {
+          "mediana": 110.0,
+          "minimo": 110.0,
+          "maximo": 110.0
+        },
+        "no_dominados": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.5045,
+          "minimo": 0.483,
+          "maximo": 0.67
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 10
+      },
+      "Aleatoria": {
+        "mejor_aptitud": {
+          "mediana": 0.213333,
+          "minimo": 0.213333,
+          "maximo": 0.213333
+        },
+        "menor_C_mxn": {
+          "mediana": 600.0,
+          "minimo": 600.0,
+          "maximo": 600.0
+        },
+        "menor_F": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "menor_T_s": {
+          "mediana": 110.0,
+          "minimo": 110.0,
+          "maximo": 110.0
+        },
+        "no_dominados": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.2615,
+          "minimo": 0.253,
+          "maximo": 0.426
+        },
+        "fraccion_del_exacto": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "ejecuciones_con_el_exacto_completo": 10
+      }
+    },
+    {
+      "pedido": "20 piezas aleatorias (5 medidas)",
+      "piezas": 20,
+      "ejecuciones_por_metodo": 10,
+      "FFD_C_F_T": [
+        2800.0,
+        7,
+        670.0
+      ],
+      "frente_exacto_C_F_T": null,
+      "cobertura": {
+        "AG dominancia sobre aleatoria": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "Aleatoria sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG dominancia sobre AG aptitud": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 1.0
+        },
+        "AG aptitud sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 1.0
+        }
+      },
+      "operadores": {
+        "muestras": 500,
+        "mutaciones_que_cambian_el_plan": 0.362,
+        "barras_del_hijo_heredadas_de_los_padres": 0.26858809523809535
+      },
+      "AG dominancia": {
+        "mejor_aptitud": {
+          "mediana": 0.160178,
+          "minimo": 0.160178,
+          "maximo": 0.165607
+        },
+        "menor_C_mxn": {
+          "mediana": 2800.0,
+          "minimo": 2800.0,
+          "maximo": 2800.0
+        },
+        "menor_F": {
+          "mediana": 5.0,
+          "minimo": 5,
+          "maximo": 5
+        },
+        "menor_T_s": {
+          "mediana": 540.0,
+          "minimo": 510.0,
+          "maximo": 550.0
+        },
+        "no_dominados": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 1.23,
+          "minimo": 1.151,
+          "maximo": 1.932
+        }
+      },
+      "AG aptitud": {
+        "mejor_aptitud": {
+          "mediana": 0.1615125,
+          "minimo": 0.157594,
+          "maximo": 0.165607
+        },
+        "menor_C_mxn": {
+          "mediana": 2800.0,
+          "minimo": 2800.0,
+          "maximo": 2800.0
+        },
+        "menor_F": {
+          "mediana": 5.0,
+          "minimo": 5,
+          "maximo": 5
+        },
+        "menor_T_s": {
+          "mediana": 540.0,
+          "minimo": 510.0,
+          "maximo": 570.0
+        },
+        "no_dominados": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 1
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 1.205,
+          "minimo": 1.139,
+          "maximo": 1.505
+        }
+      },
+      "Aleatoria": {
+        "mejor_aptitud": {
+          "mediana": 0.155093,
+          "minimo": 0.155093,
+          "maximo": 0.157594
+        },
+        "menor_C_mxn": {
+          "mediana": 2800.0,
+          "minimo": 2800.0,
+          "maximo": 2800.0
+        },
+        "menor_F": {
+          "mediana": 5.0,
+          "minimo": 5,
+          "maximo": 5
+        },
+        "menor_T_s": {
+          "mediana": 590.0,
+          "minimo": 570.0,
+          "maximo": 590.0
+        },
+        "no_dominados": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 0.9410000000000001,
+          "minimo": 0.867,
+          "maximo": 1.277
+        }
+      }
+    },
+    {
+      "pedido": "40 piezas aleatorias (8 medidas)",
+      "piezas": 40,
+      "ejecuciones_por_metodo": 10,
+      "FFD_C_F_T": [
+        4400.0,
+        11,
+        1090.0
+      ],
+      "frente_exacto_C_F_T": null,
+      "cobertura": {
+        "AG dominancia sobre aleatoria": {
+          "mediana": 1.0,
+          "minimo": 1.0,
+          "maximo": 1.0
+        },
+        "Aleatoria sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG dominancia sobre AG aptitud": {
+          "mediana": 1.0,
+          "minimo": 0.0,
+          "maximo": 1.0
+        },
+        "AG aptitud sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 1.0
+        }
+      },
+      "operadores": {
+        "muestras": 500,
+        "mutaciones_que_cambian_el_plan": 0.438,
+        "barras_del_hijo_heredadas_de_los_padres": 0.10266088356088383
+      },
+      "AG dominancia": {
+        "mejor_aptitud": {
+          "mediana": 0.154192,
+          "minimo": 0.142772,
+          "maximo": 0.168731
+        },
+        "menor_C_mxn": {
+          "mediana": 4400.0,
+          "minimo": 4400.0,
+          "maximo": 4400.0
+        },
+        "menor_F": {
+          "mediana": 7.0,
+          "minimo": 6,
+          "maximo": 8
+        },
+        "menor_T_s": {
+          "mediana": 1060.0,
+          "minimo": 1000.0,
+          "maximo": 1090.0
+        },
+        "no_dominados": {
+          "mediana": 1.5,
+          "minimo": 1,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 9,
+        "tiempo_computo_s": {
+          "mediana": 2.1905,
+          "minimo": 1.949,
+          "maximo": 2.828
+        }
+      },
+      "AG aptitud": {
+        "mejor_aptitud": {
+          "mediana": 0.1540645,
+          "minimo": 0.140874,
+          "maximo": 0.165562
+        },
+        "menor_C_mxn": {
+          "mediana": 4400.0,
+          "minimo": 4400.0,
+          "maximo": 4400.0
+        },
+        "menor_F": {
+          "mediana": 7.0,
+          "minimo": 6,
+          "maximo": 8
+        },
+        "menor_T_s": {
+          "mediana": 1100.0,
+          "minimo": 1030.0,
+          "maximo": 1130.0
+        },
+        "no_dominados": {
+          "mediana": 1.0,
+          "minimo": 1,
+          "maximo": 2
+        },
+        "ejecuciones_que_superan_a_FFD": 4,
+        "tiempo_computo_s": {
+          "mediana": 2.067,
+          "minimo": 1.858,
+          "maximo": 2.454
+        }
+      },
+      "Aleatoria": {
+        "mejor_aptitud": {
+          "mediana": 0.136591,
+          "minimo": 0.133556,
+          "maximo": 0.140368
+        },
+        "menor_C_mxn": {
+          "mediana": 4400.0,
+          "minimo": 4400.0,
+          "maximo": 4400.0
+        },
+        "menor_F": {
+          "mediana": 8.0,
+          "minimo": 7,
+          "maximo": 8
+        },
+        "menor_T_s": {
+          "mediana": 1185.0,
+          "minimo": 1160.0,
+          "maximo": 1200.0
+        },
+        "no_dominados": {
+          "mediana": 3.0,
+          "minimo": 1,
+          "maximo": 6
+        },
+        "ejecuciones_que_superan_a_FFD": 0,
+        "tiempo_computo_s": {
+          "mediana": 1.653,
+          "minimo": 1.602,
+          "maximo": 2.121
+        }
+      }
+    },
+    {
+      "pedido": "80 piezas aleatorias (10 medidas)",
+      "piezas": 80,
+      "ejecuciones_por_metodo": 10,
+      "FFD_C_F_T": [
+        10000.0,
+        25,
+        2450.0
+      ],
+      "frente_exacto_C_F_T": null,
+      "cobertura": {
+        "AG dominancia sobre aleatoria": {
+          "mediana": 1.0,
+          "minimo": 0.8,
+          "maximo": 1.0
+        },
+        "Aleatoria sobre AG dominancia": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 0.0
+        },
+        "AG dominancia sobre AG aptitud": {
+          "mediana": 0.0,
+          "minimo": 0.0,
+          "maximo": 1.0
+        },
+        "AG aptitud sobre AG dominancia": {
+          "mediana": 0.25,
+          "minimo": 0.0,
+          "maximo": 1.0
+        }
+      },
+      "operadores": {
+        "muestras": 500,
+        "mutaciones_que_cambian_el_plan": 0.486,
+        "barras_del_hijo_heredadas_de_los_padres": 0.12163705041547153
+      },
+      "AG dominancia": {
+        "mejor_aptitud": {
+          "mediana": 0.163854,
+          "minimo": 0.14881,
+          "maximo": 0.169404
+        },
+        "menor_C_mxn": {
+          "mediana": 9600.0,
+          "minimo": 9400.0,
+          "maximo": 9600.0
+        },
+        "menor_F": {
+          "mediana": 15.0,
+          "minimo": 14,
+          "maximo": 17
+        },
+        "menor_T_s": {
+          "mediana": 2300.0,
+          "minimo": 2180.0,
+          "maximo": 2400.0
+        },
+        "no_dominados": {
+          "mediana": 2.0,
+          "minimo": 1,
+          "maximo": 5
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 5.75,
+          "minimo": 3.825,
+          "maximo": 6.487
+        }
+      },
+      "AG aptitud": {
+        "mejor_aptitud": {
+          "mediana": 0.16064699999999998,
+          "minimo": 0.155868,
+          "maximo": 0.169404
+        },
+        "menor_C_mxn": {
+          "mediana": 9600.0,
+          "minimo": 9600.0,
+          "maximo": 9600.0
+        },
+        "menor_F": {
+          "mediana": 15.0,
+          "minimo": 14,
+          "maximo": 16
+        },
+        "menor_T_s": {
+          "mediana": 2330.0,
+          "minimo": 2240.0,
+          "maximo": 2440.0
+        },
+        "no_dominados": {
+          "mediana": 2.0,
+          "minimo": 1,
+          "maximo": 3
+        },
+        "ejecuciones_que_superan_a_FFD": 10,
+        "tiempo_computo_s": {
+          "mediana": 5.1419999999999995,
+          "minimo": 4.198,
+          "maximo": 5.782
+        }
+      },
+      "Aleatoria": {
+        "mejor_aptitud": {
+          "mediana": 0.14516600000000002,
+          "minimo": 0.142974,
+          "maximo": 0.149096
+        },
+        "menor_C_mxn": {
+          "mediana": 9600.0,
+          "minimo": 9600.0,
+          "maximo": 9800.0
+        },
+        "menor_F": {
+          "mediana": 17.0,
+          "minimo": 16,
+          "maximo": 18
+        },
+        "menor_T_s": {
+          "mediana": 2530.0,
+          "minimo": 2490.0,
+          "maximo": 2570.0
+        },
+        "no_dominados": {
+          "mediana": 5.0,
+          "minimo": 2,
+          "maximo": 9
+        },
+        "ejecuciones_que_superan_a_FFD": 0,
+        "tiempo_computo_s": {
+          "mediana": 4.3475,
+          "minimo": 3.952,
+          "maximo": 5.96
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+pedido,piezas,metodo,semilla,evaluaciones,no_dominados,mejor_aptitud,menor_C_mxn,menor_F,menor_T_s,supera_a_FFD,fraccion_del_exacto,tiempo_computo_s
+Taller con dos clientes (20 piezas),20,AG dominancia,0,10050,3,0.169767,2500.0,6,540.0,True,,1.561
+Taller con dos clientes (20 piezas),20,AG aptitud,0,10050,3,0.169767,2500.0,6,540.0,True,,1.213
+Taller con dos clientes (20 piezas),20,Aleatoria,0,10050,3,0.160062,2700.0,6,580.0,True,,1.196
+Taller con dos clientes (20 piezas),20,AG dominancia,1,10050,2,0.169767,2500.0,6,560.0,True,,1.826
+Taller con dos clientes (20 piezas),20,AG aptitud,1,10050,3,0.169767,2500.0,6,540.0,True,,1.198
+Taller con dos clientes (20 piezas),20,Aleatoria,1,10050,3,0.160062,2700.0,6,580.0,True,,1.562
+Taller con dos clientes (20 piezas),20,AG dominancia,2,10050,3,0.169767,2500.0,6,540.0,True,,2.482
+Taller con dos clientes (20 piezas),20,AG aptitud,2,10050,3,0.169767,2500.0,6,540.0,True,,1.352
+Taller con dos clientes (20 piezas),20,Aleatoria,2,10050,5,0.155909,2500.0,6,560.0,True,,1.351
+Taller con dos clientes (20 piezas),20,AG dominancia,3,10050,3,0.169767,2500.0,6,540.0,True,,1.979
+Taller con dos clientes (20 piezas),20,AG aptitud,3,10050,2,0.169767,2500.0,6,560.0,True,,1.413
+Taller con dos clientes (20 piezas),20,Aleatoria,3,10050,3,0.157655,2740.0,6,580.0,False,,1.214
+Taller con dos clientes (20 piezas),20,AG dominancia,4,10050,3,0.169767,2500.0,6,540.0,True,,1.613
+Taller con dos clientes (20 piezas),20,AG aptitud,4,10050,2,0.169767,2500.0,6,560.0,True,,1.37
+Taller con dos clientes (20 piezas),20,Aleatoria,4,10050,3,0.157655,2500.0,6,580.0,True,,1.091
+Taller con dos clientes (20 piezas),20,AG dominancia,5,10050,2,0.169767,2500.0,6,560.0,True,,1.623
+Taller con dos clientes (20 piezas),20,AG aptitud,5,10050,3,0.169767,2500.0,6,540.0,True,,1.214
+Taller con dos clientes (20 piezas),20,Aleatoria,5,10050,5,0.155319,2500.0,6,580.0,True,,1.019
+Taller con dos clientes (20 piezas),20,AG dominancia,6,10050,2,0.169767,2500.0,6,560.0,True,,1.849
+Taller con dos clientes (20 piezas),20,AG aptitud,6,10050,2,0.169767,2500.0,6,560.0,True,,1.212
+Taller con dos clientes (20 piezas),20,Aleatoria,6,10050,5,0.157655,2700.0,6,580.0,False,,1.144
+Taller con dos clientes (20 piezas),20,AG dominancia,7,10050,3,0.169767,2500.0,6,540.0,True,,1.552
+Taller con dos clientes (20 piezas),20,AG aptitud,7,10050,2,0.158364,2980.0,6,540.0,False,,1.305
+Taller con dos clientes (20 piezas),20,Aleatoria,7,10050,5,0.15122,2500.0,6,580.0,True,,1.087
+Taller con dos clientes (20 piezas),20,AG dominancia,8,10050,3,0.169767,2500.0,6,540.0,True,,1.435
+Taller con dos clientes (20 piezas),20,AG aptitud,8,10050,3,0.169767,2500.0,6,540.0,True,,1.213
+Taller con dos clientes (20 piezas),20,Aleatoria,8,10050,6,0.14898,2500.0,6,560.0,True,,1.417
+Taller con dos clientes (20 piezas),20,AG dominancia,9,10050,3,0.169767,2500.0,6,540.0,True,,1.698
+Taller con dos clientes (20 piezas),20,AG aptitud,9,10050,3,0.169767,2500.0,6,540.0,True,,1.338
+Taller con dos clientes (20 piezas),20,Aleatoria,9,10050,1,0.169767,2700.0,6,560.0,True,,1.135
+El retazo de mejor aleación (3 piezas),3,AG dominancia,0,10050,2,0.174194,400.0,1,100.0,True,1.0,0.854
+El retazo de mejor aleación (3 piezas),3,AG aptitud,0,10050,2,0.174194,400.0,1,100.0,True,1.0,0.582
+El retazo de mejor aleación (3 piezas),3,Aleatoria,0,10050,2,0.174194,400.0,1,100.0,True,1.0,0.253
+El retazo de mejor aleación (3 piezas),3,AG dominancia,1,10050,2,0.174194,400.0,1,100.0,True,1.0,0.745
+El retazo de mejor aleación (3 piezas),3,AG aptitud,1,10050,2,0.174194,400.0,1,100.0,True,1.0,0.568
+El retazo de mejor aleación (3 piezas),3,Aleatoria,1,10050,2,0.174194,400.0,1,100.0,True,1.0,0.255
+El retazo de mejor aleación (3 piezas),3,AG dominancia,2,10050,2,0.174194,400.0,1,100.0,True,1.0,1.041
+El retazo de mejor aleación (3 piezas),3,AG aptitud,2,10050,2,0.174194,400.0,1,100.0,True,1.0,0.566
+El retazo de mejor aleación (3 piezas),3,Aleatoria,2,10050,2,0.174194,400.0,1,100.0,True,1.0,0.293
+El retazo de mejor aleación (3 piezas),3,AG dominancia,3,10050,2,0.174194,400.0,1,100.0,True,1.0,0.886
+El retazo de mejor aleación (3 piezas),3,AG aptitud,3,10050,2,0.174194,400.0,1,100.0,True,1.0,0.674
+El retazo de mejor aleación (3 piezas),3,Aleatoria,3,10050,2,0.174194,400.0,1,100.0,True,1.0,0.242
+El retazo de mejor aleación (3 piezas),3,AG dominancia,4,10050,2,0.174194,400.0,1,100.0,True,1.0,0.743
+El retazo de mejor aleación (3 piezas),3,AG aptitud,4,10050,2,0.174194,400.0,1,100.0,True,1.0,0.665
+El retazo de mejor aleación (3 piezas),3,Aleatoria,4,10050,2,0.174194,400.0,1,100.0,True,1.0,0.274
+El retazo de mejor aleación (3 piezas),3,AG dominancia,5,10050,2,0.174194,400.0,1,100.0,True,1.0,0.759
+El retazo de mejor aleación (3 piezas),3,AG aptitud,5,10050,2,0.174194,400.0,1,100.0,True,1.0,0.567
+El retazo de mejor aleación (3 piezas),3,Aleatoria,5,10050,2,0.174194,400.0,1,100.0,True,1.0,0.247
+El retazo de mejor aleación (3 piezas),3,AG dominancia,6,10050,2,0.174194,400.0,1,100.0,True,1.0,0.821
+El retazo de mejor aleación (3 piezas),3,AG aptitud,6,10050,2,0.174194,400.0,1,100.0,True,1.0,0.597
+El retazo de mejor aleación (3 piezas),3,Aleatoria,6,10050,2,0.174194,400.0,1,100.0,True,1.0,0.242
+El retazo de mejor aleación (3 piezas),3,AG dominancia,7,10050,2,0.174194,400.0,1,100.0,True,1.0,0.765
+El retazo de mejor aleación (3 piezas),3,AG aptitud,7,10050,2,0.174194,400.0,1,100.0,True,1.0,0.551
+El retazo de mejor aleación (3 piezas),3,Aleatoria,7,10050,2,0.174194,400.0,1,100.0,True,1.0,0.252
+El retazo de mejor aleación (3 piezas),3,AG dominancia,8,10050,2,0.174194,400.0,1,100.0,True,1.0,0.746
+El retazo de mejor aleación (3 piezas),3,AG aptitud,8,10050,2,0.174194,400.0,1,100.0,True,1.0,0.578
+El retazo de mejor aleación (3 piezas),3,Aleatoria,8,10050,2,0.174194,400.0,1,100.0,True,1.0,0.255
+El retazo de mejor aleación (3 piezas),3,AG dominancia,9,10050,2,0.174194,400.0,1,100.0,True,1.0,0.762
+El retazo de mejor aleación (3 piezas),3,AG aptitud,9,10050,2,0.174194,400.0,1,100.0,True,1.0,0.604
+El retazo de mejor aleación (3 piezas),3,Aleatoria,9,10050,2,0.174194,400.0,1,100.0,True,1.0,0.245
+Costo contra tiempo (8 piezas),8,AG dominancia,0,10050,3,0.207792,1200.0,2,250.0,True,1.0,1.333
+Costo contra tiempo (8 piezas),8,AG aptitud,0,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.731
+Costo contra tiempo (8 piezas),8,Aleatoria,0,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.451
+Costo contra tiempo (8 piezas),8,AG dominancia,1,10050,3,0.207792,1200.0,2,250.0,True,1.0,1.074
+Costo contra tiempo (8 piezas),8,AG aptitud,1,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.754
+Costo contra tiempo (8 piezas),8,Aleatoria,1,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.45
+Costo contra tiempo (8 piezas),8,AG dominancia,2,10050,3,0.207792,1200.0,2,250.0,True,1.0,1.28
+Costo contra tiempo (8 piezas),8,AG aptitud,2,10050,3,0.207792,1200.0,2,270.0,True,0.6666666666666666,0.865
+Costo contra tiempo (8 piezas),8,Aleatoria,2,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.509
+Costo contra tiempo (8 piezas),8,AG dominancia,3,10050,3,0.207792,1200.0,2,250.0,True,1.0,1.399
+Costo contra tiempo (8 piezas),8,AG aptitud,3,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.732
+Costo contra tiempo (8 piezas),8,Aleatoria,3,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.414
+Costo contra tiempo (8 piezas),8,AG dominancia,4,10050,3,0.207792,1200.0,2,250.0,True,1.0,1.169
+Costo contra tiempo (8 piezas),8,AG aptitud,4,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.898
+Costo contra tiempo (8 piezas),8,Aleatoria,4,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.423
+Costo contra tiempo (8 piezas),8,AG dominancia,5,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.939
+Costo contra tiempo (8 piezas),8,AG aptitud,5,10050,3,0.207792,1200.0,2,270.0,True,0.6666666666666666,0.834
+Costo contra tiempo (8 piezas),8,Aleatoria,5,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.444
+Costo contra tiempo (8 piezas),8,AG dominancia,6,10050,3,0.207792,1200.0,2,250.0,True,1.0,1.129
+Costo contra tiempo (8 piezas),8,AG aptitud,6,10050,3,0.207792,1200.0,2,270.0,True,0.6666666666666666,0.773
+Costo contra tiempo (8 piezas),8,Aleatoria,6,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.607
+Costo contra tiempo (8 piezas),8,AG dominancia,7,10050,3,0.207792,1200.0,2,250.0,True,1.0,1.111
+Costo contra tiempo (8 piezas),8,AG aptitud,7,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.734
+Costo contra tiempo (8 piezas),8,Aleatoria,7,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.416
+Costo contra tiempo (8 piezas),8,AG dominancia,8,10050,3,0.207792,1200.0,2,250.0,True,1.0,1.126
+Costo contra tiempo (8 piezas),8,AG aptitud,8,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.858
+Costo contra tiempo (8 piezas),8,Aleatoria,8,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.454
+Costo contra tiempo (8 piezas),8,AG dominancia,9,10050,3,0.207792,1200.0,2,250.0,True,1.0,1.053
+Costo contra tiempo (8 piezas),8,AG aptitud,9,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.692
+Costo contra tiempo (8 piezas),8,Aleatoria,9,10050,3,0.207792,1200.0,2,250.0,True,1.0,0.575
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,0,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.944
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,0,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.783
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,0,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.563
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,1,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.963
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,1,10050,2,0.185438,2400.0,4,380.0,True,0.5,0.877
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,1,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.538
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,2,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.942
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,2,10050,2,0.185438,2400.0,4,380.0,True,0.5,0.79
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,2,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.517
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,3,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.983
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,3,10050,2,0.185438,2400.0,4,380.0,True,0.5,0.804
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,3,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.545
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,4,10050,2,0.185438,2400.0,4,380.0,True,1.0,1.124
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,4,10050,2,0.185438,2400.0,4,380.0,True,0.5,0.815
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,4,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.829
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,5,10050,1,0.172009,2400.0,5,380.0,True,0.5,0.888
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,5,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.837
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,5,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.596
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,6,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.997
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,6,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.806
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,6,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.534
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,7,10050,2,0.185438,2400.0,4,380.0,True,1.0,1.038
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,7,10050,2,0.185438,2400.0,4,380.0,True,0.5,0.83
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,7,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.545
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,8,10050,2,0.185438,2400.0,4,380.0,True,1.0,1.002
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,8,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.796
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,8,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.55
+Los sobrantes cambian el resultado (9 piezas),9,AG dominancia,9,10050,2,0.185438,2400.0,4,380.0,True,1.0,1.114
+Los sobrantes cambian el resultado (9 piezas),9,AG aptitud,9,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.872
+Los sobrantes cambian el resultado (9 piezas),9,Aleatoria,9,10050,2,0.185438,2400.0,4,380.0,True,1.0,0.669
+Explicar el decodificador (4 piezas),4,AG dominancia,0,10050,1,0.213333,600.0,1,110.0,True,1.0,0.509
+Explicar el decodificador (4 piezas),4,AG aptitud,0,10050,1,0.213333,600.0,1,110.0,True,1.0,0.494
+Explicar el decodificador (4 piezas),4,Aleatoria,0,10050,1,0.213333,600.0,1,110.0,True,1.0,0.258
+Explicar el decodificador (4 piezas),4,AG dominancia,1,10050,1,0.213333,600.0,1,110.0,True,1.0,0.508
+Explicar el decodificador (4 piezas),4,AG aptitud,1,10050,1,0.213333,600.0,1,110.0,True,1.0,0.55
+Explicar el decodificador (4 piezas),4,Aleatoria,1,10050,1,0.213333,600.0,1,110.0,True,1.0,0.258
+Explicar el decodificador (4 piezas),4,AG dominancia,2,10050,1,0.213333,600.0,1,110.0,True,1.0,0.491
+Explicar el decodificador (4 piezas),4,AG aptitud,2,10050,1,0.213333,600.0,1,110.0,True,1.0,0.483
+Explicar el decodificador (4 piezas),4,Aleatoria,2,10050,1,0.213333,600.0,1,110.0,True,1.0,0.253
+Explicar el decodificador (4 piezas),4,AG dominancia,3,10050,1,0.213333,600.0,1,110.0,True,1.0,0.503
+Explicar el decodificador (4 piezas),4,AG aptitud,3,10050,1,0.213333,600.0,1,110.0,True,1.0,0.496
+Explicar el decodificador (4 piezas),4,Aleatoria,3,10050,1,0.213333,600.0,1,110.0,True,1.0,0.259
+Explicar el decodificador (4 piezas),4,AG dominancia,4,10050,1,0.213333,600.0,1,110.0,True,1.0,0.586
+Explicar el decodificador (4 piezas),4,AG aptitud,4,10050,1,0.213333,600.0,1,110.0,True,1.0,0.623
+Explicar el decodificador (4 piezas),4,Aleatoria,4,10050,1,0.213333,600.0,1,110.0,True,1.0,0.258
+Explicar el decodificador (4 piezas),4,AG dominancia,5,10050,1,0.213333,600.0,1,110.0,True,1.0,0.519
+Explicar el decodificador (4 piezas),4,AG aptitud,5,10050,1,0.213333,600.0,1,110.0,True,1.0,0.503
+Explicar el decodificador (4 piezas),4,Aleatoria,5,10050,1,0.213333,600.0,1,110.0,True,1.0,0.274
+Explicar el decodificador (4 piezas),4,AG dominancia,6,10050,1,0.213333,600.0,1,110.0,True,1.0,0.529
+Explicar el decodificador (4 piezas),4,AG aptitud,6,10050,1,0.213333,600.0,1,110.0,True,1.0,0.53
+Explicar el decodificador (4 piezas),4,Aleatoria,6,10050,1,0.213333,600.0,1,110.0,True,1.0,0.269
+Explicar el decodificador (4 piezas),4,AG dominancia,7,10050,1,0.213333,600.0,1,110.0,True,1.0,0.551
+Explicar el decodificador (4 piezas),4,AG aptitud,7,10050,1,0.213333,600.0,1,110.0,True,1.0,0.67
+Explicar el decodificador (4 piezas),4,Aleatoria,7,10050,1,0.213333,600.0,1,110.0,True,1.0,0.426
+Explicar el decodificador (4 piezas),4,AG dominancia,8,10050,1,0.213333,600.0,1,110.0,True,1.0,0.576
+Explicar el decodificador (4 piezas),4,AG aptitud,8,10050,1,0.213333,600.0,1,110.0,True,1.0,0.495
+Explicar el decodificador (4 piezas),4,Aleatoria,8,10050,1,0.213333,600.0,1,110.0,True,1.0,0.271
+Explicar el decodificador (4 piezas),4,AG dominancia,9,10050,1,0.213333,600.0,1,110.0,True,1.0,0.562
+Explicar el decodificador (4 piezas),4,AG aptitud,9,10050,1,0.213333,600.0,1,110.0,True,1.0,0.506
+Explicar el decodificador (4 piezas),4,Aleatoria,9,10050,1,0.213333,600.0,1,110.0,True,1.0,0.264
+20 piezas aleatorias (5 medidas),20,AG dominancia,0,10050,1,0.162847,2800.0,5,530.0,True,,1.171
+20 piezas aleatorias (5 medidas),20,AG aptitud,0,10050,1,0.162847,2800.0,5,530.0,True,,1.19
+20 piezas aleatorias (5 medidas),20,Aleatoria,0,10050,1,0.157594,2800.0,5,570.0,True,,0.974
+20 piezas aleatorias (5 medidas),20,AG dominancia,1,10050,1,0.160178,2800.0,5,550.0,True,,1.304
+20 piezas aleatorias (5 medidas),20,AG aptitud,1,10050,1,0.160178,2800.0,5,550.0,True,,1.22
+20 piezas aleatorias (5 medidas),20,Aleatoria,1,10050,1,0.155093,2800.0,5,590.0,True,,0.897
+20 piezas aleatorias (5 medidas),20,AG dominancia,2,10050,1,0.160178,2800.0,5,550.0,True,,1.23
+20 piezas aleatorias (5 medidas),20,AG aptitud,2,10050,1,0.162847,2800.0,5,530.0,True,,1.297
+20 piezas aleatorias (5 medidas),20,Aleatoria,2,10050,1,0.155093,2800.0,5,590.0,True,,1.124
+20 piezas aleatorias (5 medidas),20,AG dominancia,3,10050,1,0.160178,2800.0,5,550.0,True,,1.932
+20 piezas aleatorias (5 medidas),20,AG aptitud,3,10050,1,0.165607,2800.0,5,510.0,True,,1.505
+20 piezas aleatorias (5 medidas),20,Aleatoria,3,10050,2,0.155093,2800.0,5,570.0,True,,0.931
+20 piezas aleatorias (5 medidas),20,AG dominancia,4,10050,1,0.160178,2800.0,5,550.0,True,,1.151
+20 piezas aleatorias (5 medidas),20,AG aptitud,4,10050,1,0.162847,2800.0,5,530.0,True,,1.242
+20 piezas aleatorias (5 medidas),20,Aleatoria,4,10050,2,0.155093,2800.0,5,580.0,True,,0.936
+20 piezas aleatorias (5 medidas),20,AG dominancia,5,10050,2,0.160178,2800.0,5,530.0,True,,1.466
+20 piezas aleatorias (5 medidas),20,AG aptitud,5,10050,1,0.160178,2800.0,5,550.0,True,,1.172
+20 piezas aleatorias (5 medidas),20,Aleatoria,5,10050,1,0.155093,2800.0,5,590.0,True,,1.277
+20 piezas aleatorias (5 medidas),20,AG dominancia,6,10050,1,0.165607,2800.0,5,510.0,True,,1.169
+20 piezas aleatorias (5 medidas),20,AG aptitud,6,10050,1,0.157594,2800.0,5,570.0,True,,1.139
+20 piezas aleatorias (5 medidas),20,Aleatoria,6,10050,1,0.155093,2800.0,5,590.0,True,,0.867
+20 piezas aleatorias (5 medidas),20,AG dominancia,7,10050,2,0.162847,2800.0,5,510.0,True,,1.43
+20 piezas aleatorias (5 medidas),20,AG aptitud,7,10050,1,0.160178,2800.0,5,550.0,True,,1.162
+20 piezas aleatorias (5 medidas),20,Aleatoria,7,10050,2,0.155093,2800.0,5,580.0,True,,0.868
+20 piezas aleatorias (5 medidas),20,AG dominancia,8,10050,1,0.160178,2800.0,5,550.0,True,,1.23
+20 piezas aleatorias (5 medidas),20,AG aptitud,8,10050,1,0.160178,2800.0,5,550.0,True,,1.399
+20 piezas aleatorias (5 medidas),20,Aleatoria,8,10050,1,0.155093,2800.0,5,590.0,True,,1.072
+20 piezas aleatorias (5 medidas),20,AG dominancia,9,10050,1,0.162847,2800.0,5,530.0,True,,1.227
+20 piezas aleatorias (5 medidas),20,AG aptitud,9,10050,1,0.162847,2800.0,5,530.0,True,,1.177
+20 piezas aleatorias (5 medidas),20,Aleatoria,9,10050,1,0.155093,2800.0,5,590.0,True,,0.946
+40 piezas aleatorias (8 medidas),40,AG dominancia,0,10050,2,0.154192,4400.0,7,1060.0,True,,2.554
+40 piezas aleatorias (8 medidas),40,AG aptitud,0,10050,2,0.151389,4400.0,7,1100.0,False,,2.071
+40 piezas aleatorias (8 medidas),40,Aleatoria,0,10050,1,0.140234,4400.0,8,1160.0,False,,1.96
+40 piezas aleatorias (8 medidas),40,AG dominancia,1,10050,2,0.151389,4400.0,7,1060.0,True,,2.241
+40 piezas aleatorias (8 medidas),40,AG aptitud,1,10050,2,0.140874,4400.0,8,1100.0,False,,2.063
+40 piezas aleatorias (8 medidas),40,Aleatoria,1,10050,2,0.137118,4400.0,8,1160.0,False,,1.602
+40 piezas aleatorias (8 medidas),40,AG dominancia,2,10050,1,0.164022,4400.0,6,1060.0,True,,2.14
+40 piezas aleatorias (8 medidas),40,AG aptitud,2,10050,1,0.161026,4400.0,6,1100.0,False,,1.934
+40 piezas aleatorias (8 medidas),40,Aleatoria,2,10050,3,0.136591,4400.0,8,1200.0,False,,1.642
+40 piezas aleatorias (8 medidas),40,AG dominancia,3,10050,2,0.157102,4400.0,7,1020.0,True,,1.949
+40 piezas aleatorias (8 medidas),40,AG aptitud,3,10050,1,0.165562,4400.0,6,1040.0,True,,1.858
+40 piezas aleatorias (8 medidas),40,Aleatoria,3,10050,6,0.140368,4400.0,7,1160.0,False,,2.097
+40 piezas aleatorias (8 medidas),40,AG dominancia,4,10050,2,0.154192,4400.0,7,1060.0,True,,2.828
+40 piezas aleatorias (8 medidas),40,AG aptitud,4,10050,1,0.152778,4400.0,7,1090.0,True,,2.454
+40 piezas aleatorias (8 medidas),40,Aleatoria,4,10050,5,0.134267,4400.0,8,1190.0,False,,2.121
+40 piezas aleatorias (8 medidas),40,AG dominancia,5,10050,1,0.149539,4400.0,8,1020.0,True,,2.439
+40 piezas aleatorias (8 medidas),40,AG aptitud,5,10050,1,0.165562,4400.0,6,1040.0,True,,2.225
+40 piezas aleatorias (8 medidas),40,Aleatoria,5,10050,3,0.136591,4400.0,8,1190.0,False,,1.697
+40 piezas aleatorias (8 medidas),40,AG dominancia,6,10050,1,0.146756,4400.0,8,1060.0,True,,2.064
+40 piezas aleatorias (8 medidas),40,AG aptitud,6,10050,1,0.144076,4400.0,8,1100.0,False,,1.99
+40 piezas aleatorias (8 medidas),40,Aleatoria,6,10050,2,0.13591,4400.0,8,1180.0,False,,1.602
+40 piezas aleatorias (8 medidas),40,AG dominancia,7,10050,1,0.168731,4400.0,6,1000.0,True,,1.977
+40 piezas aleatorias (8 medidas),40,AG aptitud,7,10050,2,0.155351,4400.0,6,1130.0,False,,2.263
+40 piezas aleatorias (8 medidas),40,Aleatoria,7,10050,3,0.136591,4400.0,8,1190.0,False,,1.622
+40 piezas aleatorias (8 medidas),40,AG dominancia,8,10050,2,0.142772,4400.0,8,1090.0,False,,2.351
+40 piezas aleatorias (8 medidas),40,AG aptitud,8,10050,1,0.157102,4400.0,7,1030.0,True,,2.113
+40 piezas aleatorias (8 medidas),40,Aleatoria,8,10050,2,0.137784,4400.0,8,1180.0,False,,1.664
+40 piezas aleatorias (8 medidas),40,AG dominancia,9,10050,1,0.164022,4400.0,6,1060.0,True,,2.063
+40 piezas aleatorias (8 medidas),40,AG aptitud,9,10050,1,0.151389,4400.0,7,1110.0,False,,1.858
+40 piezas aleatorias (8 medidas),40,Aleatoria,9,10050,5,0.133556,4400.0,8,1190.0,False,,1.636
+80 piezas aleatorias (10 medidas),80,AG dominancia,0,10050,1,0.164821,9600.0,15,2290.0,True,,4.375
+80 piezas aleatorias (10 medidas),80,AG aptitud,0,10050,3,0.156534,9600.0,16,2350.0,True,,5.215
+80 piezas aleatorias (10 medidas),80,Aleatoria,0,10050,5,0.144676,9600.0,17,2530.0,False,,4.791
+80 piezas aleatorias (10 medidas),80,AG dominancia,1,10050,5,0.165897,9400.0,14,2280.0,True,,5.608
+80 piezas aleatorias (10 medidas),80,AG aptitud,1,10050,2,0.167984,9600.0,14,2310.0,True,,4.318
+80 piezas aleatorias (10 medidas),80,Aleatoria,1,10050,6,0.14556,9600.0,17,2550.0,False,,4.225
+80 piezas aleatorias (10 medidas),80,AG dominancia,2,10050,2,0.159122,9600.0,16,2310.0,True,,5.836
+80 piezas aleatorias (10 medidas),80,AG aptitud,2,10050,2,0.161141,9600.0,15,2280.0,True,,5.069
+80 piezas aleatorias (10 medidas),80,Aleatoria,2,10050,7,0.143573,9600.0,17,2550.0,False,,4.542
+80 piezas aleatorias (10 medidas),80,AG dominancia,3,10050,2,0.166578,9600.0,15,2180.0,True,,3.825
+80 piezas aleatorias (10 medidas),80,AG aptitud,3,10050,2,0.157478,9600.0,16,2370.0,True,,5.332
+80 piezas aleatorias (10 medidas),80,Aleatoria,3,10050,4,0.14556,9800.0,17,2570.0,False,,4.221
+80 piezas aleatorias (10 medidas),80,AG dominancia,4,10050,3,0.157804,9400.0,16,2380.0,True,,6.487
+80 piezas aleatorias (10 medidas),80,AG aptitud,4,10050,2,0.160873,9600.0,16,2240.0,True,,5.782
+80 piezas aleatorias (10 medidas),80,Aleatoria,4,10050,3,0.145059,9600.0,18,2500.0,False,,4.361
+80 piezas aleatorias (10 medidas),80,AG dominancia,5,10050,2,0.169404,9600.0,14,2270.0,True,,5.945
+80 piezas aleatorias (10 medidas),80,AG aptitud,5,10050,3,0.159785,9600.0,15,2360.0,True,,4.88
+80 piezas aleatorias (10 medidas),80,Aleatoria,5,10050,4,0.145273,9600.0,17,2550.0,False,,4.334
+80 piezas aleatorias (10 medidas),80,AG dominancia,6,10050,4,0.163847,9600.0,15,2270.0,True,,5.675
+80 piezas aleatorias (10 medidas),80,AG aptitud,6,10050,2,0.169404,9600.0,14,2270.0,True,,4.198
+80 piezas aleatorias (10 medidas),80,Aleatoria,6,10050,2,0.149096,9600.0,17,2490.0,False,,4.162
+80 piezas aleatorias (10 medidas),80,AG dominancia,7,10050,4,0.14881,9600.0,17,2400.0,True,,5.158
+80 piezas aleatorias (10 medidas),80,AG aptitud,7,10050,2,0.160421,9600.0,15,2400.0,True,,5.32
+80 piezas aleatorias (10 medidas),80,Aleatoria,7,10050,5,0.147075,9800.0,16,2510.0,False,,4.896
+80 piezas aleatorias (10 medidas),80,AG dominancia,8,10050,1,0.159122,9600.0,16,2340.0,True,,6.194
+80 piezas aleatorias (10 medidas),80,AG aptitud,8,10050,1,0.155868,9600.0,16,2440.0,True,,4.642
+80 piezas aleatorias (10 medidas),80,Aleatoria,8,10050,9,0.142974,9600.0,17,2530.0,False,,5.96
+80 piezas aleatorias (10 medidas),80,AG dominancia,9,10050,2,0.163861,9600.0,14,2370.0,True,,5.825
+80 piezas aleatorias (10 medidas),80,AG aptitud,9,10050,1,0.165519,9600.0,15,2270.0,True,,5.493
+80 piezas aleatorias (10 medidas),80,Aleatoria,9,10050,5,0.143593,9600.0,18,2500.0,False,,3.952

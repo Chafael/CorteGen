@@ -1,0 +1,68 @@
+# Tema de CorteGen: gris pizarra industrial (skill UI UX Pro Max, ver design-system/cortegen/pages/interfaz.md).
+# Streamlit lo lee al correr "streamlit run app.py" desde esta carpeta. Las fuentes van en static/fuentes,
+# así la interfaz se ve igual sin internet.
+
+[server]
+enableStaticServing = true
+
+[theme]
+base = "light"
+primaryColor = "#334155"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+linkColor = "#334155"
+borderColor = "#E2E8F0"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#F1F5F9"
+baseRadius = "8px"
+baseFontSize = 15
+font = "Fira Sans, sans-serif"
+headingFont = "Fira Code, monospace"
+headingFontWeights = 600
+codeFont = "Fira Code, monospace"
+
+[[theme.fontFaces]]
+family = "Fira Sans"
+url = "app/static/fuentes/fira-sans-latin-400-normal.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Sans"
+url = "app/static/fuentes/fira-sans-latin-500-normal.woff2"
+weight = 500
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Sans"
+url = "app/static/fuentes/fira-sans-latin-600-normal.woff2"
+weight = 600
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Sans"
+url = "app/static/fuentes/fira-sans-latin-700-normal.woff2"
+weight = 700
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Code"
+url = "app/static/fuentes/fira-code-latin-400-normal.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Code"
+url = "app/static/fuentes/fira-code-latin-500-normal.woff2"
+weight = 500
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Code"
+url = "app/static/fuentes/fira-code-latin-600-normal.woff2"
+weight = 600
+style = "normal"
+
+[browser]
+gatherUsageStats = false
