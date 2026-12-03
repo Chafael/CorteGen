@@ -20,12 +20,12 @@ SOBRANTE = "#E2E8F0"
 
 def _base(fig: go.Figure, titulo: str, alto: int) -> go.Figure:
     fig.update_layout(
-        title=dict(text=titulo, font=dict(size=15, color=TINTA, family="Fira Sans, sans-serif", weight=600)),
+        title=dict(text=titulo, font=dict(size=17, color=TINTA, family="Fira Sans, sans-serif", weight=600)),
         height=alto,
         margin=dict(l=10, r=10, t=50, b=10),
         plot_bgcolor="white",
         paper_bgcolor="white",
-        font=dict(color=TEXTO, family="Fira Sans, sans-serif", size=13),
+        font=dict(color=TEXTO, family="Fira Sans, sans-serif", size=14),
         hoverlabel=dict(font=dict(family="Fira Sans, sans-serif"), bgcolor="white", bordercolor=REJILLA),
         legend=dict(orientation="h", yanchor="top", y=-0.25, xanchor="left", x=0),
     )

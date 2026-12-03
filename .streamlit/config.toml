@@ -16,10 +16,10 @@ borderColor = "#E2E8F0"
 showWidgetBorder = true
 dataframeHeaderBackgroundColor = "#F1F5F9"
 baseRadius = "8px"
-baseFontSize = 15
+baseFontSize = 17
 font = "Fira Sans, sans-serif"
-headingFont = "Fira Code, monospace"
-headingFontWeights = 600
+headingFont = "Fira Sans, sans-serif"
+headingFontWeights = 700
 codeFont = "Fira Code, monospace"
 
 [[theme.fontFaces]]

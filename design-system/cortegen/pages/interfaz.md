@@ -32,8 +32,9 @@ dato depende solo del color: las barras llevan medida y cliente como texto, y la
 ## Lo que se conserva del MASTER
 
 - Estilo Data-Dense Dashboard: tarjetas de indicadores en fila, padding de 10 a 12 px, separación de 8 px.
-- Tipografía: Fira Sans para el texto y Fira Code para títulos y cifras (números tabulares, se comparan
-  mejor en columnas). Las fuentes van dentro del proyecto en `static/fuentes` (licencia OFL), así la
+- Tipografía: Fira Sans para texto, títulos y cifras (con números tabulares), en 17 px de base para que se lea
+  sin esfuerzo. Fira Code solo en medidas del taller y datos técnicos. Cambiamos los títulos de Fira Code a
+  Fira Sans porque la app la usa gente que no es del área y la letra monoespaciada se sentía técnica. Las fuentes van dentro del proyecto en `static/fuentes` (licencia OFL), así la
   interfaz se ve igual sin internet.
 - Sombras suaves (`sm` en reposo, `md` al pasar el cursor), sin desplazar el elemento.
 - Transiciones de 150 a 300 ms en botones y pestañas; nada cambia de golpe.

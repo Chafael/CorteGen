@@ -28,7 +28,7 @@ def _sin_errores(app):
 def test_ejecucion_con_el_escenario_inicial():
     app = AppTest.from_file(APP, default_timeout=180).run()
     _sin_errores(app)
-    _presionar(app, "Ejecutar algoritmo genético")
+    _presionar(app, "Calcular el mejor plan")
     _sin_errores(app)
     metricas = {m.label: m.value for m in app.metric}
     assert metricas["Piezas del pedido"] == "20"
@@ -42,21 +42,21 @@ def test_cada_escenario_se_carga_y_ejecuta(indice):
     nombre = app.selectbox[0].options[indice]
     app.selectbox[0].set_value(nombre).run()
     _presionar(app, "Cargar escenario")
-    _presionar(app, "Ejecutar algoritmo genético")
+    _presionar(app, "Calcular el mejor plan")
     _sin_errores(app)
 
 
 def test_pedido_aleatorio_y_seleccion_por_aptitud():
     app = AppTest.from_file(APP, default_timeout=180).run()
     _presionar(app, "Generar pedido")
-    app.radio[0].set_value("aptitud").run()
-    _presionar(app, "Ejecutar algoritmo genético")
+    next(r for r in app.radio if r.key == "modo_seleccion").set_value("aptitud").run()
+    _presionar(app, "Calcular el mejor plan")
     _sin_errores(app)
 
 
 def test_demostraciones_y_casos_limite():
     app = AppTest.from_file(APP, default_timeout=240).run()
-    _presionar(app, "Ejecutar algoritmo genético")
+    _presionar(app, "Calcular el mejor plan")
     _seccion(app, "Paso a paso")
     _presionar(app, "Repetir con otro sorteo")
     _seccion(app, "Casos límite")
@@ -78,7 +78,7 @@ def test_pestana_de_rendimiento():
 
 def test_todas_las_secciones_y_modos_del_taller():
     app = AppTest.from_file(APP, default_timeout=180).run()
-    _presionar(app, "Ejecutar algoritmo genético")
+    _presionar(app, "Calcular el mejor plan")
     for nombre in ("Modelo", "Paso a paso", "Evolución", "Comparación", "Casos límite", "Rendimiento"):
         _seccion(app, nombre)
         _sin_errores(app)

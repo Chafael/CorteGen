@@ -14,7 +14,7 @@ from cortegen.graficas import (
     figura_animacion, figura_construccion, figura_desglose_tiempo, figura_dispersion,
     figura_barras, figura_evolucion, figura_informe, figura_plan,
 )
-from cortegen.modelo import ErrorDeValidacion, crear_problema
+from cortegen.modelo import COMPRA, ErrorDeValidacion, crear_problema
 from cortegen.nsga2 import APTITUD, DOMINANCIA, ConfigAG, cruce_uniforme, ejecutar_ag
 from cortegen.pedidos import cargar_datos, generar_pedido
 from cortegen.plan import firma_fisica, informe_economico, operaciones, verificar_plan
@@ -29,7 +29,7 @@ from cortegen.resultados import (
     seleccionar_tres, tabla_barras, tabla_informe, triple_legible,
 )
 
-st.set_page_config(page_title="CorteGen", layout="wide")
+st.set_page_config(page_title="CorteGen", layout="wide", initial_sidebar_state="collapsed")
 
 st.markdown("""
 <style>
@@ -46,17 +46,18 @@ st.markdown("""
     border-left: 4px solid var(--cg-primario); border-radius: 8px; padding: 10px 12px;
     box-shadow: var(--cg-sombra-sm); transition: box-shadow var(--cg-transicion); }
   [data-testid="stMetric"]:hover { box-shadow: var(--cg-sombra-md); }
-  [data-testid="stMetricLabel"] p { color: var(--cg-texto-suave); font-size: 0.85rem; font-weight: 500; }
-  [data-testid="stMetricValue"] { font-family: "Fira Code", monospace; font-variant-numeric: tabular-nums;
-    font-size: 1.55rem; color: var(--cg-texto); }
+  [data-testid="stMetricLabel"] p { color: var(--cg-texto-suave); font-size: 0.95rem; font-weight: 500; }
+  [data-testid="stMetricValue"] { font-family: "Fira Sans", sans-serif; font-variant-numeric: tabular-nums;
+    font-size: 1.9rem; font-weight: 600; color: var(--cg-texto); }
   [data-testid="stSidebar"] { border-right: 1px solid var(--cg-borde); }
   [data-testid="stSidebar"] h3 { font-size: 0.95rem; letter-spacing: 0.02em; }
-  /* Pestañas: la activa se marca con texto oscuro y subrayado, no solo con color */
-  [data-baseweb="tab-list"] { gap: 2px; border-bottom: 1px solid var(--cg-borde); }
-  [data-baseweb="tab"] { padding: 8px 14px; border-radius: 8px 8px 0 0; cursor: pointer;
+  /* Pestañas: letra grande; la activa se marca con texto en negrita y subrayado, no solo con color */
+  [role="tablist"] { gap: 4px; border-bottom: 1px solid var(--cg-borde); }
+  [role="tab"] { padding: 10px 16px; border-radius: 8px 8px 0 0; cursor: pointer;
     transition: background-color var(--cg-transicion), color var(--cg-transicion); }
-  [data-baseweb="tab"]:hover { background: var(--cg-tenue); }
-  [data-baseweb="tab"][aria-selected="true"] p { font-weight: 600; color: var(--cg-texto); }
+  [role="tab"]:hover { background: var(--cg-tenue); }
+  [role="tab"] p { font-size: 1.15rem !important; }
+  [role="tab"][aria-selected="true"] p { font-weight: 700; color: var(--cg-texto); }
   /* Todo lo que se puede presionar muestra la mano y cambia con transición */
   button, [role="tab"], [role="radio"], [role="checkbox"], [data-baseweb="select"], label[data-baseweb],
   [data-testid="stExpander"] summary { cursor: pointer; }
@@ -70,17 +71,26 @@ st.markdown("""
   [data-testid="stDataFrame"], [data-testid="stTable"] { border-radius: 8px; }
   /* Portada */
   .portada { background: linear-gradient(100deg, var(--cg-primario-osc) 0%, var(--cg-primario) 55%, var(--cg-secundario) 100%);
-    color: #FFFFFF; border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; box-shadow: var(--cg-sombra-md);
+    color: #FFFFFF; border-radius: 12px; padding: 14px 20px; margin-bottom: 10px; box-shadow: var(--cg-sombra-md);
     position: relative; overflow: hidden; }
   .portada::after { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(255,255,255,0.05) 46px 48px); }
-  .portada h1 { color: #FFFFFF; margin: 0; font-size: 2rem; font-family: "Fira Code", monospace; letter-spacing: -0.01em; }
-  .portada p { margin: 4px 0 0 0; color: #E2E8F0; font-size: 0.98rem; }
-  .pasos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; position: relative; z-index: 1; }
+  .portada h1 { color: #FFFFFF; margin: 0; padding: 0; font-size: 1.8rem; letter-spacing: -0.01em; }
+  .portada p { margin: 6px 0 0 0; color: #E2E8F0; font-size: 1.1rem; max-width: 900px; line-height: 1.5; }
+  .pasos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; position: relative; z-index: 1; }
   .pasos span { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 3px 12px 3px 4px; font-size: 0.88rem; color: #F8FAFC; }
-  .pasos b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 999px;
-    background: #F8FAFC; color: var(--cg-primario-osc); font: 600 0.75rem "Fira Code", monospace; }
+    border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 3px 12px 3px 4px; font-size: 0.95rem; color: #F8FAFC; }
+  .pasos b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px;
+    background: #F8FAFC; color: var(--cg-primario-osc); font: 600 0.85rem "Fira Code", monospace; }
+  /* Recuadros que guían a quien usa la app por primera vez */
+  .guia { background: var(--cg-tarjeta); border: 1px solid var(--cg-borde); border-left: 4px solid var(--cg-secundario);
+    border-radius: 8px; padding: 12px 16px; margin: 4px 0 14px 0; font-size: 1.05rem; line-height: 1.55; }
+  .veredicto { background: #ECFDF5; border: 1px solid #A7F3D0; border-left: 5px solid var(--cg-exito); border-radius: 10px;
+    padding: 14px 18px; margin: 4px 0 16px 0; font-size: 1.12rem; line-height: 1.6; color: var(--cg-texto); }
+  .veredicto .titulo { font-size: 1.35rem; font-weight: 700; color: #065F46; margin-bottom: 4px; }
+  [data-testid="stCaptionContainer"] { font-size: 0.95rem; color: var(--cg-texto-suave); }
+  [data-testid="stExpander"] summary p { font-size: 1.02rem; font-weight: 500; }
+  [data-testid="stBaseButton-primary"] { min-height: 52px; font-size: 1.15rem; font-weight: 600; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   }
@@ -137,55 +147,58 @@ if "tablas" not in st.session_state:
 
 
 # ---------------------------------------------------------------- barra lateral
+# Aquí solo van los ajustes. Quien usa la app por primera vez no necesita tocarlos: ya traen los valores de la propuesta.
 with st.sidebar:
-    st.markdown("### CorteGen")
-    st.caption("Configura y presiona el botón. Los resultados aparecen en las pestañas 2 a 4.")
-    ejecutar = st.button("Ejecutar algoritmo genético", type="primary", width="stretch")
-    st.divider()
-    st.subheader("Máquina de corte")
-    perdida = st.number_input("Pérdida por corte (mm)", min_value=0, value=PARAMETROS["perdida_por_corte_mm"], step=1)
-    t_carga = st.number_input("Tiempo de carga por barra (s)", min_value=0.0,
-                              value=float(PARAMETROS["tiempo_carga_s"]), step=1.0)
-    t_corte = st.number_input("Tiempo por corte (s)", min_value=0.0, value=float(PARAMETROS["tiempo_corte_s"]), step=1.0)
-    t_ajuste = st.number_input("Tiempo por ajuste de medida (s)", min_value=0.0,
-                               value=float(PARAMETROS["tiempo_ajuste_s"]), step=1.0)
-    tarifa = st.number_input("Tarifa de la máquina (MXN por hora)", min_value=0.0,
-                             value=float(PARAMETROS["tarifa_maquina_mxn_h"]), step=10.0,
-                             help="Se usa en el informe económico para el gasto en maquinaria.")
+    st.markdown("### Ajustes")
+    st.caption("No hace falta cambiar nada para probar la app. Estos valores son los de la propuesta.")
+    with st.expander("Máquina de corte", expanded=True):
+        perdida = st.number_input("Lo que se come el disco en cada corte (mm)", min_value=0,
+                                  value=PARAMETROS["perdida_por_corte_mm"], step=1)
+        t_carga = st.number_input("Segundos para subir una barra a la mesa", min_value=0.0,
+                                  value=float(PARAMETROS["tiempo_carga_s"]), step=1.0)
+        t_corte = st.number_input("Segundos por cada corte", min_value=0.0,
+                                  value=float(PARAMETROS["tiempo_corte_s"]), step=1.0)
+        t_ajuste = st.number_input("Segundos para cambiar la medida del tope", min_value=0.0,
+                                   value=float(PARAMETROS["tiempo_ajuste_s"]), step=1.0)
+        tarifa = st.number_input("Costo de usar la máquina (MXN por hora)", min_value=0.0,
+                                 value=float(PARAMETROS["tarifa_maquina_mxn_h"]), step=10.0,
+                                 help="Se usa en el informe económico para el gasto en maquinaria.")
 
-    st.subheader("Algoritmo genético")
-    poblacion = st.number_input("Población (planes por generación)", min_value=3, value=50, step=1)
-    generaciones = st.number_input("Generaciones", min_value=0, value=200, step=10)
-    p_cruce = st.slider("Probabilidad de cruce por pareja", 0.0, 1.0, 0.8, 0.05)
-    mutacion_auto = st.checkbox("Mutación 1/(4N) por gen", value=True,
-                                help="En promedio muta un gen por hijo. N es el total de piezas.")
-    p_mutacion = None
-    if not mutacion_auto:
-        p_mutacion = st.slider("Probabilidad de mutación por gen", 0.0, 1.0, 0.01, 0.005, format="%.3f")
-    modo = st.radio(
-        "Selección de padres y sobrevivientes",
-        [DOMINANCIA, APTITUD],
-        format_func=lambda m: "NSGA-II (dominancia)" if m == DOMINANCIA else "Aptitud escalar",
-        help="NSGA-II conserva planes con compromisos distintos. La aptitud escalar se concentra en el mejor "
-             "compromiso según la fórmula A. En los dos modos se calcula la aptitud y nunca se pierde el mejor plan.",
-    )
-    semilla = st.number_input("Semilla", min_value=0, value=42, step=1)
+    with st.expander("Algoritmo genético (técnico)"):
+        poblacion = st.number_input("Población: planes que se prueban en cada ronda", min_value=3, value=50, step=1)
+        generaciones = st.number_input("Generaciones: rondas de mejora", min_value=0, value=200, step=10)
+        p_cruce = st.slider("Probabilidad de cruce por pareja", 0.0, 1.0, 0.8, 0.05)
+        mutacion_auto = st.checkbox("Mutación 1/(4N) por gen", value=True,
+                                    help="En promedio muta un gen por hijo. N es el total de piezas.")
+        p_mutacion = None
+        if not mutacion_auto:
+            p_mutacion = st.slider("Probabilidad de mutación por gen", 0.0, 1.0, 0.01, 0.005, format="%.3f")
+        modo = st.radio(
+            "Selección de padres y sobrevivientes",
+            [DOMINANCIA, APTITUD], key="modo_seleccion",
+            format_func=lambda m: "NSGA-II (dominancia)" if m == DOMINANCIA else "Aptitud escalar",
+            help="NSGA-II conserva planes con compromisos distintos. La aptitud escalar se concentra en el mejor "
+                 "compromiso según la fórmula A. En los dos modos se calcula la aptitud y nunca se pierde el mejor plan.",
+        )
+        semilla = st.number_input("Semilla (para repetir el mismo resultado)", min_value=0, value=42, step=1)
 
-    st.subheader("Comparación")
-    con_aleatoria = st.checkbox("Búsqueda aleatoria con el mismo presupuesto", value=True)
-    con_exacto = st.checkbox(f"Frente exacto (hasta {MAX_PIEZAS_EXACTO} piezas)", value=True)
+    with st.expander("Comparaciones extra (técnico)"):
+        con_aleatoria = st.checkbox("Búsqueda aleatoria con el mismo presupuesto", value=True)
+        con_exacto = st.checkbox(f"Frente exacto (hasta {MAX_PIEZAS_EXACTO} piezas)", value=True)
+    st.caption(f"CorteGen versión {__version__}")
 
-st.markdown(f"""
+st.markdown("""
 <div class="portada">
   <h1>CorteGen</h1>
-  <p>Planificación de cortes de perfiles de aluminio con un algoritmo genético multiobjetivo. Versión {__version__}.</p>
-  <div class="pasos"><span><b>1</b>Captura el pedido</span><span><b>2</b>Ejecuta el algoritmo</span>
-  <span><b>3</b>Revisa los planes</span><span><b>4</b>Córtalos en el taller 3D</span><span><b>5</b>Valida los resultados</span></div>
+  <p>Te dice cómo cortar las barras de aluminio para surtir los pedidos gastando menos material,
+  dejando menos sobrantes y usando menos tiempo de máquina.</p>
+  <div class="pasos"><span><b>1</b>Revisa el pedido</span><span><b>2</b>Calcula el mejor plan</span>
+  <span><b>3</b>Mira el plan que conviene</span><span><b>4</b>Míralo en el taller</span></div>
 </div>
 """, unsafe_allow_html=True)
 
 pestana_datos, pestana_resultados, pestana_taller, pestana_funciona = st.tabs(
-    ["1 · Pedido", "2 · Resultados", "3 · Taller", "4 · Cómo funciona"]
+    ["1 · Pedido", "2 · Mejor plan", "3 · Taller", "4 · Cómo funciona (técnico)"]
 )
 with pestana_resultados:
     pestana_planes = st.container()
@@ -194,107 +207,124 @@ with pestana_resultados:
 # "Cómo funciona" muestra una sección a la vez: así la pantalla no se amontona y solo se calcula lo que se ve.
 SECCIONES = ["Modelo", "Paso a paso", "Evolución", "Comparación", "Casos límite", "Rendimiento"]
 with pestana_funciona:
-    st.caption("Las tres primeras secciones explican el modelo y cómo aprende el algoritmo; "
-               "las tres últimas comprueban que funciona.")
+    st.markdown('<div class="guia">Esta parte explica <b>cómo funciona por dentro</b>: las fórmulas, cómo aprende '
+                'el algoritmo y las pruebas que demuestran que funciona. Elige una sección.</div>',
+                unsafe_allow_html=True)
     seccion = st.segmented_control("Sección", SECCIONES, default="Modelo", key="seccion",
                                    label_visibility="collapsed") or "Modelo"
     contenedor_seccion = st.container()
 
 # ------------------------------------------------------------------------- datos
 with pestana_datos:
-    izquierda, derecha = st.columns([3, 1])
+    st.markdown('<div class="guia"><b>¿Qué hay aquí?</b> Lo que piden los clientes y lo que tiene el taller. '
+                'Ya viene un ejemplo listo: si es tu primera vez, baja y presiona <b>«Calcular el mejor plan»</b>.'
+                '</div>', unsafe_allow_html=True)
+    izquierda, derecha = st.columns([3, 1], vertical_alignment="bottom")
     with izquierda:
-        nombre_escenario = st.selectbox("Escenario de ejemplo", [e["nombre"] for e in ESCENARIOS],
+        nombre_escenario = st.selectbox("Ejemplo a usar", [e["nombre"] for e in ESCENARIOS],
                                         index=[e["nombre"] for e in ESCENARIOS].index(st.session_state.escenario))
     with derecha:
-        st.write("")
-        st.write("")
-        if st.button("Cargar escenario", width="stretch"):
+        if st.button("Cargar escenario", width="stretch", help="Cambia las tablas por las del ejemplo elegido."):
             st.session_state.escenario = nombre_escenario
             cargar_escenario(next(e for e in ESCENARIOS if e["nombre"] == nombre_escenario))
     st.caption(next(e for e in ESCENARIOS if e["nombre"] == nombre_escenario)["descripcion"])
     version = st.session_state.version
 
-    st.subheader("Base de conocimiento")
-    col_mat, col_cat = st.columns([1.2, 3])
-    with col_mat:
-        st.markdown("**Materiales**")
-        materiales_editados = st.data_editor(
-            st.session_state.tablas["materiales"], num_rows="dynamic", width="stretch", key=f"materiales_{version}",
-            column_config={
-                "aleacion": st.column_config.TextColumn("Aleación"),
-                "nivel": st.column_config.NumberColumn("Nivel", min_value=1, step=1,
-                                                       help="Mayor número, mejor material."),
-            },
-        )
-        st.caption("Una pieza puede salir de su aleación o de una de nivel mayor, nunca de una menor.")
-    with col_cat:
-        st.markdown("**Catálogo de barras comerciales** (se compran, sin límite)")
-        catalogo_editado = st.data_editor(
-            st.session_state.tablas["catalogo"], num_rows="dynamic", width="stretch", key=f"catalogo_{version}",
-            column_config={
-                "id": st.column_config.TextColumn("Identificador"),
-                "perfil": st.column_config.TextColumn("Perfil"),
-                "aleacion": st.column_config.TextColumn("Aleación"),
-                "longitud_mm": st.column_config.NumberColumn("Longitud (mm)", min_value=1, step=1),
-                "precio_mxn": st.column_config.NumberColumn("Precio (MXN)", min_value=0.01, format="%.2f"),
-            },
-        )
-    st.markdown("**Inventario de retazos** (ya pagados: no cuestan, pero hay pocas unidades)")
-    inventario_editado = st.data_editor(
-        st.session_state.tablas["inventario"], num_rows="dynamic", width="stretch", key=f"inventario_{version}",
-        column_config={
-            "id": st.column_config.TextColumn("Identificador"),
-            "perfil": st.column_config.TextColumn("Perfil"),
-            "aleacion": st.column_config.TextColumn("Aleación"),
-            "longitud_mm": st.column_config.NumberColumn("Longitud (mm)", min_value=1, step=1),
-            "cantidad": st.column_config.NumberColumn("Unidades", min_value=0, step=1),
-        },
-    )
-
-    st.subheader("Pedido de los clientes")
-    with st.expander("Generar un pedido aleatorio con el catálogo actual"):
-        g1, g2, g3, g4 = st.columns(4)
-        lineas = g1.number_input("Renglones", min_value=1, value=6, step=1)
-        largo_min = g2.number_input("Longitud mínima (mm)", min_value=1, value=300, step=50)
-        largo_max = g3.number_input("Longitud máxima (mm)", min_value=1, value=2500, step=50)
-        clientes = g4.number_input("Clientes", min_value=1, value=2, step=1)
-        cant_min = g1.number_input("Cantidad mínima", min_value=1, value=1, step=1)
-        cant_max = g2.number_input("Cantidad máxima", min_value=1, value=5, step=1)
-        venta_m = g3.number_input("Precio de venta (MXN por metro)", min_value=0.0, value=130.0, step=5.0)
-        semilla_pedido = g4.number_input("Semilla del pedido", min_value=0, value=7, step=1)
-        if st.button("Generar pedido"):
-            try:
-                nuevo = generar_pedido(
-                    filas_de(materiales_editados), filas_de(catalogo_editado), int(lineas), int(largo_min),
-                    int(largo_max), int(cant_min), int(cant_max), int(clientes), float(venta_m),
-                    int(semilla_pedido), int(perdida),
-                )
-                st.session_state.tablas["materiales"] = materiales_editados
-                st.session_state.tablas["catalogo"] = catalogo_editado
-                st.session_state.tablas["inventario"] = inventario_editado
-                st.session_state.tablas["pedido"] = tabla("pedido", nuevo)
-                st.session_state.version += 1
-                st.rerun()
-            except ErrorDeValidacion as error:
-                for mensaje in error.errores:
-                    st.error(mensaje)
+    st.subheader("¿Qué piden los clientes?")
+    st.caption("Cada renglón es una medida que pide un cliente. Puedes cambiar los números o agregar renglones "
+               "al final de la tabla.")
     pedido_editado = st.data_editor(
         st.session_state.tablas["pedido"], num_rows="dynamic", width="stretch", key=f"pedido_{version}",
         column_config={
             "cliente": st.column_config.TextColumn("Cliente"),
-            "perfil": st.column_config.TextColumn("Perfil"),
-            "longitud_mm": st.column_config.NumberColumn("Longitud (mm)", min_value=1, step=1),
-            "cantidad": st.column_config.NumberColumn("Cantidad", min_value=1, step=1),
-            "aleacion_minima": st.column_config.TextColumn("Aleación mínima"),
+            "perfil": st.column_config.TextColumn("Tipo de perfil"),
+            "longitud_mm": st.column_config.NumberColumn("Medida (mm)", min_value=1, step=1),
+            "cantidad": st.column_config.NumberColumn("Cuántas piezas", min_value=1, step=1),
+            "aleacion_minima": st.column_config.TextColumn("Calidad mínima",
+                                                           help="Aleación de aluminio que pide el cliente."),
             "precio_venta_mxn": st.column_config.NumberColumn("Precio de venta por pieza (MXN)", min_value=0.0,
                                                               format="%.2f"),
         },
     )
     total = int(pd.to_numeric(pedido_editado["cantidad"], errors="coerce").fillna(0).sum())
-    st.caption(f"Total de piezas: {total}. Cada cromosoma tendrá {4 * total} genes (4 por pieza).")
+    resumen_1, resumen_2, resumen_3 = st.columns(3)
+    resumen_1.metric("Piezas del pedido", total)
+    resumen_2.metric("Clientes", pedido_editado["cliente"].dropna().nunique())
+    resumen_3.metric("Medidas distintas", pd.to_numeric(pedido_editado["longitud_mm"], errors="coerce").nunique())
     if total > 300:
-        st.warning("Con más de 300 piezas la ejecución puede tardar más de 20 segundos.")
+        st.warning("Con más de 300 piezas el cálculo puede tardar más de 20 segundos.")
+    with st.expander("Inventar un pedido al azar"):
+        g1, g2, g3, g4 = st.columns(4)
+        lineas = g1.number_input("Renglones", min_value=1, value=6, step=1)
+        largo_min = g2.number_input("Medida mínima (mm)", min_value=1, value=300, step=50)
+        largo_max = g3.number_input("Medida máxima (mm)", min_value=1, value=2500, step=50)
+        clientes = g4.number_input("Clientes", min_value=1, value=2, step=1)
+        cant_min = g1.number_input("Piezas mínimas por renglón", min_value=1, value=1, step=1)
+        cant_max = g2.number_input("Piezas máximas por renglón", min_value=1, value=5, step=1)
+        venta_m = g3.number_input("Precio de venta (MXN por metro)", min_value=0.0, value=130.0, step=5.0)
+        semilla_pedido = g4.number_input("Semilla del pedido", min_value=0, value=7, step=1)
+        pedir_aleatorio = st.button("Generar pedido")
+
+    st.subheader("¿Qué tiene el taller?")
+    st.caption("Esto es la base de conocimiento del sistema: qué barras se pueden comprar, qué pedazos hay "
+               "guardados y qué calidades de aluminio existen. Ábrelo si quieres verlo o cambiarlo.")
+    with st.expander("Barras que se pueden comprar"):
+        st.caption("Barras nuevas de la tienda. Se pueden comprar las que hagan falta.")
+        catalogo_editado = st.data_editor(
+            st.session_state.tablas["catalogo"], num_rows="dynamic", width="stretch", key=f"catalogo_{version}",
+            column_config={
+                "id": st.column_config.TextColumn("Clave"),
+                "perfil": st.column_config.TextColumn("Tipo de perfil"),
+                "aleacion": st.column_config.TextColumn("Calidad (aleación)"),
+                "longitud_mm": st.column_config.NumberColumn("Largo (mm)", min_value=1, step=1),
+                "precio_mxn": st.column_config.NumberColumn("Precio (MXN)", min_value=0.01, format="%.2f"),
+            },
+        )
+    with st.expander("Pedazos guardados (retazos)"):
+        st.caption("Sobrantes de trabajos anteriores. Ya están pagados, así que usarlos no cuesta, pero hay pocos.")
+        inventario_editado = st.data_editor(
+            st.session_state.tablas["inventario"], num_rows="dynamic", width="stretch", key=f"inventario_{version}",
+            column_config={
+                "id": st.column_config.TextColumn("Clave"),
+                "perfil": st.column_config.TextColumn("Tipo de perfil"),
+                "aleacion": st.column_config.TextColumn("Calidad (aleación)"),
+                "longitud_mm": st.column_config.NumberColumn("Largo (mm)", min_value=1, step=1),
+                "cantidad": st.column_config.NumberColumn("Cuántos hay", min_value=0, step=1),
+            },
+        )
+    with st.expander("Calidades de aluminio"):
+        st.caption("Mientras más alto el nivel, mejor el aluminio. Una pieza puede salir de la calidad que pidió "
+                   "el cliente o de una mejor, nunca de una peor.")
+        materiales_editados = st.data_editor(
+            st.session_state.tablas["materiales"], num_rows="dynamic", width="stretch", key=f"materiales_{version}",
+            column_config={
+                "aleacion": st.column_config.TextColumn("Aleación"),
+                "nivel": st.column_config.NumberColumn("Nivel", min_value=1, step=1, help="Mayor número, mejor material."),
+            },
+        )
+
+    if pedir_aleatorio:
+        try:
+            nuevo = generar_pedido(
+                filas_de(materiales_editados), filas_de(catalogo_editado), int(lineas), int(largo_min),
+                int(largo_max), int(cant_min), int(cant_max), int(clientes), float(venta_m),
+                int(semilla_pedido), int(perdida),
+            )
+            st.session_state.tablas["materiales"] = materiales_editados
+            st.session_state.tablas["catalogo"] = catalogo_editado
+            st.session_state.tablas["inventario"] = inventario_editado
+            st.session_state.tablas["pedido"] = tabla("pedido", nuevo)
+            st.session_state.version += 1
+            st.rerun()
+        except ErrorDeValidacion as error:
+            for mensaje in error.errores:
+                st.error(mensaje)
+
+    st.divider()
+    ejecutar = st.button("Calcular el mejor plan", type="primary", width="stretch")
+    st.caption("Tarda unos segundos. Cuando termine, ve a la pestaña «2 · Mejor plan». Los datos de la máquina y del "
+               "algoritmo están en el menú de ajustes de la izquierda (flecha » arriba a la izquierda).")
+    zona_progreso = st.container()
 
 
 def armar_problema():
@@ -368,39 +398,42 @@ if seccion == "Modelo":
 
 # --------------------------------------------------------------------- ejecución
 if ejecutar:
-    try:
-        problema = armar_problema()
-        config = ConfigAG(int(poblacion), int(generaciones), float(p_cruce), p_mutacion, int(semilla), modo)
-        config.validar()
-    except ErrorDeValidacion as error:
-        st.session_state.salida = None
-        for mensaje in error.errores:
-            st.error(mensaje)
-    else:
-        barra = st.progress(0.0, text="Evolucionando la población...")
-        resultado = ejecutar_ag(
-            problema, config,
-            al_avanzar=lambda g, total: barra.progress((g + 1) / (total + 1), text=f"Generación {g} de {total}"),
-        )
-        barra.empty()
-        salida = {
-            "problema": problema,
-            "resultado": resultado,
-            "tres": seleccionar_tres(resultado.poblacion),
-            "ffd": first_fit_decreasing(problema),
-            "aleatoria": None,
-            "exacto": None,
-        }
-        if con_aleatoria:
-            with st.spinner("Búsqueda aleatoria..."):
-                salida["aleatoria"] = busqueda_aleatoria(problema, resultado.evaluaciones, config.semilla)
-        if con_exacto and problema.n <= MAX_PIEZAS_EXACTO:
-            with st.spinner("Calculando el frente exacto..."):
-                salida["exacto"] = frente_exacto(problema)
-        st.session_state.salida = salida
+    with zona_progreso:
+        try:
+            problema = armar_problema()
+            config = ConfigAG(int(poblacion), int(generaciones), float(p_cruce), p_mutacion, int(semilla), modo)
+            config.validar()
+        except ErrorDeValidacion as error:
+            st.session_state.salida = None
+            for mensaje in error.errores:
+                st.error(mensaje)
+        else:
+            barra = st.progress(0.0, text="Buscando el mejor plan...")
+            resultado = ejecutar_ag(
+                problema, config,
+                al_avanzar=lambda g, total: barra.progress((g + 1) / (total + 1),
+                                                           text=f"Buscando el mejor plan: ronda {g} de {total}"),
+            )
+            barra.empty()
+            salida = {
+                "problema": problema,
+                "resultado": resultado,
+                "tres": seleccionar_tres(resultado.poblacion),
+                "ffd": first_fit_decreasing(problema),
+                "aleatoria": None,
+                "exacto": None,
+            }
+            if con_aleatoria:
+                with st.spinner("Comparando con una búsqueda al azar..."):
+                    salida["aleatoria"] = busqueda_aleatoria(problema, resultado.evaluaciones, config.semilla)
+            if con_exacto and problema.n <= MAX_PIEZAS_EXACTO:
+                with st.spinner("Calculando todas las soluciones posibles para comparar..."):
+                    salida["exacto"] = frente_exacto(problema)
+            st.session_state.salida = salida
+            st.success("Listo. Abre la pestaña «2 · Mejor plan» para ver el resultado.")
 
 salida = st.session_state.salida
-SIN_RESULTADOS = "Revisa los datos y presiona «Ejecutar algoritmo genético» en la barra lateral."
+SIN_RESULTADOS = "Todavía no hay resultados. Ve a la pestaña «1 · Pedido» y presiona «Calcular el mejor plan»."
 
 
 def comparacion_como_dict(salida) -> dict:
@@ -464,6 +497,58 @@ def mostrar_comprobaciones(problema, plan) -> None:
     )
 
 
+def duracion(segundos: float) -> str:
+    """9 min 20 s en lugar de 560 s."""
+    minutos, resto = divmod(round(segundos), 60)
+    return f"{minutos} min {resto} s" if minutos else f"{resto} s"
+
+
+def comparacion_en_palabras(r, f) -> str:
+    """Diferencias del plan recomendado contra la forma sencilla, dichas como en el taller."""
+    partes = []
+    if r[0] < f[0]:
+        partes.append(f"ahorra ${f[0] - r[0]:,.0f} en material")
+    elif r[0] > f[0]:
+        partes.append(f"gasta ${r[0] - f[0]:,.0f} más en material")
+    if r[1] < f[1]:
+        partes.append(f"deja {f[1] - r[1]} pedazo{'s' if f[1] - r[1] > 1 else ''} sobrante{'s' if f[1] - r[1] > 1 else ''} menos")
+    elif r[1] > f[1]:
+        partes.append(f"deja {r[1] - f[1]} sobrante{'s' if r[1] - f[1] > 1 else ''} más")
+    if r[2] < f[2]:
+        partes.append(f"termina {duracion(f[2] - r[2])} antes")
+    elif r[2] > f[2]:
+        partes.append(f"tarda {duracion(r[2] - f[2])} más")
+    if not partes:
+        return "Sale igual que la forma sencilla de cortar: en este pedido no había nada que mejorar."
+    texto = ", ".join(partes[:-1]) + (" y " if len(partes) > 1 else "") + partes[-1]
+    return f"Comparado con la forma sencilla de cortar, {texto}."
+
+
+def mostrar_opcion(problema, plan, numero: int) -> None:
+    """Todo lo de un plan, de lo más visual a lo más detallado."""
+    st.markdown("**Así se cortan las barras.** Cada fila es una barra; cada color es un cliente; "
+                "lo gris del final es lo que sobra y las barras rayadas son retazos guardados.")
+    st.plotly_chart(figura_plan(plan, problema.perdida_corte_mm, problema.clientes), width="stretch",
+                    key=f"plan_{numero}")
+    st.markdown("**Hoja de corte para el operador:** de qué barra sale cada pieza y para qué cliente.")
+    st.dataframe(pd.DataFrame(hoja_de_corte(plan)), hide_index=True, width="stretch")
+    col_informe, col_check = st.columns(2)
+    with col_informe:
+        st.markdown("**Cuentas del pedido** (informe económico)")
+        st.dataframe(pd.DataFrame(tabla_informe(problema, plan)), hide_index=True, width="stretch",
+                     column_config={"Importe (MXN)": st.column_config.NumberColumn(format="%.2f")})
+    with col_check:
+        st.markdown("**Revisión del plan**")
+        mostrar_comprobaciones(problema, plan)
+    with st.expander("Detalle por barra"):
+        st.dataframe(pd.DataFrame(tabla_barras(plan)), hide_index=True, width="stretch")
+    st.markdown("**Paso a paso de la máquina** (abre una barra para ver sus movimientos)")
+    for barra_plan in plan.barras:
+        with st.expander(f"Barra {barra_plan.id_barra} ({barra_plan.fuente.descripcion})"):
+            for paso, texto in enumerate(operaciones(barra_plan), start=1):
+                st.write(f"{paso}. {texto}")
+
+
 # ------------------------------------------------------------------------ planes
 with pestana_planes:
     if salida is None:
@@ -471,88 +556,89 @@ with pestana_planes:
     else:
         problema, resultado, tres = salida["problema"], salida["resultado"], salida["tres"]
         recomendado, ffd = tres[0]["individuo"], salida["ffd"]
-        st.subheader("Plan recomendado contra el método sencillo")
         valores_r, valores_f = triple_legible(recomendado.objetivos), triple_legible(ffd.objetivos)
-        utilidad_r = informe_economico(problema, recomendado.plan)["utilidad"] / 100
+        plan_r = recomendado.plan
+        compradas = sum(b.fuente.origen == COMPRA for b in plan_r.barras)
+        retazos = len(plan_r.barras) - compradas
+        st.markdown(
+            f'<div class="veredicto"><div class="titulo">Conviene la opción 1</div>Usa <b>{len(plan_r.barras)} '
+            f'barras</b> ({compradas} compradas y {retazos} retazos guardados), gasta <b>${valores_r[0]:,.0f}</b> en '
+            f'material, deja <b>{valores_r[1]} pedazos sobrantes</b> y la máquina trabaja <b>{duracion(valores_r[2])}</b>.'
+            f'<br>{comparacion_en_palabras(valores_r, valores_f)}</div>', unsafe_allow_html=True)
+
+        utilidad_r = informe_economico(problema, plan_r)["utilidad"] / 100
         utilidad_f = informe_economico(problema, ffd)["utilidad"] / 100
+        def con_signo(valor: float, formato: str) -> str:
+            return ("+" if valor > 0 else "-") + formato.format(abs(valor))
+
+        def con_signo_tiempo(valor: float) -> str:
+            return ("+" if valor > 0 else "-") + duracion(abs(valor))
+
         tarjetas = st.columns(5)
-        for zona, etiqueta, actual, base, formato, inverso in (
-            (tarjetas[0], "Costo de material", valores_r[0], valores_f[0], "${:,.0f}", True),
-            (tarjetas[1], "Sobrantes", valores_r[1], valores_f[1], "{}", True),
-            (tarjetas[2], "Tiempo de corte", valores_r[2], valores_f[2], "{:g} s", True),
-            (tarjetas[3], "Utilidad", utilidad_r, utilidad_f, "${:,.2f}", False),
-            (tarjetas[4], "Aptitud", recomendado.aptitud, aptitud(ffd.objetivos, resultado.referencias), "{:.4f}", False),
+        for zona, etiqueta, actual, base, mostrar, cambio, inverso, ayuda in (
+            (tarjetas[0], "Material", valores_r[0], valores_f[0], lambda v: f"${v:,.0f}",
+             lambda d: con_signo(d, "${:,.0f}"), True,
+             "Lo que cuestan las barras que hay que comprar (C). Los retazos guardados no cuestan."),
+            (tarjetas[1], "Sobrantes", valores_r[1], valores_f[1], lambda v: f"{v}",
+             lambda d: con_signo(d, "{:g}"), True, "Cuántos pedazos quedan sin usar al final (F)."),
+            (tarjetas[2], "Tiempo de máquina", valores_r[2], valores_f[2], duracion,
+             con_signo_tiempo, True, "Subir barras, cortar y cambiar la medida del tope (T)."),
+            (tarjetas[3], "Ganancia", utilidad_r, utilidad_f, lambda v: f"${v:,.0f}",
+             lambda d: con_signo(d, "${:,.0f}"), False, "Lo que se cobra menos material y máquina."),
+            (tarjetas[4], "Calificación", recomendado.aptitud, aptitud(ffd.objetivos, resultado.referencias),
+             lambda v: f"{v:.3f}", lambda d: con_signo(d, "{:.3f}"), False,
+             "Aptitud A: junta costo, sobrantes y tiempo en un solo número. Más alto es mejor."),
         ):
             diferencia = actual - base
-            zona.metric(etiqueta, formato.format(actual),
-                        delta=f"{diferencia:+,.4g} contra FFD" if diferencia else None,
-                        delta_color="inverse" if inverso else "normal",
-                        help=None if diferencia else "Igual que el método sencillo.")
-        st.caption("Las flechas comparan con First Fit Decreasing (acomodar de la pieza más larga a la más corta). "
-                   "Verde significa que el plan del algoritmo es mejor en ese punto.")
-        st.divider()
-        a, b, c, d, e = st.columns(5)
-        a.metric("Piezas del pedido", problema.n)
-        b.metric("Clientes", len(problema.clientes))
-        c.metric("Evaluaciones", resultado.evaluaciones)
-        d.metric("Tiempo de cómputo", f"{resultado.tiempo_computo_s:.2f} s")
-        e.metric("No dominados encontrados", len(resultado.frente_archivo))
-        st.caption(
-            f"{resultado.motivo_parada} Selección: "
-            f"{'NSGA-II (dominancia)' if resultado.config.seleccion == DOMINANCIA else 'aptitud escalar'}. "
-            f"Semilla {resultado.config.semilla}. Mutación por gen: {resultado.p_mutacion_usada:.4f} "
-            f"({resultado.genes_mutados} genes mutados en total)."
-        )
+            zona.metric(etiqueta, mostrar(actual), help=ayuda,
+                        delta=cambio(diferencia) if diferencia else "igual",
+                        delta_color=("inverse" if inverso else "normal") if diferencia else "off",
+                        delta_arrow="auto" if diferencia else "off")
+        st.caption("Debajo de cada número está la diferencia contra la forma sencilla de cortar: primero las piezas "
+                   "más largas, en la primera barra donde quepan (First Fit Decreasing). Verde quiere decir que el plan "
+                   "del algoritmo sale mejor en ese punto.")
 
-        st.subheader("Tres planes de la población final")
-        st.write(
-            "El individuo 1 es el de mayor aptitud (plan recomendado). Los otros dos son planes distintos elegidos por "
-            "rango y diversidad, para ver alternativas con otro equilibrio entre costo, sobrantes y tiempo. "
-            "Rango 1 significa que ningún otro plan de la población lo supera en los tres objetivos a la vez."
-        )
-        st.dataframe(pd.DataFrame([
-            fila_resumen(f"Individuo {n}", el["individuo"].plan, el["individuo"].aptitud,
-                         el["individuo"].rango, el["repetido"])
-            for n, el in enumerate(tres, start=1)
-        ]), hide_index=True, width="stretch")
-
-        st.plotly_chart(figura_informe(
-            [(f"Individuo {n}", informe_economico(problema, el["individuo"].plan)) for n, el in enumerate(tres, start=1)]
-            + [("First Fit Decreasing", informe_economico(problema, salida["ffd"]))]
-        ), width="stretch", key="informe_general")
-
-        for numero, (zona, elegido) in enumerate(
-            zip(st.tabs([f"Individuo {n}" for n in range(1, len(tres) + 1)]), tres), start=1
-        ):
+        st.subheader("Las tres opciones que encontró")
+        st.caption("La opción 1 es la recomendada. Las otras dos son planes distintos que el algoritmo también "
+                   "encontró, por si conviene otro equilibrio entre dinero, sobrantes y tiempo.")
+        etiquetas_opcion = [f"Opción {n}" + (" · recomendada" if n == 1 else "") for n in range(1, len(tres) + 1)]
+        for numero, (zona, elegido) in enumerate(zip(st.tabs(etiquetas_opcion), tres), start=1):
             with zona:
                 plan = elegido["individuo"].plan
                 if elegido["repetido"]:
-                    st.warning("Este individuo repite el plan físico de otro ya mostrado.")
-                st.write(f"Aptitud A = {elegido['individuo'].aptitud:.4f}. {texto_objetivos(plan)}.")
-                st.plotly_chart(figura_plan(plan, problema.perdida_corte_mm, problema.clientes), width="stretch",
-                                key=f"plan_{numero}")
-                st.markdown("**Hoja de corte**: de qué barra sale cada pieza y para qué cliente")
-                st.dataframe(pd.DataFrame(hoja_de_corte(plan)), hide_index=True, width="stretch")
-                col_informe, col_check = st.columns(2)
-                with col_informe:
-                    st.markdown("**Informe económico**")
-                    st.dataframe(pd.DataFrame(tabla_informe(problema, plan)), hide_index=True, width="stretch",
-                                 column_config={"Importe (MXN)": st.column_config.NumberColumn(format="%.2f")})
-                with col_check:
-                    st.markdown("**Comprobaciones**")
-                    mostrar_comprobaciones(problema, plan)
-                with st.expander("Detalle por barra"):
-                    st.dataframe(pd.DataFrame(tabla_barras(plan)), hide_index=True, width="stretch")
-                st.markdown("**Secuencia de operaciones**")
-                for barra_plan in plan.barras:
-                    with st.expander(f"Barra {barra_plan.id_barra} ({barra_plan.fuente.descripcion})"):
-                        for paso, texto in enumerate(operaciones(barra_plan), start=1):
-                            st.write(f"{paso}. {texto}")
+                    st.warning("Esta opción repite el mismo plan físico de otra ya mostrada.")
+                costo, sobrantes, tiempo = triple_legible(plan.objetivos)
+                st.write(f"Material ${costo:,.0f} · {sobrantes} sobrantes · {duracion(tiempo)} de máquina · "
+                         f"calificación {elegido['individuo'].aptitud:.3f}")
+                mostrar_opcion(problema, plan, numero)
 
-        st.plotly_chart(figura_desglose_tiempo(
-            [(f"Individuo {n}", el["individuo"].plan) for n, el in enumerate(tres, start=1)],
-            problema.t_carga_ms, problema.t_corte_ms, problema.t_ajuste_ms,
-        ), width="stretch", key="desglose")
+        with st.expander("Comparar las tres opciones lado a lado"):
+            st.dataframe(pd.DataFrame([
+                fila_resumen(f"Opción {n} (individuo {n})", el["individuo"].plan, el["individuo"].aptitud,
+                             el["individuo"].rango, el["repetido"])
+                for n, el in enumerate(tres, start=1)
+            ]), hide_index=True, width="stretch")
+            st.caption("Rango 1 significa que ningún otro plan de la población lo supera en los tres objetivos a la vez.")
+            st.plotly_chart(figura_informe(
+                [(f"Opción {n}", informe_economico(problema, el["individuo"].plan)) for n, el in enumerate(tres, start=1)]
+                + [("Forma sencilla", informe_economico(problema, salida["ffd"]))]
+            ), width="stretch", key="informe_general")
+            st.plotly_chart(figura_desglose_tiempo(
+                [(f"Opción {n}", el["individuo"].plan) for n, el in enumerate(tres, start=1)],
+                problema.t_carga_ms, problema.t_corte_ms, problema.t_ajuste_ms,
+            ), width="stretch", key="desglose")
+
+        with st.expander("Datos técnicos de la ejecución"):
+            a, b, c = st.columns(3)
+            a.metric("Evaluaciones", resultado.evaluaciones)
+            b.metric("Tiempo de cómputo", f"{resultado.tiempo_computo_s:.2f} s")
+            c.metric("No dominados encontrados", len(resultado.frente_archivo))
+            st.caption(
+                f"{resultado.motivo_parada} Selección: "
+                f"{'NSGA-II (dominancia)' if resultado.config.seleccion == DOMINANCIA else 'aptitud escalar'}. "
+                f"Semilla {resultado.config.semilla}. Mutación por gen: {resultado.p_mutacion_usada:.4f} "
+                f"({resultado.genes_mutados} genes mutados en total)."
+            )
 
 # ------------------------------------------------------------------ taller en vivo
 with pestana_taller:
@@ -560,42 +646,44 @@ with pestana_taller:
         st.info(SIN_RESULTADOS)
     else:
         problema, tres = salida["problema"], salida["tres"]
-        opciones = {f"Individuo {n} del algoritmo": el["individuo"].plan for n, el in enumerate(tres, start=1)}
-        opciones["Método sencillo (FFD)"] = salida["ffd"]
+        opciones = {f"Opción {n}" + (" (recomendada)" if n == 1 else ""): el["individuo"].plan
+                    for n, el in enumerate(tres, start=1)}
+        opciones["Forma sencilla (FFD)"] = salida["ffd"]
+        st.markdown('<div class="guia"><b>¿Qué hay aquí?</b> El plan visto como si estuvieras en la mesa de corte. '
+                    'Elige qué quieres ver.</div>', unsafe_allow_html=True)
         modo_taller = st.radio(
-            "Qué mostrar",
-            ["Corte en 3D", "Carrera: plan recomendado contra el método sencillo", "Un solo plan en movimiento"],
-            horizontal=True, key="modo_taller",
+            "Qué quieres ver",
+            ["Cortar en 3D", "Carrera contra la forma sencilla", "Ver un plan cortándose"],
+            horizontal=True, key="modo_taller", label_visibility="collapsed",
         )
-        if modo_taller == "Corte en 3D":
-            st.write(
-                "Corta tú mismo el plan, barra por barra. Mueve la línea roja sobre la barra de abajo (o escribe el "
-                "largo) y la misma línea se mueve en la vista 3D. Al presionar «Aceptar corte» baja el disco, se "
-                "descuenta la pérdida del disco y la pieza se va al carril de su cliente. Los anillos de color en la "
-                "barra marcan dónde corta el plan del algoritmo."
+        if modo_taller == "Cortar en 3D":
+            st.markdown(
+                "1. Mueve la **línea roja** sobre la barra de abajo (o escribe la medida). En la vista 3D se mueve igual.\n"
+                "2. Presiona **«Aceptar corte»**: baja el disco, corta y la pieza se va a la fila de su cliente.\n"
+                "3. ¿No quieres hacerlo a mano? Presiona **«Cortar todo el plan»** y mira cómo lo hace solo."
             )
-            elegido_3d = st.selectbox("Plan", list(opciones), key="plan_3d")
+            elegido_3d = st.selectbox("Plan a cortar", list(opciones), key="plan_3d")
             componentes.html(html_taller3d(datos_3d(problema, opciones[elegido_3d], elegido_3d)),
-                             height=640, scrolling=False)
-            st.caption("El grosor del perfil está exagerado para que se vea; los largos sí están a escala. Si una "
-                       "medida no está en el plan, el tramo va al estante de sobrantes, igual que en el taller.")
+                             height=690, scrolling=False)
+            st.caption("Los anillos de color sobre la barra marcan dónde corta el plan. El grosor del perfil está "
+                       "exagerado para que se vea; los largos sí están a escala. Si cortas una medida que no está en el "
+                       "plan, ese pedazo va al estante de sobrantes, y si no cabe por lo que se come el disco, no deja cortar.")
         else:
-            st.write(
-                "Simulación del taller: cada barra entra a la mesa, el tope se ajusta a la medida, el disco corta y la "
-                "pieza cae en la caja de su cliente. Los sobrantes van al estante gris. El reloj usa los mismos tiempos "
-                "de carga, corte y ajuste con los que se calcula T, así que la animación dura exactamente lo que dice "
-                "cada plan."
-            )
             if modo_taller.startswith("Carrera"):
-                carriles = [("Algoritmo genético (plan recomendado)", tres[0]["individuo"].plan),
-                            ("Método sencillo (FFD)", salida["ffd"])]
+                st.markdown("Los dos planes trabajan al mismo tiempo en dos mesas. Gana el que termina primero; "
+                            "abajo se ve cuánto gastó y cuánto sobró cada uno.")
+                carriles = [("Algoritmo genético (opción 1)", tres[0]["individuo"].plan),
+                            ("Forma sencilla (FFD)", salida["ffd"])]
             else:
+                st.markdown("Cada barra entra a la mesa, el tope se ajusta a la medida, el disco corta y la pieza cae "
+                            "en la caja de su cliente. Lo que sobra va al estante gris.")
                 elegido_taller = st.selectbox("Plan", list(opciones), key="plan_2d")
                 carriles = [(elegido_taller, opciones[elegido_taller])]
             componentes.html(html_taller(datos_simulacion(problema, carriles)),
                              height=70 + 362 * len(carriles) + (60 if len(carriles) == 2 else 10), scrolling=False)
-            st.caption("Barras grises lisas: compradas. Barras rayadas: retazos del inventario. La línea de abajo marca "
-                       "cuándo entra cada barra y la marca verde cuándo termina el plan.")
+            st.caption("Barras grises lisas: compradas. Barras rayadas: retazos guardados. El reloj usa los mismos "
+                       "tiempos de carga, corte y ajuste con los que se calcula el tiempo de máquina (T), así que la "
+                       "animación dura exactamente lo que dice cada plan.")
 
 # ------------------------------------------------------------------- paso a paso
 if seccion == "Paso a paso":

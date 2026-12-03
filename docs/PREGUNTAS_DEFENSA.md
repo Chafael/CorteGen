@@ -141,7 +141,7 @@ Ahí no hay ventaja: con 3 a 9 piezas la búsqueda aleatoria encuentra práctica
 Con 80 piezas FFD cuesta $10,000, deja 25 sobrantes y tarda 2,450 s. Los mejores valores del algoritmo genético fueron $9,600 (mediana; $9,400 en la mejor semilla), entre 14 y 17 sobrantes según la semilla y 2,300 s de mediana.
 
 **¿Qué ganancia deja el pedido?**
-La pestaña Resultados tiene el informe: ingreso por cliente, gasto en material, gasto en maquinaria (tiempo por tarifa) y utilidad. En el escenario del taller el plan recomendado deja $423.33 de utilidad contra $409.17 del plan FFD, y la gráfica compara los tres planes con FFD.
+La pestaña «Mejor plan» tiene el informe (Cuentas del pedido): ingreso por cliente, gasto en material, gasto en maquinaria (tiempo por tarifa) y utilidad. En el escenario del taller el plan recomendado deja $423.33 de utilidad contra $409.17 del plan FFD, y la gráfica compara los tres planes con FFD.
 
 **¿Qué pasa si meto una pieza que no cabe, un perfil que no existe o una aleación que no se vende?**
 Está la sección Casos límite: 27 situaciones de ese tipo que se ejecutan en el momento y muestran lo esperado junto a lo obtenido. Las entradas inválidas se rechazan con un mensaje que dice qué renglón está mal.

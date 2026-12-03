@@ -13,14 +13,14 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Se abre en el navegador. La interfaz sigue el orden del trabajo, en cuatro pestañas:
+Se abre en el navegador. Está pensada para alguien que nunca la ha usado: ya trae un pedido de ejemplo, así que basta con presionar «Calcular el mejor plan». Tiene cuatro pestañas:
 
-1. Pedido: escenario de ejemplo, materiales, catálogo, retazos y pedido.
-2. Resultados: el plan recomendado contra el método sencillo, los tres planes con su hoja de corte e informe, y al final las descargas en JSON y CSV.
-3. Taller: el corte en 3D, la carrera del plan recomendado contra el método sencillo y la animación de un solo plan.
-4. Cómo funciona: una sección a la vez entre Modelo (variables, ecuaciones, restricciones y rangos), Paso a paso (decodificador, cruce y mutación), Evolución, Comparación con otros métodos, Casos límite y Rendimiento.
+1. Pedido: lo que piden los clientes y, en secciones que se abren, lo que tiene el taller (barras que se pueden comprar, retazos guardados y calidades de aluminio, que juntos son la base de conocimiento). Abajo está el botón «Calcular el mejor plan».
+2. Mejor plan: una frase que dice qué plan conviene y cuánto mejora a la forma sencilla de cortar, cinco tarjetas (material, sobrantes, tiempo de máquina, ganancia y calificación) y las tres opciones, cada una con su dibujo, hoja de corte para el operador, cuentas del pedido y revisión. Al final están las descargas en JSON y CSV.
+3. Taller: el corte en 3D, la carrera contra la forma sencilla y la animación de un solo plan.
+4. Cómo funciona (técnico): una sección a la vez entre Modelo (variables, ecuaciones, restricciones, rangos y estructuras de datos), Paso a paso (decodificador, cruce y mutación), Evolución, Comparación con otros métodos, Casos límite y Rendimiento.
 
-Antes eran siete pestañas y cinco subpestañas. Se juntaron sin quitar nada, para que la pantalla no se viera amontonada; en «Cómo funciona» solo se calcula la sección que está abierta.
+Los ajustes de la máquina y del algoritmo están en el menú de la izquierda, cerrado al inicio porque no hace falta tocarlos para probar la app. En la pantalla se habla como en el taller («forma sencilla», «calificación», «sobrantes») y el nombre técnico aparece al lado o en la ayuda de cada dato (First Fit Decreasing, aptitud A, F).
 
 El botón para ejecutar está arriba en la barra lateral.
 
@@ -162,6 +162,8 @@ Para el corte en 3D buscamos algo ya hecho que se pudiera consumir. No lo encont
 ## Diseño de la interfaz
 
 El diseño sale del skill UI UX Pro Max. Para un tablero con muchos datos recomendó el estilo Data-Dense Dashboard: indicadores en fila, tarjetas compactas y cifras en Fira Code para que los números se comparen en columna. Su paleta por defecto era azul con ámbar, pero la cambiamos por la gris pizarra del mismo skill, porque el gris no compite con los colores de los clientes y de las piezas, que son los que importan al leer un corte. La decisión y los colores exactos están en `design-system/cortegen/pages/interfaz.md`.
+
+Después de leer los requerimientos otra vez, ajustamos la interfaz para quien no sabe del tema: letra base de 17 px, títulos en Fira Sans, recuadros que dicen qué hay en cada pestaña y qué hacer, y todo lo técnico dentro de secciones que se abren solo si se necesitan.
 
 También seguimos sus reglas de accesibilidad: contraste mínimo de 4.5:1, anillo de foco visible al navegar con teclado, transiciones de menos de 300 ms y, si el sistema tiene activado "reducir movimiento", el disco del taller deja de girar y no suelta chispas.
 
