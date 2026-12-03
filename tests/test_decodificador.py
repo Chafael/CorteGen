@@ -1,7 +1,7 @@
 """El decodificador reproduce ejemplos hechos a mano y siempre da planes válidos."""
 import random
 
-from cortegen.decodificador import decodificar, describir_paso
+from cortegen.decodificador import decodificar
 from cortegen.modelo import crear_problema, crear_problema_simple
 from cortegen.pedidos import generar_pedido
 from cortegen.plan import verificar_plan
@@ -50,17 +50,6 @@ def test_no_usa_un_retazo_mas_veces_de_las_que_existe():
     plan = decodificar(problema, [0.1, 0.2, 0.3] + [0.99] * 3 + [0] * 3 + [0] * 3)
     assert sum(1 for b in plan.barras if b.fuente.id == "R1") == 1
     assert verificar_plan(problema, plan)["existencias_ok"]
-
-
-def test_la_traza_no_cambia_el_plan_y_explica_cada_pieza():
-    problema = crear_problema_simple([(1800, 2), (900, 2)], [("B4000", 4000, 400), ("B6000", 6000, 600)])
-    claves = [0.1, 0.3, 0.2, 0.4] + [0, 0, 0, 0.5] + [0] * 8
-    traza = []
-    assert decodificar(problema, claves, traza) == decodificar(problema, claves)
-    assert [paso["pieza"].id_pieza for paso in traza] == ["P1", "P3", "P2", "P4"]
-    assert [paso["abre"] for paso in traza] == [True, False, True, False]
-    assert traza[-1]["restante"] == 1294
-    assert all(describir_paso(paso, 3) for paso in traza)
 
 
 def test_cualquier_cromosoma_da_un_plan_valido():

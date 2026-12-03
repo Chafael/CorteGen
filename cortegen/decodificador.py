@@ -23,8 +23,8 @@ def elegir(clave: float, opciones: int) -> int:
     return min(int(clave * opciones), opciones - 1)
 
 
-def decodificar(problema: Problema, claves: list[float], traza: list | None = None) -> Plan:
-    """Construye el plan. Si se pasa una lista en `traza`, guarda cada paso de la construcción."""
+def decodificar(problema: Problema, claves: list[float]) -> Plan:
+    """Construye el plan a partir de las claves."""
     n = problema.n
     if len(claves) != 4 * n:
         raise ValueError(f"Se esperaban {4 * n} claves y llegaron {len(claves)}.")
@@ -46,8 +46,6 @@ def decodificar(problema: Problema, claves: list[float], traza: list | None = No
         ]
         total_opciones = len(opciones) + 1
         eleccion = elegir(asignacion[i], total_opciones)
-        antes = [(j + 1, restantes[j]) for j in opciones]
-        aleaciones, presentaciones = [], []
 
         if eleccion < len(opciones):
             barra = opciones[eleccion]
@@ -71,64 +69,5 @@ def decodificar(problema: Problema, claves: list[float], traza: list | None = No
         restantes[barra] = 0 if sin_corte else restantes[barra] - longitud - perdida
         contenido[barra].append(i)
 
-        if traza is not None:
-            traza.append({
-                "pieza": pieza,
-                "claves": (prioridad[i], asignacion[i], material[i], presentacion[i]),
-                "opciones": antes,
-                "total_opciones": total_opciones,
-                "eleccion": eleccion,
-                "abre": eleccion >= len(opciones),
-                "aleaciones": aleaciones,
-                "presentaciones": [f.id for f in presentaciones],
-                "barra": barra + 1,
-                "fuente": fuentes[barra],
-                "sin_corte": sin_corte,
-                "restante": restantes[barra],
-                "estado": [
-                    (fuentes[j], [problema.piezas[x] for x in contenido[j]], restantes[j])
-                    for j in range(len(fuentes))
-                ],
-            })
-
     return construir_plan(problema, list(zip(fuentes, contenido)))
 
-
-def describir_paso(paso: dict, perdida: int) -> list[str]:
-    """Explica en texto un paso de la traza: qué opciones había y cómo eligió cada clave."""
-    pieza = paso["pieza"]
-    p, a, m, s = paso["claves"]
-    lineas = [
-        f"Pieza {pieza.id_pieza}: {pieza.longitud_mm} mm de {pieza.perfil}, mínimo {pieza.aleacion_minima}, "
-        f"para {pieza.cliente}. Le toca ahora porque su clave de orden p = {p:.3f} es la menor de las que faltan."
-    ]
-    if paso["opciones"]:
-        donde = ", ".join(f"barra {num} (le quedan {resto} mm)" for num, resto in paso["opciones"])
-        lineas.append(f"Barras abiertas compatibles donde cabe: {donde}. Con abrir otra son {paso['total_opciones']} opciones.")
-    else:
-        lineas.append("No cabe en ninguna barra abierta compatible, así que la única opción es abrir una.")
-    lineas.append(
-        f"Clave de barra a = {a:.3f}: opción entero({a:.3f} x {paso['total_opciones']}) = {paso['eleccion']} "
-        "(se cuenta desde 0), " + ("que es abrir una barra nueva." if paso["abre"] else f"que es la barra {paso['barra']}.")
-    )
-    if paso["abre"]:
-        aleaciones = paso["aleaciones"]
-        fuente = paso["fuente"]
-        lineas.append(
-            f"Aleaciones permitidas (la pedida o mejores): {', '.join(aleaciones)}. Clave de material m = {m:.3f}: "
-            f"opción entero({m:.3f} x {len(aleaciones)}) = {aleaciones.index(fuente.aleacion)}, que es {fuente.aleacion}."
-        )
-        presentaciones = paso["presentaciones"]
-        lineas.append(
-            f"Barras de {fuente.aleacion} donde cabe: {', '.join(presentaciones)}. Clave de presentación s = {s:.3f}: "
-            f"opción entero({s:.3f} x {len(presentaciones)}) = {presentaciones.index(fuente.id)}, que es "
-            f"{fuente.descripcion}. Se abre la barra {paso['barra']}."
-        )
-    if paso["sin_corte"]:
-        lineas.append("La pieza mide exactamente el tramo que quedaba: se usa completo, sin corte.")
-    else:
-        lineas.append(
-            f"Se descuentan {pieza.longitud_mm} mm de la pieza y {perdida} mm del corte. "
-            f"A la barra {paso['barra']} le quedan {paso['restante']} mm."
-        )
-    return lineas

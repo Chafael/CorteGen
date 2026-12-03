@@ -1,7 +1,6 @@
 """Gráficas de la interfaz (Plotly)."""
 from __future__ import annotations
 
-from collections import Counter
 
 import plotly.graph_objects as go
 
@@ -132,10 +131,11 @@ def figura_evolucion(historial: list[dict], objetivo: str) -> go.Figure:
     """Mejor valor y promedio por generación: aptitud A (máximo) o un objetivo C, F, T (mínimo)."""
     convertir = {"A": lambda v: v, "C": mxn, "F": lambda v: v, "T": segundos}[objetivo]
     titulo = {
-        "A": "Aptitud A = producto de 1/(1 + x/x_ref)", "C": "Costo C (MXN)",
-        "F": "Sobrantes F (tramos)", "T": "Tiempo T (s)",
+        "A": "Calificación del plan en cada ronda (aptitud A, más alto es mejor)",
+        "C": "Dinero en material en cada ronda (C, MXN)",
+        "F": "Pedazos sobrantes en cada ronda (F)", "T": "Tiempo de máquina en cada ronda (T, s)",
     }[objetivo]
-    mejor, nombre_mejor = ("max", "Máximo de la población") if objetivo == "A" else ("min", "Mínimo de la población")
+    mejor, nombre_mejor = ("max", "Mejor plan de la ronda") if objetivo == "A" else ("min", "Mejor plan de la ronda")
     generaciones = [h["generacion"] for h in historial]
     fig = go.Figure()
     fig.add_scatter(
@@ -143,37 +143,16 @@ def figura_evolucion(historial: list[dict], objetivo: str) -> go.Figure:
         y=[convertir(h[f"{objetivo}_{mejor}"]) for h in historial], line=dict(color=AZUL, width=2),
     )
     fig.add_scatter(
-        name="Promedio de la población", x=generaciones, mode="lines",
+        name="Promedio de la ronda", x=generaciones, mode="lines",
         y=[convertir(h[f"{objetivo}_prom"]) for h in historial], line=dict(color=NARANJA, width=2),
     )
     _base(fig, titulo, 380 if objetivo == "A" else 340)
     fig.update_layout(hovermode="x unified")
-    fig.update_xaxes(title_text="Generación")
+    fig.update_xaxes(title_text="Ronda (generación)")
     if objetivo == "F":
         fig.update_yaxes(tickformat=".1f")
     if objetivo == "A":
-        fig.update_yaxes(tickformat=".3f", title_text="Aptitud")
-    return fig
-
-
-def figura_dispersion(triples: list[tuple], eje_x: str, eje_y: str) -> go.Figure:
-    """Compara dos objetivos de los planes no dominados. `triples` viene en (MXN, tramos, s)."""
-    indice = {"C": 0, "F": 1, "T": 2}
-    nombre = {"C": "Costo C (MXN)", "F": "Sobrantes F (tramos)", "T": "Tiempo T (s)"}
-    fig = go.Figure()
-    fig.add_scatter(
-        x=[t[indice[eje_x]] for t in triples], y=[t[indice[eje_y]] for t in triples],
-        mode="markers", marker=dict(color=AZUL, size=11, line=dict(color="white", width=2)),
-        hovertext=[f"C = ${t[0]:,.2f}<br>F = {t[1]} tramos<br>T = {t[2]:g} s" for t in triples],
-        hoverinfo="text", showlegend=False,
-    )
-    _base(fig, f"{eje_x} contra {eje_y}", 300)
-    fig.update_xaxes(title_text=nombre[eje_x])
-    fig.update_yaxes(title_text=nombre[eje_y])
-    if eje_x == "F":
-        fig.update_xaxes(dtick=1)
-    if eje_y == "F":
-        fig.update_yaxes(dtick=1)
+        fig.update_yaxes(tickformat=".3f", title_text="Calificación")
     return fig
 
 
@@ -195,125 +174,6 @@ def figura_desglose_tiempo(planes: list[tuple[str, Plan]], t_carga_ms: int, t_co
     _base(fig, "Desglose del tiempo operativo (s)", 320)
     fig.update_layout(barmode="stack", bargap=0.5)
     fig.update_yaxes(title_text="Segundos")
-    return fig
-
-
-def figura_construccion(estado: list, perdida_corte_mm: int, barra_actual: int) -> go.Figure:
-    """Barras a medio construir, en el orden en que se incorporaron las piezas.
-
-    `estado` es la foto de un paso de la traza del decodificador. La última
-    pieza de `barra_actual` (numerada desde 1) se resalta.
-    """
-    grupos = {
-        "Pieza ya colocada": dict(color=AZUL, texto="white", x=[], base=[], y=[], text=[]),
-        "Pieza recién colocada": dict(color=NARANJA, texto="white", x=[], base=[], y=[], text=[]),
-        "Pérdida por corte": dict(color=TINTA, texto="white", x=[], base=[], y=[], text=[]),
-        "Tramo restante": dict(color=SOBRANTE, texto=TINTA, x=[], base=[], y=[], text=[]),
-    }
-
-    def agregar(nombre, ancho, base, etiqueta, texto=""):
-        g = grupos[nombre]
-        g["x"].append(ancho); g["base"].append(base); g["y"].append(etiqueta); g["text"].append(texto)
-
-    etiquetas = []
-    for numero, (fuente, piezas, restante) in enumerate(estado, start=1):
-        etiqueta = f"Barra {numero} · {fuente.id}"
-        etiquetas.append(etiqueta)
-        posicion = 0
-        for orden, pieza in enumerate(piezas, start=1):
-            reciente = numero == barra_actual and orden == len(piezas)
-            agregar("Pieza recién colocada" if reciente else "Pieza ya colocada",
-                    pieza.longitud_mm, posicion, etiqueta, f"{pieza.id_pieza} · {pieza.longitud_mm}")
-            posicion += pieza.longitud_mm
-            lleno_exacto = restante == 0 and orden == len(piezas) and posicion == fuente.longitud_mm
-            if not lleno_exacto and perdida_corte_mm > 0:
-                agregar("Pérdida por corte", perdida_corte_mm, posicion, etiqueta)
-                posicion += perdida_corte_mm
-        if restante > 0:
-            agregar("Tramo restante", restante, posicion, etiqueta, f"quedan {restante}")
-
-    fig = go.Figure()
-    for nombre, g in grupos.items():
-        fig.add_bar(
-            name=nombre, orientation="h", x=g["x"], base=g["base"], y=g["y"], text=g["text"],
-            textposition="inside", insidetextanchor="middle", textfont=dict(color=g["texto"]),
-            hoverinfo="skip", marker=dict(color=g["color"], line=dict(color="white", width=1)),
-        )
-    _base(fig, "Barras en construcción (mm)", 150 + 46 * len(estado))
-    fig.update_layout(
-        barmode="overlay", bargap=0.35, margin=dict(l=10, r=10, t=80, b=10),
-        legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="left", x=0),
-        uniformtext=dict(minsize=9, mode="hide"),
-    )
-    fig.update_traces(textangle=0)
-    fig.update_yaxes(categoryorder="array", categoryarray=etiquetas[::-1], showgrid=False)
-    fig.update_xaxes(title_text="Longitud (mm)", rangemode="tozero")
-    return fig
-
-
-def figura_animacion(instantaneas: list[list[tuple]], eje_x: str, eje_y: str) -> go.Figure:
-    """Población generación por generación en el plano de dos objetivos.
-
-    Cada punto es un grupo de individuos con los mismos valores; su tamaño crece
-    con la cantidad de individuos. Se distingue el primer frente del resto.
-    """
-    indice = {"C": 0, "F": 1, "T": 2}
-    nombre = {"C": "Costo C (MXN)", "F": "Sobrantes F (tramos)", "T": "Tiempo T (s)"}
-    convertir = {"C": mxn, "F": lambda v: v, "T": segundos}
-    ix, iy, cx, cy = indice[eje_x], indice[eje_y], convertir[eje_x], convertir[eje_y]
-
-    total = len(instantaneas)
-    paso = max(1, (total - 1) // 100)  # como mucho unos 100 cuadros
-    generaciones = sorted(set(range(0, total, paso)) | {total - 1})
-
-    def trazas(generacion: int) -> list:
-        cuenta = Counter((cx(o[ix]), cy(o[iy]), rango == 1) for o, rango in instantaneas[generacion])
-        resultado = []
-        for primer_frente, etiqueta, color in ((False, "Dominados", "#a3a299"), (True, "Primer frente", AZUL)):
-            puntos = [(x, y, n) for (x, y, frente), n in cuenta.items() if frente == primer_frente]
-            resultado.append(go.Scatter(
-                name=etiqueta, mode="markers",
-                x=[p[0] for p in puntos], y=[p[1] for p in puntos],
-                marker=dict(color=color, size=[min(8 + 4 * p[2] ** 0.5, 40) for p in puntos],
-                            line=dict(color="white", width=2), opacity=0.9),
-                hovertext=[f"{p[2]} individuo(s)<br>{eje_x} = {p[0]:g}<br>{eje_y} = {p[1]:g}" for p in puntos],
-                hoverinfo="text",
-            ))
-        return resultado
-
-    xs = [cx(o[ix]) for foto in instantaneas for o, _ in foto]
-    ys = [cy(o[iy]) for foto in instantaneas for o, _ in foto]
-    margen_x = (max(xs) - min(xs)) * 0.08 or 1
-    margen_y = (max(ys) - min(ys)) * 0.08 or 1
-
-    fig = go.Figure(
-        data=trazas(generaciones[0]),
-        frames=[go.Frame(data=trazas(g), name=str(g)) for g in generaciones],
-    )
-    _base(fig, f"Población por generación: {eje_x} contra {eje_y}", 520)
-    fig.update_xaxes(title_text=nombre[eje_x], range=[min(xs) - margen_x, max(xs) + margen_x])
-    fig.update_yaxes(title_text=nombre[eje_y], range=[min(ys) - margen_y, max(ys) + margen_y])
-    fig.update_layout(
-        margin=dict(l=10, r=10, t=50, b=110),
-        legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1),
-        updatemenus=[dict(
-            type="buttons", direction="left", x=0, y=-0.32, xanchor="left", yanchor="top", showactive=False,
-            buttons=[
-                dict(label="Reproducir", method="animate",
-                     args=[None, dict(frame=dict(duration=150, redraw=False), transition=dict(duration=100),
-                                      fromcurrent=True)]),
-                dict(label="Pausa", method="animate",
-                     args=[[None], dict(frame=dict(duration=0, redraw=False), mode="immediate")]),
-            ],
-        )],
-        sliders=[dict(
-            x=0.2, len=0.8, y=-0.25, yanchor="top",
-            currentvalue=dict(prefix="Generación "),
-            steps=[dict(label=str(g), method="animate",
-                        args=[[str(g)], dict(frame=dict(duration=0, redraw=False), mode="immediate")])
-                   for g in generaciones],
-        )],
-    )
     return fig
 
 

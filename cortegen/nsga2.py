@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import random
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .aptitud import aptitud, referencias_aptitud
 from .decodificador import decodificar
@@ -78,10 +78,6 @@ class ResultadoAG:
     config: ConfigAG
     p_mutacion_usada: float
     referencias: tuple[int, int, int]
-    # Para la animación: por generación, (objetivos, rango) de cada individuo,
-    # y el plan de mayor aptitud.
-    instantaneas: list[list[tuple]] = field(default_factory=list)
-    planes_destacados: list[Plan] = field(default_factory=list)
 
 
 def _torneo(poblacion: list[Individuo], modo: str, rng: random.Random) -> Individuo:
@@ -207,13 +203,6 @@ def ejecutar_ag(problema: Problema, config: ConfigAG, al_avanzar=None) -> Result
     poblacion = [evaluar([rng.random() for _ in range(genes)], 0) for _ in range(config.poblacion)]
     poblacion = _supervivencia(poblacion, config.poblacion, config.seleccion, rng)  # asigna rango y distancia
     historial = [_registro(0, poblacion, evaluaciones)]
-    instantaneas, destacados = [], []
-
-    def fotografiar() -> None:
-        instantaneas.append([(ind.objetivos, ind.rango) for ind in poblacion])
-        destacados.append(max(poblacion, key=lambda ind: (ind.aptitud, -ind.id)).plan)
-
-    fotografiar()
     if al_avanzar:
         al_avanzar(0, config.generaciones)
 
@@ -232,7 +221,6 @@ def ejecutar_ag(problema: Problema, config: ConfigAG, al_avanzar=None) -> Result
                     hijos.append(evaluar(claves, generacion))
         poblacion = _supervivencia(poblacion + hijos, config.poblacion, config.seleccion, rng)
         historial.append(_registro(generacion, poblacion, evaluaciones))
-        fotografiar()
         if al_avanzar:
             al_avanzar(generacion, config.generaciones)
 
@@ -247,6 +235,4 @@ def ejecutar_ag(problema: Problema, config: ConfigAG, al_avanzar=None) -> Result
         config=config,
         p_mutacion_usada=p_mutacion,
         referencias=referencias,
-        instantaneas=instantaneas,
-        planes_destacados=destacados,
     )

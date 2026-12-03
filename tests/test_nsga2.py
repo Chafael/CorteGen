@@ -60,7 +60,7 @@ def test_presupuesto_poblacion_y_validez(seleccion):
     resultado = ejecutar_ag(problema, ConfigAG(poblacion=21, generaciones=15, semilla=1, seleccion=seleccion))
     assert resultado.evaluaciones == 21 * 16          # P*(G+1), también con población impar
     assert len(resultado.poblacion) == 21
-    assert len(resultado.historial) == 16 and len(resultado.instantaneas) == 16
+    assert len(resultado.historial) == 16
     assert resultado.p_mutacion_usada == pytest.approx(1 / (4 * problema.n))
     for individuo in resultado.poblacion:
         chequeo = verificar_plan(problema, individuo.plan)

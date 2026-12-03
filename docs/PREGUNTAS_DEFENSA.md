@@ -14,7 +14,7 @@ Repartir piezas en barras es un problema de corte de material en una dimensión,
 Para tener contra qué comparar. En pedidos chicos sabemos cuál es la respuesta correcta y podemos decir si el algoritmo genético la encontró. Además está comprobado con un segundo método independiente (enumerar todas las particiones) en `tests/test_referencias.py`.
 
 **¿Por qué no usar la regla sencilla de mayor a menor (First Fit Decreasing)?**
-Porque da un solo plan y no mira el tiempo ni los sobrantes. La dejamos como referencia. En el escenario del taller FFD cuesta $2,700, deja 9 sobrantes y tarda 730 s; el algoritmo genético encontró $2,500 de costo, 6 sobrantes y 540 s como mejores valores, y superó a FFD en las 10 semillas. Se ve en la sección Comparación de «Cómo funciona», lado a lado.
+Porque da un solo plan y no mira el tiempo ni los sobrantes. La dejamos como referencia. En el escenario del taller FFD cuesta $2,700, deja 9 sobrantes y tarda 730 s; el algoritmo genético encontró $2,500 de costo, 6 sobrantes y 540 s como mejores valores, y superó a FFD en las 10 semillas. Se ve en el paso 3 (Resultados), en las tarjetas y en la comparación lado a lado.
 
 ## Sobre las variables de decisión
 
@@ -28,7 +28,7 @@ No. Es un resultado: depende de cómo se acomodaron las piezas. Si la pusiéramo
 El catálogo es dato (base de conocimiento). Lo que decide el algoritmo es cuál opción del catálogo usar para cada barra, igual que en la recolección de basura se decide qué camión del catálogo sale. Esa elección cambia el costo, los sobrantes y el tiempo.
 
 **¿Por qué el material es una decisión?**
-Porque a veces conviene subir de calidad. Si el cliente pide 6063 y hay un retazo de 6061 ya pagado, usarlo cuesta $0 en vez de comprar una barra. También puede salir más barato comprar una sola barra de 6061 para piezas de las dos calidades que dos barras separadas. Los dos casos están en Casos límite y en el escenario "El retazo de mejor aleación".
+Porque a veces conviene subir de calidad. Si el cliente pide 6063 y hay un retazo de 6061 ya pagado, usarlo cuesta $0 en vez de comprar una barra. También puede salir más barato comprar una sola barra de 6061 para piezas de las dos calidades que dos barras separadas. Se ve en el escenario "El retazo de mejor aleación".
 
 **¿Y si el algoritmo baja la calidad para ahorrar?**
 No puede. El decodificador solo ofrece la aleación pedida o mejores. El caso "Nunca bajar de calidad" lo muestra: el retazo de 6063 cabe por longitud, pero la pieza pide 6061 y se compra una barra nueva. Cada plan trae la comprobación "Cada pieza sale de su perfil y de su aleación o una mejor".
@@ -51,7 +51,7 @@ Porque los objetivos tienen escalas muy distintas: $2,700 contra 9 tramos contra
 En la sección Evolución está la gráfica del máximo y el promedio por generación. En el escenario del taller sube de 0.1467 en la generación 0 a 0.1698. El máximo nunca baja porque el mejor plan siempre sobrevive.
 
 **Si tienen aptitud, ¿para qué NSGA-II?**
-Usamos los dos y los comparamos. La aptitud elige el plan recomendado y mide la evolución. NSGA-II selecciona por dominancia y conserva planes con compromisos distintos. Con selección solo por aptitud la población se amontona en un compromiso y pierde los extremos: recuperó el frente exacto completo en 7 de 10 semillas con 8 piezas y en 5 de 10 con 9, contra 10 y 9 con NSGA-II. Con 40 piezas, NSGA-II superó a FFD en 9 de 10 semillas y la selección por aptitud en 4 de 10. La interfaz permite cambiar de modo.
+Usamos los dos y los comparamos. La aptitud elige el plan recomendado y mide la evolución. NSGA-II selecciona por dominancia y conserva planes con compromisos distintos. Con selección solo por aptitud la población se amontona en un compromiso y pierde los extremos: recuperó el frente exacto completo en 7 de 10 semillas con 8 piezas y en 5 de 10 con 9, contra 10 y 9 con NSGA-II. Con 40 piezas, NSGA-II superó a FFD en 9 de 10 semillas y la selección por aptitud en 4 de 10. La comparación entre los dos modos está en el caso de rendimiento R7.
 
 **¿La aptitud y la dominancia pueden contradecirse?**
 No. Si un plan domina a otro, cada factor de su aptitud es igual o mayor y al menos uno es mayor, así que su aptitud es mayor. Hay una prueba que lo revisa con todos los pares de 60 puntos al azar.
@@ -74,7 +74,7 @@ Porque ya se pagaron en un trabajo anterior. Usarlos no es una compra nueva. Lo 
 Un individuo es un plan completo para todo el pedido, escrito como 4N números entre 0 y 1. La población son 50 planes distintos para el mismo pedido. No tiene que ver con cuántas piezas o barras hay.
 
 **¿Cómo se convierte una clave en una decisión?**
-Con q opciones, la elegida es la número `entero(clave × q)`. Por ejemplo, con dos barras abiertas donde cabe la pieza más la opción de abrir otra son 3 opciones; una clave de 0.7 da `entero(2.1) = 2`, que es abrir otra. La sección Paso a paso muestra esta cuenta para cada pieza.
+Con q opciones, la elegida es la número `entero(clave × q)`. Por ejemplo, con dos barras abiertas donde cabe la pieza más la opción de abrir otra son 3 opciones; una clave de 0.7 da `entero(2.1) = 2`, que es abrir otra.
 
 **¿Por qué números reales y no una lista de piezas por barra?**
 Con una lista directa, al cruzar dos planes es fácil que una pieza quede repetida o que falte. Con claves (Bean, 1994) cualquier vector se convierte en un plan válido. Lo probamos con 200 pedidos al azar de varios perfiles, aleaciones y retazos: ninguno perdió ni duplicó piezas, bajó de calidad o gastó un retazo dos veces.
@@ -100,7 +100,7 @@ Torneo binario: se toman dos individuos al azar y pasa el mejor. Con NSGA-II, el
 Rango 1 son los planes que nadie supera en los tres objetivos a la vez; rango 2, los que solo superan los de rango 1, y así. La distancia mide qué tan solos están dentro de su frente; se prefiere a los aislados para no perder alternativas.
 
 **¿Cómo es el cruce?**
-Uniforme, con probabilidad 0.8 por pareja. Cada gen del hijo 1 viene del padre A o del B con probabilidad 0.5 y el hijo 2 recibe el contrario. En Paso a paso está coloreado gen por gen.
+Uniforme, con probabilidad 0.8 por pareja. Cada gen del hijo 1 viene del padre A o del B con probabilidad 0.5 y el hijo 2 recibe el contrario.
 
 **¿Por qué mutación de 1/(4N)?**
 Para que en promedio cambie un gen por hijo sin importar el tamaño del pedido. Con 20 piezas son 80 genes y la probabilidad por gen es 1/80.
@@ -129,7 +129,7 @@ Lo comparamos con probar planes al azar usando el mismo decodificador y el mismo
 Puede pasar en una corrida. Con la semilla 42 en el escenario del taller, la búsqueda aleatoria encontró un plan de $2,500, 7 sobrantes y 630 s, que supera al de $2,500, 8 sobrantes y 660 s del algoritmo genético. Pero el plan recomendado del algoritmo (aptitud 0.1698) es mejor que todos los de la aleatoria (máximo 0.1601), y en 10 semillas la mediana de cobertura es 100 % a favor del algoritmo y 0 % al revés. Por eso reportamos 10 semillas y no una sola corrida.
 
 **¿Cómo demuestran que el sistema rinde bien y no fue una corrida con suerte?**
-La sección Rendimiento tiene 3 casos principales y 7 que los respaldan. Por ejemplo, el pedido de 80 piezas gana al método sencillo en los tres objetivos (P1), y eso se repite con 5 semillas distintas (R1), no lo logra probar al azar con el mismo esfuerzo (R2) y mejora conforme avanzan las rondas (R3). Los 10 casos se ejecutan en el momento, delante del profesor.
+La página «Para el maestro» tiene 3 casos principales y 7 que los respaldan. Por ejemplo, el pedido de 80 piezas gana al método sencillo en los tres objetivos (P1), y eso se repite con 5 semillas distintas (R1), no lo logra probar al azar con el mismo esfuerzo (R2) y mejora conforme avanzan las rondas (R3). Los 10 casos se ejecutan en el momento, delante del profesor.
 
 **¿Los retazos de verdad ayudan o solo complican el modelo?**
 Ayudan. El mismo pedido del taller cuesta $3,620 sin retazos y $2,500 con ellos (caso R4). Y el ahorro no viene de romper reglas: de 1,000 planes armados al azar, los 1,000 respetan la calidad y las existencias (caso R5).
@@ -141,13 +141,13 @@ Ahí no hay ventaja: con 3 a 9 piezas la búsqueda aleatoria encuentra práctica
 Con 80 piezas FFD cuesta $10,000, deja 25 sobrantes y tarda 2,450 s. Los mejores valores del algoritmo genético fueron $9,600 (mediana; $9,400 en la mejor semilla), entre 14 y 17 sobrantes según la semilla y 2,300 s de mediana.
 
 **¿Qué ganancia deja el pedido?**
-La pestaña «Mejor plan» tiene el informe (Cuentas del pedido): ingreso por cliente, gasto en material, gasto en maquinaria (tiempo por tarifa) y utilidad. En el escenario del taller el plan recomendado deja $423.33 de utilidad contra $409.17 del plan FFD, y la gráfica compara los tres planes con FFD.
+El paso 3 (Resultados) tiene el informe en «Cuentas del pedido»: ingreso por cliente, gasto en material, gasto en maquinaria (tiempo por tarifa) y utilidad. En el escenario del taller el plan recomendado deja $423.33 de utilidad contra $409.17 del plan FFD, y la gráfica compara los tres planes con FFD.
 
 **¿Qué pasa si meto una pieza que no cabe, un perfil que no existe o una aleación que no se vende?**
-Está la sección Casos límite: 27 situaciones de ese tipo que se ejecutan en el momento y muestran lo esperado junto a lo obtenido. Las entradas inválidas se rechazan con un mensaje que dice qué renglón está mal.
+Las entradas inválidas se rechazan con un mensaje que dice qué renglón está mal, y las pruebas automáticas (`tests/test_modelo_y_cortes.py`) revisan esos casos: calidad que sube y nunca baja, retazos que se acaban, pérdida de 0 mm y medidas que no caben.
 
 **¿Por qué dos piezas de 3000 mm no salen de una barra de 6000?**
-Porque el disco se come 3 mm al separarlas. Con pérdida de 0 mm sí salen; los dos casos están en Casos límite.
+Porque el disco se come 3 mm al separarlas. Con pérdida de 0 mm sí salen; las pruebas automáticas revisan los dos casos.
 
 ## Sobre la interfaz
 

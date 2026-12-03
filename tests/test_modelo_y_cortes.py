@@ -90,6 +90,11 @@ def test_casos_de_borde_de_una_barra():
     assert secuenciar(6000, [5998], 3) is None
 
 
+def test_sin_perdida_de_disco_dos_mitades_si_salen():
+    # Con 3 mm de disco dos piezas de 3000 no caben en 6000; con 0 mm sí.
+    assert secuenciar(6000, [3000, 3000], 0)[1:] == (True, 1, 1, 0)
+
+
 def test_la_secuencia_agrupa_medidas_iguales():
     orden, sin_corte, cortes, ajustes, sobrante = secuenciar(6000, [900, 1800, 900, 1800], 3)
     assert [[900, 1800, 900, 1800][i] for i in orden] == [1800, 1800, 900, 900]

@@ -13,16 +13,16 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Se abre en el navegador. Está pensada para alguien que nunca la ha usado: ya trae un pedido de ejemplo, así que basta con presionar «Calcular el mejor plan». Tiene cuatro pestañas:
+Se abre en el navegador. Está pensada para alguien que nunca la ha usado y sigue un recorrido de cuatro pasos, más una página para el maestro:
 
-1. Pedido: lo que piden los clientes y, en secciones que se abren, lo que tiene el taller (barras que se pueden comprar, retazos guardados y calidades de aluminio, que juntos son la base de conocimiento). Abajo está el botón «Calcular el mejor plan».
-2. Mejor plan: una frase que dice qué plan conviene y cuánto mejora a la forma sencilla de cortar, cinco tarjetas (material, sobrantes, tiempo de máquina, ganancia y calificación) y las tres opciones, cada una con su dibujo, hoja de corte para el operador, cuentas del pedido y revisión. Al final están las descargas en JSON y CSV.
-3. Taller: el corte en 3D, la carrera contra la forma sencilla y la animación de un solo plan.
-4. Cómo funciona (técnico): una sección a la vez entre Modelo (variables, ecuaciones, restricciones, rangos y estructuras de datos), Paso a paso (decodificador, cruce y mutación), Evolución, Comparación con otros métodos, Casos límite y Rendimiento.
+1. Datos: aquí se llenan los datos, en tres partes. A, lo que piden los clientes. B, lo que tiene el taller (barras que se pueden comprar, retazos guardados y calidades de aluminio; es la base de conocimiento). C, cómo trabaja la máquina (lo que se come el disco, tiempos y costo por hora). Ya viene un ejemplo lleno y se puede inventar un pedido al azar.
+2. Calcular: explica en palabras qué decide el programa para cada pieza y qué busca, tiene los ajustes del algoritmo (opcionales) y el botón «Calcular el mejor plan». Al terminar muestra la gráfica de cómo fue mejorando la calificación ronda por ronda.
+3. Resultados: una frase que dice qué plan conviene y cuánto mejora a la forma sencilla de cortar, cinco tarjetas (material, sobrantes, tiempo de máquina, ganancia y calificación) y las tres opciones, cada una con su dibujo, hoja de corte, cuentas del pedido, revisión, detalle por barra y movimientos de la máquina. Después la comparación de las tres opciones con la forma sencilla y las descargas.
+4. Taller: el corte en 3D, la carrera contra la forma sencilla y la animación de un solo plan.
 
-Los ajustes de la máquina y del algoritmo están en el menú de la izquierda, cerrado al inicio porque no hace falta tocarlos para probar la app. En la pantalla se habla como en el taller («forma sencilla», «calificación», «sobrantes») y el nombre técnico aparece al lado o en la ayuda de cada dato (First Fit Decreasing, aptitud A, F).
+Para el maestro: el problema, las variables de decisión, la base de conocimiento, qué se optimiza (C, F, T y la calificación A, en versión corta), las reglas, las estructuras de datos, las salidas y los 10 casos de rendimiento.
 
-El botón para ejecutar está arriba en la barra lateral.
+En la pantalla se habla como en el taller («forma sencilla», «calificación», «sobrantes») y el nombre técnico aparece al lado o en la ayuda de cada dato (First Fit Decreasing, aptitud A).
 
 Pruebas y protocolo de evaluación:
 
@@ -47,12 +47,11 @@ CorteGen/
     aptitud.py              función de aptitud y rangos de cada variable
     dominancia.py           comparación por dominancia, frentes y distancia de diversidad
     nsga2.py                algoritmo genético programado por nosotros (NSGA-II o aptitud escalar)
-    referencias.py          First Fit Decreasing, búsqueda aleatoria y frente exacto
+    referencias.py          First Fit Decreasing (la forma sencilla), y búsqueda aleatoria y frente exacto para los casos de rendimiento
     pedidos.py              escenarios de ejemplo y pedidos aleatorios
     resultados.py           selección de planes, hoja de corte, informe y exportaciones
     graficas.py             gráficas de la interfaz
     diagnostico.py          medición de los operadores de cruce y mutación
-    casos.py                casos límite que se ejecutan y se comparan con lo esperado
     rendimiento.py          3 casos de buen rendimiento y 7 que los respaldan
     taller.py               línea de tiempo del Taller en vivo
     web/taller.html         animación del Taller en vivo (HTML y JavaScript, sin internet)
@@ -67,7 +66,7 @@ CorteGen/
   docs/PREGUNTAS_DEFENSA.md preguntas que puede hacer el profesor y cómo responderlas
   experimentos/             protocolo de evaluación
   resultados/               salida del protocolo (CSV y JSON)
-  tests/                    pruebas automáticas (113)
+  tests/                    pruebas automáticas (85)
 ```
 
 ## El modelo en corto
@@ -91,7 +90,7 @@ Función de aptitud: `A = 1/(1 + C/C_ref) * 1/(1 + F/F_ref) * 1/(1 + T/T_ref)`. 
 
 Restricciones: cada pieza sale exactamente una vez; de una barra de su mismo perfil; de su aleación o de una mejor, nunca de una peor; sin pasarse de la longitud de la barra contando los milímetros de cada corte; y sin usar más retazos de los que hay.
 
-Las ecuaciones completas, los rangos de cada variable y las estructuras de datos están en `docs/MODELO.md` y en la pestaña Modelo de la interfaz.
+Las ecuaciones completas, los rangos de cada variable y las estructuras de datos están en `docs/MODELO.md`; la página «Para el maestro» de la interfaz trae la versión corta.
 
 ## Decisiones y por qué las tomamos
 
@@ -113,13 +112,11 @@ Operadores. Torneo binario. Cruce uniforme con probabilidad 0.8 por pareja. Muta
 
 - Taller en vivo: una animación del taller trabajando. Cada barra entra a la mesa, el tope se ajusta, el disco corta y cada pieza cae en la caja de su cliente; los sobrantes se acomodan en un estante. Tiene reloj, costo acumulado y un modo de carrera en el que el plan del algoritmo y el del método sencillo trabajan al mismo tiempo. La línea de tiempo se arma con las mismas duraciones de carga, corte y ajuste que la fórmula de T, así que cada animación dura exactamente el T de su plan (lo comprueba `tests/test_taller.py`).
 
-- Plan de corte de tres individuos: barras dibujadas con cada pieza del color de su cliente, retazos marcados, pérdida por corte y sobrantes.
+- Plan de corte de tres opciones (individuos): barras dibujadas con cada pieza del color de su cliente, retazos marcados, pérdida por corte y sobrantes.
 - Hoja de corte: de qué barra sale cada pieza, en qué posición, para qué cliente y si sube de calidad.
 - Informe económico: ingreso por cliente, gasto en material, gasto en maquinaria y utilidad, comparado contra First Fit Decreasing.
-- Evolución de la aptitud por generación, evolución de C, F y T, animación de la población y el mejor plan de cada generación.
-- Paso a paso del decodificador y un ejemplo de cruce y mutación con cada gen coloreado.
-- Comparación con First Fit Decreasing, búsqueda aleatoria y frente exacto.
-- Casos límite (27) que se ejecutan en el momento.
+- Evolución de la aptitud por generación, y de C, F y T.
+- Comparación con First Fit Decreasing.
 - Casos de rendimiento: 3 principales que muestran buenos resultados y 7 de respaldo que los justifican (ver abajo).
 - Exportación a JSON y CSV.
 
@@ -135,7 +132,7 @@ Al crecer el pedido aparece la diferencia. Con 40 y 80 piezas la búsqueda aleat
 
 ## Casos de rendimiento
 
-La pestaña Rendimiento ejecuta 10 casos con semillas fijas y la configuración por defecto. Tardan alrededor de un minuto y `tests/test_rendimiento.py` comprueba que se cumplan.
+La página «Para el maestro» ejecuta 10 casos con semillas fijas y la configuración por defecto. Tardan alrededor de un minuto y `tests/test_rendimiento.py` comprueba que se cumplan.
 
 Casos principales:
 
@@ -163,7 +160,7 @@ Para el corte en 3D buscamos algo ya hecho que se pudiera consumir. No lo encont
 
 El diseño sale del skill UI UX Pro Max. Para un tablero con muchos datos recomendó el estilo Data-Dense Dashboard: indicadores en fila, tarjetas compactas y cifras en Fira Code para que los números se comparen en columna. Su paleta por defecto era azul con ámbar, pero la cambiamos por la gris pizarra del mismo skill, porque el gris no compite con los colores de los clientes y de las piezas, que son los que importan al leer un corte. La decisión y los colores exactos están en `design-system/cortegen/pages/interfaz.md`.
 
-Después de leer los requerimientos otra vez, ajustamos la interfaz para quien no sabe del tema: letra base de 17 px, títulos en Fira Sans, recuadros que dicen qué hay en cada pestaña y qué hacer, y todo lo técnico dentro de secciones que se abren solo si se necesitan.
+Después de leer los requerimientos otra vez, dejamos la interfaz para quien no sabe del tema: un recorrido de cuatro pasos (Datos, Calcular, Resultados, Taller), letra base de 17 px, títulos en Fira Sans y recuadros que dicen qué hay en cada paso y qué hacer. Quitamos lo que no se pidió y solo confundía: el paso a paso del cromosoma, la demostración de cruce y mutación, las gráficas de la población, la comparación con búsqueda aleatoria y frente exacto, y los 27 casos límite. Lo técnico que sí se pidió (variables, fórmulas, estructuras de datos) quedó en una página corta para el maestro.
 
 También seguimos sus reglas de accesibilidad: contraste mínimo de 4.5:1, anillo de foco visible al navegar con teclado, transiciones de menos de 300 ms y, si el sistema tiene activado "reducir movimiento", el disco del taller deja de girar y no suelta chispas.
 
