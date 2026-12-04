@@ -250,21 +250,21 @@ if vista == "Nuevo pedido":
             "cantidad": st.column_config.NumberColumn("Cuántas piezas", min_value=1, step=1, required=True),
             "aleacion_minima": st.column_config.SelectboxColumn(
                 "Calidad", options=list(niveles), required=True,
-                help="Abre «¿Qué calidad elijo?» abajo para ver para qué sirve cada una."),
+                help="Abajo de la tabla está para qué sirve cada calidad."),
             "precio_venta_mxn": st.column_config.NumberColumn("Precio por pieza (MXN)", min_value=0.0, format="$%.2f"),
         },
     )
-    with st.expander("¿Qué calidad elijo?"):
-        st.markdown('<div class="rejilla">' + "".join(
-            f'<div class="tarjeta"><div class="cabeza"><span class="grande">{c["nombre"]}</span>'
-            f'<span class="calidad n{min(c["nivel"], 4)}">{c["aleacion"]}</span></div>'
-            f'<div class="suave">{c["uso"]}</div><div class="suave" style="margin-top:6px">Resistencia'
-            + (f' (aguanta {c["fluencia_mpa"]} MPa antes de deformarse)' if c["fluencia_mpa"] else "") + '</div>'
-            f'<div class="fondo-medidor"><div class="fuerza" style="width:{c["resistencia"] * 100:.0f}%"></div></div></div>'
-            for c in CALIDAD.values()) + "</div>", unsafe_allow_html=True)
-        st.caption("El número es la aleación y la letra el tratamiento: T5 se endurece en horno y T6 lleva el tratamiento "
-                   "completo, por eso resiste más. Si conviene, una pieza puede salir de una calidad mejor que la pedida, "
-                   "pero nunca de una peor. Resistencias mínimas según las normas ASTM B221 y B241.")
+    st.markdown("**¿Qué calidad elijo?**")
+    st.markdown('<div class="rejilla">' + "".join(
+        f'<div class="tarjeta"><div class="cabeza"><span class="grande">{c["nombre"]}</span>'
+        f'<span class="calidad n{min(c["nivel"], 4)}">{c["aleacion"]}</span></div>'
+        f'<div class="suave">{c["uso"]}</div><div class="suave" style="margin-top:6px">Resistencia'
+        + (f' (aguanta {c["fluencia_mpa"]} MPa antes de deformarse)' if c["fluencia_mpa"] else "") + '</div>'
+        f'<div class="fondo-medidor"><div class="fuerza" style="width:{c["resistencia"] * 100:.0f}%"></div></div></div>'
+        for c in CALIDAD.values()) + "</div>", unsafe_allow_html=True)
+    st.caption("El número es la aleación y la letra el tratamiento: T5 se endurece en horno y T6 lleva el tratamiento "
+               "completo, por eso resiste más. Si conviene, una pieza puede salir de una calidad mejor que la pedida, "
+               "pero nunca de una peor. Resistencias mínimas según las normas ASTM B221 y B241.")
 
     piezas_total = int(pd.to_numeric(borrador["cantidad"], errors="coerce").fillna(0).sum())
     precio_total = float((pd.to_numeric(borrador["cantidad"], errors="coerce").fillna(0)
