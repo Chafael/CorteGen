@@ -13,11 +13,27 @@ def _problema(pedido):
 
 
 def test_calidades_con_nombre_sencillo_y_resistencia():
-    estandar = describir_calidad("6063-T5", 1, 2)
-    reforzado = describir_calidad("6061-T6", 2, 2)
-    assert (estandar["nombre"], reforzado["nombre"]) == ("Estándar", "Reforzado")
-    assert estandar["resistencia"] < reforzado["resistencia"] == 1.0
+    estandar = describir_calidad("6063-T5", 1, 4)
+    estructural = describir_calidad("6061-T6", 3, 4)
+    assert (estandar["nombre"], estructural["nombre"]) == ("Estándar", "Estructural")
+    assert estandar["resistencia"] < estructural["resistencia"] < describir_calidad("6082-T6", 4, 4)["resistencia"] == 1.0
     assert describir_calidad("7075-T6", 3, 3)["nombre"] == "Nivel 3"
+
+
+def test_el_almacen_de_la_app_ordena_las_calidades_por_resistencia():
+    from cortegen.pedido import CALIDADES
+    from cortegen.pedidos import cargar_almacen
+    almacen = cargar_almacen()
+    niveles = {m["aleacion"]: m["nivel"] for m in almacen["materiales"]}
+    assert set(niveles) == set(CALIDADES)
+    # Más nivel nunca significa menos resistencia, y cada calidad tiene al menos una barra de su nivel o mejor.
+    for a in niveles:
+        for b in niveles:
+            if niveles[a] > niveles[b]:
+                assert CALIDADES[a]["fluencia_mpa"] >= CALIDADES[b]["fluencia_mpa"]
+    for perfil in {c["perfil"] for c in almacen["catalogo"]}:
+        mejor = max(niveles[c["aleacion"]] for c in almacen["catalogo"] if c["perfil"] == perfil)
+        assert mejor == max(niveles.values())
 
 
 def test_sobrantes_y_retazos_del_plan():

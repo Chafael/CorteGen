@@ -16,7 +16,7 @@ from cortegen.graficas import figura_barras, figura_desglose_tiempo, figura_evol
 from cortegen.modelo import ErrorDeValidacion, crear_problema
 from cortegen.nsga2 import ConfigAG, ejecutar_ag
 from cortegen.pedido import describir_calidad, retazos_usados, sobrantes_del_plan, ubicar_piezas_extra
-from cortegen.pedidos import cargar_datos, generar_pedido
+from cortegen.pedidos import cargar_almacen, cargar_datos, generar_pedido
 from cortegen.plan import informe_economico, operaciones, verificar_plan
 from cortegen.referencias import first_fit_decreasing
 from cortegen.rendimiento import ejecutar_casos as ejecutar_rendimiento
@@ -96,22 +96,24 @@ st.markdown("""
   .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 6px 0 14px 0; }
   .tarjeta { background: var(--cg-tarjeta); border: 1px solid var(--cg-borde); border-radius: 10px; padding: 12px 14px;
     box-shadow: var(--cg-sombra-sm); font-size: 0.98rem; line-height: 1.45; }
-  .tarjeta .cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tarjeta .cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px 8px; }
   .tarjeta .clave { font: 600 0.85rem "Fira Code", monospace; color: var(--cg-texto-suave); }
   .tarjeta .grande { font-size: 1.35rem; font-weight: 700; color: var(--cg-texto); }
   .tarjeta .suave { color: var(--cg-texto-suave); font-size: 0.92rem; }
   .medidor { height: 12px; border-radius: 4px; background: linear-gradient(#eef0f3, #c9ced6 55%, #dfe3e8);
     border: 1px solid #94A3B8; margin: 8px 0 4px 0; }
   .fondo-medidor { background: var(--cg-tenue); border-radius: 5px; }
-  .calidad { display: inline-block; border-radius: 999px; padding: 1px 10px; font-size: 0.85rem; font-weight: 600; }
+  .calidad { display: inline-block; border-radius: 999px; padding: 1px 10px; font-size: 0.85rem; font-weight: 600;
+    white-space: nowrap; flex-shrink: 0; }
   .calidad.n1 { background: #E0F2FE; color: #075985; } .calidad.n2 { background: #FEF3C7; color: #92400E; }
-  .calidad.n3 { background: #EDE9FE; color: #5B21B6; }
+  .calidad.n3 { background: #EDE9FE; color: #5B21B6; } .calidad.n4 { background: #FEE2E2; color: #991B1B; }
   .fuerza { height: 10px; border-radius: 5px; background: var(--cg-secundario); }
 </style>
 """, unsafe_allow_html=True)
 
 DATOS = cargar_datos()
 EJEMPLO = DATOS["escenarios"][0]
+ALMACEN_INICIAL = cargar_almacen()
 PARAMETROS = DATOS["parametros"]
 VISTAS = ["Nuevo pedido", "Pedidos", "Almacén", "Configuración", "Acerca del proyecto"]
 
@@ -156,7 +158,7 @@ def pesos(centavos: float) -> str:
 
 # ------------------------------------------------------------------- estado inicial
 if "almacen" not in st.session_state:
-    st.session_state.almacen = {nombre: tabla(EJEMPLO[nombre], columnas) for nombre, columnas in ALMACEN_COLUMNAS.items()}
+    st.session_state.almacen = {nombre: tabla(ALMACEN_INICIAL[nombre], columnas) for nombre, columnas in ALMACEN_COLUMNAS.items()}
     ejemplo_cliente = "Herrería San José"
     st.session_state.cliente = ejemplo_cliente
     st.session_state.borrador = tabla([f for f in EJEMPLO["pedido"] if f["cliente"] == ejemplo_cliente], PEDIDO_COLUMNAS)
@@ -248,18 +250,21 @@ if vista == "Nuevo pedido":
             "cantidad": st.column_config.NumberColumn("Cuántas piezas", min_value=1, step=1, required=True),
             "aleacion_minima": st.column_config.SelectboxColumn(
                 "Calidad", options=list(niveles), required=True,
-                help="Estándar (6063-T5) para ventanas y canceles; Reforzado (6061-T6) para estructuras."),
+                help="Abre «¿Qué calidad elijo?» abajo para ver para qué sirve cada una."),
             "precio_venta_mxn": st.column_config.NumberColumn("Precio por pieza (MXN)", min_value=0.0, format="$%.2f"),
         },
     )
     with st.expander("¿Qué calidad elijo?"):
         st.markdown('<div class="rejilla">' + "".join(
             f'<div class="tarjeta"><div class="cabeza"><span class="grande">{c["nombre"]}</span>'
-            f'<span class="calidad n{min(c["nivel"], 3)}">{c["aleacion"]}</span></div>'
-            f'<div class="suave">{c["uso"]}</div><div class="suave" style="margin-top:6px">Resistencia</div>'
+            f'<span class="calidad n{min(c["nivel"], 4)}">{c["aleacion"]}</span></div>'
+            f'<div class="suave">{c["uso"]}</div><div class="suave" style="margin-top:6px">Resistencia'
+            + (f' (aguanta {c["fluencia_mpa"]} MPa antes de deformarse)' if c["fluencia_mpa"] else "") + '</div>'
             f'<div class="fondo-medidor"><div class="fuerza" style="width:{c["resistencia"] * 100:.0f}%"></div></div></div>'
             for c in CALIDAD.values()) + "</div>", unsafe_allow_html=True)
-        st.caption("Si conviene, una pieza puede salir de una calidad mejor que la pedida, pero nunca de una peor.")
+        st.caption("El número es la aleación y la letra el tratamiento: T5 se endurece en horno y T6 lleva el tratamiento "
+                   "completo, por eso resiste más. Si conviene, una pieza puede salir de una calidad mejor que la pedida, "
+                   "pero nunca de una peor. Resistencias mínimas según las normas ASTM B221 y B241.")
 
     piezas_total = int(pd.to_numeric(borrador["cantidad"], errors="coerce").fillna(0).sum())
     precio_total = float((pd.to_numeric(borrador["cantidad"], errors="coerce").fillna(0)
@@ -518,7 +523,7 @@ def tarjeta_barra(fila, largo_max: int, extra: str) -> str:
     c = CALIDAD.get(aleacion, {"nombre": aleacion, "nivel": 1})
     return (f'<div class="tarjeta"><div class="cabeza"><span class="grande">{perfil}</span>'
             f'<span class="clave">{_id}</span></div>'
-            f'<span class="calidad n{min(int(c["nivel"]), 3)}">{c["nombre"]} · {aleacion}</span>'
+            f'<span class="calidad n{min(int(c["nivel"]), 4)}">{c["nombre"]} · {aleacion}</span>'
             f'<div class="medidor" style="width:{100 * int(largo) / largo_max:.0f}%"></div>'
             f'<div class="cabeza"><span>{int(largo):,} mm</span><b>{extra}</b></div></div>')
 
@@ -546,8 +551,9 @@ if vista == "Almacén":
     st.caption("Una pieza puede salir de la calidad que pidió el cliente o de una mejor, nunca de una peor.")
     st.markdown('<div class="rejilla">' + "".join(
         f'<div class="tarjeta"><div class="cabeza"><span class="grande">{c["nombre"]}</span>'
-        f'<span class="calidad n{min(c["nivel"], 3)}">{c["aleacion"]}</span></div>'
-        f'<div class="suave">{c["uso"]}</div><div class="suave" style="margin-top:6px">Resistencia</div>'
+        f'<span class="calidad n{min(c["nivel"], 4)}">{c["aleacion"]}</span></div>'
+        f'<div class="suave">{c["uso"]}</div><div class="suave" style="margin-top:6px">Resistencia'
+            + (f' (aguanta {c["fluencia_mpa"]} MPa antes de deformarse)' if c["fluencia_mpa"] else "") + '</div>'
         f'<div class="fondo-medidor"><div class="fuerza" style="width:{c["resistencia"] * 100:.0f}%"></div></div></div>'
         for c in CALIDAD.values()) + "</div>", unsafe_allow_html=True)
 

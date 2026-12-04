@@ -15,7 +15,7 @@ streamlit run app.py
 
 Se abre en el navegador y sigue lo que pasa en un taller: llega un cliente, se le cotiza, acepta y se cortan sus piezas. Arriba hay cinco secciones:
 
-1. Nuevo pedido: se escribe el cliente y las piezas que quiere (tipo de perfil, medida, cuántas, calidad y precio por pieza). La calidad se elige con su explicación: Estándar (6063-T5) para ventanas y canceles, Reforzado (6061-T6) para estructuras. Se puede llenar al azar. Al presionar «Cotizar» el algoritmo genético busca cómo cortar y muestra el precio para el cliente, cuántas barras se usan (nuevas y retazos), cuánto cuesta el material y la máquina, la ganancia, el tiempo, los sobrantes que se le entregan al cliente y la comparación contra la forma sencilla de cortar. Se puede elegir entre tres formas de cortar. «Aceptar pedido» lo guarda y descuenta del almacén los retazos que usa.
+1. Nuevo pedido: se escribe el cliente y las piezas que quiere (tipo de perfil, medida, cuántas, calidad y precio por pieza). La calidad se elige con su explicación. Hay cinco, de menos a más resistente: Estándar (6063-T5), Estándar templado (6063-T6), Semiestructural (6005-T5), Estructural (6061-T6) y Estructural alta (6082-T6). El orden sigue la resistencia mínima de fluencia de las normas ASTM B221 y B241 (110, 172, 241, 241 y 262 MPa); 6005-T5 y 6061-T6 tienen el mismo nivel porque piden la misma resistencia mínima. Se puede llenar al azar. Al presionar «Cotizar» el algoritmo genético busca cómo cortar y muestra el precio para el cliente, cuántas barras se usan (nuevas y retazos), cuánto cuesta el material y la máquina, la ganancia, el tiempo, los sobrantes que se le entregan al cliente y la comparación contra la forma sencilla de cortar. Se puede elegir entre tres formas de cortar. «Aceptar pedido» lo guarda y descuenta del almacén los retazos que usa.
 2. Pedidos: cada pedido aceptado con sus cortes dibujados e instrucciones para quien corta, la vista 3D con «Reproducir», la carrera contra la forma sencilla, las cuentas, la opción de agregar piezas y «Cómo se calculó» (gráfica de evolución, comparación de las tres opciones y datos técnicos).
 3. Almacén: la base de conocimiento en tarjetas. Barras nuevas con su largo y precio, retazos guardados con cuántos quedan y calidades de aluminio con su uso y resistencia. Se puede editar.
 4. Configuración: datos de la máquina de corte (lo que se come el disco, tiempos y costo por hora), precio sugerido por metro y ajustes del algoritmo.
@@ -57,9 +57,10 @@ CorteGen/
     taller.py               línea de tiempo del Taller en vivo
     web/taller.html         animación del Taller en vivo (HTML y JavaScript, sin internet)
     taller3d.py             datos del Taller 3D
-    pedido.py               calidades en palabras, sobrantes del cliente y piezas agregadas después de aceptar
+    pedido.py               las cinco calidades en palabras, sobrantes del cliente y piezas agregadas después de aceptar
     web/taller3d.html       Taller 3D: barra, línea de corte, disco y carriles por cliente (Three.js)
-  datos/escenarios.json     escenarios de demostración
+  datos/almacen.json        almacén con el que arranca la app (cinco calidades, barras y retazos de ejemplo)
+  datos/escenarios.json     escenarios de demostración (los usan las pruebas y los casos de rendimiento)
   docs/MODELO.md            ecuaciones, rangos y estructuras de datos
   design-system/cortegen/   guía de diseño de la interfaz (skill UI UX Pro Max); pages/interfaz.md manda sobre MASTER.md
   static/fuentes/           fuentes Fira Sans y Fira Code (licencia OFL), para que se vea igual sin internet

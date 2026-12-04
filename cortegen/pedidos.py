@@ -8,10 +8,17 @@ from pathlib import Path
 from .modelo import ErrorDeValidacion, _entero, _texto, cabe, crear_problema
 
 RUTA_ESCENARIOS = Path(__file__).resolve().parent.parent / "datos" / "escenarios.json"
+RUTA_ALMACEN = Path(__file__).resolve().parent.parent / "datos" / "almacen.json"
 
 
 def cargar_datos() -> dict:
     with open(RUTA_ESCENARIOS, encoding="utf-8") as archivo:
+        return json.load(archivo)
+
+
+def cargar_almacen() -> dict:
+    """Almacén con el que arranca la app: calidades, barras que se pueden comprar y retazos."""
+    with open(RUTA_ALMACEN, encoding="utf-8") as archivo:
         return json.load(archivo)
 
 

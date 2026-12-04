@@ -11,28 +11,32 @@ from __future__ import annotations
 from .modelo import Problema, cabe
 from .plan import Plan
 
-# Explicación de las aleaciones del ejemplo. Una aleación que no esté aquí se describe por su nivel.
+# Explicación de las aleaciones más comunes en perfiles extruidos. La resistencia es la fluencia mínima
+# (MPa) que piden las normas ASTM B221 y B241: cuánta fuerza aguanta antes de deformarse.
+# T5 = enfriado y envejecido en horno; T6 = tratamiento térmico completo, que lo hace más resistente.
 CALIDADES = {
-    "6063-T5": {
-        "nombre": "Estándar",
-        "uso": "Ventanas, puertas, canceles y barandales. Buen acabado y más barato.",
-    },
-    "6061-T6": {
-        "nombre": "Reforzado",
-        "uso": "Estructuras y piezas que cargan peso. Casi el doble de resistente que el estándar.",
-    },
+    "6063-T5": {"nombre": "Estándar", "fluencia_mpa": 110,
+                "uso": "Ventanas, puertas, canceles y barandales. La más común, con el mejor acabado y la más barata."},
+    "6063-T6": {"nombre": "Estándar templado", "fluencia_mpa": 172,
+                "uso": "La misma aleación con el temple completo: más firme. Ventanería grande y marcos que reciben golpes."},
+    "6005-T5": {"nombre": "Semiestructural", "fluencia_mpa": 241,
+                "uso": "Entre la estándar y la estructural: escaleras, rieles y perfiles que cargan algo de peso."},
+    "6061-T6": {"nombre": "Estructural", "fluencia_mpa": 241,
+                "uso": "Estructuras, remolques y piezas que cargan peso. Más del doble de resistente que la estándar."},
+    "6082-T6": {"nombre": "Estructural alta", "fluencia_mpa": 262,
+                "uso": "La más resistente de esta familia: estructuras pesadas, andamios y transporte."},
 }
+FLUENCIA_MAXIMA = max(c["fluencia_mpa"] for c in CALIDADES.values())
 
 
 def describir_calidad(aleacion: str, nivel: int, nivel_maximo: int) -> dict:
     """Nombre sencillo, uso y resistencia relativa (0 a 1) de una aleación."""
     conocida = CALIDADES.get(aleacion)
     if conocida:
-        nombre, uso = conocida["nombre"], conocida["uso"]
-    else:
-        nombre, uso = f"Nivel {nivel}", "Calidad registrada en el almacén."
-    return {"aleacion": aleacion, "nivel": nivel, "nombre": nombre, "uso": uso,
-            "resistencia": nivel / nivel_maximo if nivel_maximo else 1.0}
+        return {"aleacion": aleacion, "nivel": nivel, "nombre": conocida["nombre"], "uso": conocida["uso"],
+                "fluencia_mpa": conocida["fluencia_mpa"], "resistencia": conocida["fluencia_mpa"] / FLUENCIA_MAXIMA}
+    return {"aleacion": aleacion, "nivel": nivel, "nombre": f"Nivel {nivel}", "uso": "Calidad registrada en el almacén.",
+            "fluencia_mpa": None, "resistencia": nivel / nivel_maximo if nivel_maximo else 1.0}
 
 
 def sobrantes_del_plan(plan: Plan) -> list[dict]:

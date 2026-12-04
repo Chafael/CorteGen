@@ -1,0 +1,99 @@
+{
+  "nota": "Almacén de ejemplo de la app. Medidas y precios inventados para demostrar; los niveles de calidad siguen la resistencia mínima de fluencia de ASTM B221/B241.",
+  "materiales": [
+    {
+      "aleacion": "6063-T5",
+      "nivel": 1
+    },
+    {
+      "aleacion": "6063-T6",
+      "nivel": 2
+    },
+    {
+      "aleacion": "6005-T5",
+      "nivel": 3
+    },
+    {
+      "aleacion": "6061-T6",
+      "nivel": 3
+    },
+    {
+      "aleacion": "6082-T6",
+      "nivel": 4
+    }
+  ],
+  "catalogo": [
+    {
+      "id": "T4-63",
+      "perfil": "Tubular 1 in",
+      "aleacion": "6063-T5",
+      "longitud_mm": 4000,
+      "precio_mxn": 400
+    },
+    {
+      "id": "T6-63",
+      "perfil": "Tubular 1 in",
+      "aleacion": "6063-T5",
+      "longitud_mm": 6000,
+      "precio_mxn": 600
+    },
+    {
+      "id": "T6-61",
+      "perfil": "Tubular 1 in",
+      "aleacion": "6061-T6",
+      "longitud_mm": 6000,
+      "precio_mxn": 840
+    },
+    {
+      "id": "A6-63",
+      "perfil": "Ángulo 1 in",
+      "aleacion": "6063-T5",
+      "longitud_mm": 6000,
+      "precio_mxn": 480
+    },
+    {
+      "id": "A6-61",
+      "perfil": "Ángulo 1 in",
+      "aleacion": "6061-T6",
+      "longitud_mm": 6000,
+      "precio_mxn": 660
+    },
+    {
+      "id": "T6-82",
+      "perfil": "Tubular 1 in",
+      "aleacion": "6082-T6",
+      "longitud_mm": 6000,
+      "precio_mxn": 900
+    },
+    {
+      "id": "A6-82",
+      "perfil": "Ángulo 1 in",
+      "aleacion": "6082-T6",
+      "longitud_mm": 6000,
+      "precio_mxn": 720
+    }
+  ],
+  "inventario": [
+    {
+      "id": "R1",
+      "perfil": "Tubular 1 in",
+      "aleacion": "6061-T6",
+      "longitud_mm": 2500,
+      "cantidad": 1
+    },
+    {
+      "id": "R2",
+      "perfil": "Tubular 1 in",
+      "aleacion": "6063-T5",
+      "longitud_mm": 1500,
+      "cantidad": 2
+    },
+    {
+      "id": "R3",
+      "perfil": "Ángulo 1 in",
+      "aleacion": "6061-T6",
+      "longitud_mm": 1800,
+      "cantidad": 1
+    }
+  ]
+}
