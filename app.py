@@ -249,7 +249,7 @@ def ver_cortes_3d(problema, plan, titulo: str) -> None:
     st.caption("Cada barra entra a la mesa, el disco corta cada pieza y la pieza va a la fila de su barra, atrás de la "
                "mesa. Al terminar se ven todas las barras ya cortadas para compararlas. Puedes pausar, cambiar la "
                "velocidad, repetir y girar la vista con el mouse.")
-    componentes.html(html_taller3d(datos_3d(problema, plan, titulo)), height=690, scrolling=False)
+    componentes.html(html_taller3d(datos_3d(problema, plan, titulo)), height=710, scrolling=False)
 
 
 def mostrar_cotizacion(cot: dict) -> None:
