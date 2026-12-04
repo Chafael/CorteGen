@@ -158,7 +158,7 @@ Es una simulación del taller: carga de cada barra, ajuste del tope, corte y la 
 El diagrama dice qué piezas salen de cada barra, pero no se ve por qué un plan tarda menos. En la carrera se nota: el plan del algoritmo carga menos barras y cambia menos veces la medida del tope. Revisamos programas comerciales de corte y proyectos similares, y todos muestran solo diagramas estáticos.
 
 **¿Para qué sirve el Taller 3D si ya está el diagrama?**
-Para ver el plan como se haría en la mesa, antes de aceptarlo. Corta solo, barra por barra, descontando los 3 mm del disco en cada corte, y al final pone todas las barras cortadas una junto a otra para compararlas. Los sobrantes que quedan son exactamente los que dice F. No deja cortar a mano porque el plan ya lo decidió el algoritmo; si el cliente cambia algo, se vuelve a cotizar.
+Para ver el pedido como se cortaría en la mesa. Corta solo, barra por barra, descontando los 3 mm del disco en cada corte, y al final pone todas las barras cortadas una junto a otra para compararlas. Los sobrantes que quedan son exactamente los que dice F. No deja cortar a mano porque el plan ya lo decidió el algoritmo; si el cliente cambia algo, se vuelve a cotizar.
 
 **¿Por qué no usaron una herramienta 3D ya hecha?**
 La buscamos. Los programas de corte que tienen API devuelven su propio plan y un diagrama plano, y los visores 3D para Streamlit solo muestran un modelo fijo, sin línea de corte. Usamos Three.js, que es la biblioteca 3D más usada en el navegador, y armamos la escena con los datos de nuestro plan.

@@ -201,7 +201,7 @@ st.markdown("""
   <p>Cotiza y planea los cortes de aluminio de cada pedido: gasta menos material, deja menos sobrantes y usa menos
   tiempo de máquina.</p>
   <div class="pasos"><span><b>1</b>Captura el pedido</span><span><b>2</b>Revisa la cotización</span>
-  <span><b>3</b>Acéptalo</span><span><b>4</b>Mira sus cortes</span></div>
+  <span><b>3</b>Realiza el pedido</span><span><b>4</b>Mira sus cortes</span></div>
 </div>
 """, unsafe_allow_html=True)
 vista = st.segmented_control("Sección", VISTAS, key="vista", label_visibility="collapsed") or "Nuevo pedido"
@@ -273,25 +273,29 @@ def mostrar_cotizacion(cot: dict) -> None:
                         "lo gris del final es el sobrante. Las barras rayadas son retazos del almacén.")
             st.plotly_chart(figura_plan(plan, problema.perdida_corte_mm, problema.clientes, por_medida=True),
                             width="stretch", key="cotizacion_plan")
-            ver_cortes_3d(problema, plan, f"Cotización · {cot['cliente']}")
-            if st.button("Aceptar pedido", type="primary", width="stretch"):
-                usados = retazos_usados(plan)
-                inventario = almacen["inventario"].copy()
-                for fila in inventario.index:
-                    if inventario.at[fila, "id"] in usados:
-                        inventario.at[fila, "cantidad"] = int(inventario.at[fila, "cantidad"]) - usados[inventario.at[fila, "id"]]
-                almacen["inventario"] = inventario
-                numero = len(st.session_state.pedidos) + 1
-                st.session_state.pedidos.append({
-                    "numero": numero, "cliente": cot["cliente"], "fecha": datetime.now().strftime("%d/%m/%Y %H:%M"),
-                    "problema": problema, "resultado": cot["resultado"], "tres": tres, "ffd": cot["ffd"],
-                    "opcion": eleccion + 1, "plan": plan, "sobrantes": sobrantes_del_plan(plan), "extras": [],
-                })
-                st.session_state.cotizacion = None
-                st.session_state.pedido_abierto = numero
-                st.session_state.vista_siguiente = "Pedidos"
-                st.rerun()
-            st.caption("Al aceptar, los retazos que use este pedido se descuentan del almacén.")
+            st.info("Si al cliente le parece bien, baja al final de la página y presiona «Realizar pedido».")
+
+
+def realizar_pedido(cot: dict) -> None:
+    """Guarda el pedido con la forma de cortar elegida, descuenta los retazos y abre la sección Pedidos."""
+    eleccion = st.session_state.get("opcion_cotizacion", 0)
+    plan = cot["tres"][eleccion]["individuo"].plan
+    usados = retazos_usados(plan)
+    inventario = almacen["inventario"].copy()
+    for fila in inventario.index:
+        if inventario.at[fila, "id"] in usados:
+            inventario.at[fila, "cantidad"] = int(inventario.at[fila, "cantidad"]) - usados[inventario.at[fila, "id"]]
+    almacen["inventario"] = inventario
+    numero = len(st.session_state.pedidos) + 1
+    st.session_state.pedidos.append({
+        "numero": numero, "cliente": cot["cliente"], "fecha": datetime.now().strftime("%d/%m/%Y %H:%M"),
+        "problema": cot["problema"], "resultado": cot["resultado"], "tres": cot["tres"], "ffd": cot["ffd"],
+        "opcion": eleccion + 1, "plan": plan, "sobrantes": sobrantes_del_plan(plan), "extras": [],
+    })
+    st.session_state.cotizacion = None
+    st.session_state.pedido_abierto = numero
+    st.session_state.vista_siguiente = "Pedidos"
+    st.rerun()
 
 
 if vista == "Nuevo pedido":
@@ -302,7 +306,7 @@ if vista == "Nuevo pedido":
         st.subheader("Cambiar el pedido")
         st.caption("Si cambias algo, presiona «Cotizar» otra vez.")
     guia("<b>Paso 1.</b> Escribe quién es el cliente y qué piezas quiere. <b>Paso 2.</b> Presiona «Cotizar». "
-         "<b>Paso 3.</b> Si al cliente le parece, presiona «Aceptar pedido» y el pedido pasa a la sección «Pedidos».")
+         "<b>Paso 3.</b> Si al cliente le parece, presiona «Realizar pedido» al final de la página y el pedido pasa a la sección «Pedidos».")
     st.session_state.cliente = st.text_input("Cliente", st.session_state.cliente, placeholder="Nombre del cliente")
 
     st.subheader("¿Qué piezas quiere?")
@@ -338,6 +342,9 @@ if vista == "Nuevo pedido":
                           * pd.to_numeric(borrador["precio_venta_mxn"], errors="coerce").fillna(0)).sum())
     st.write(f"**{piezas_total} piezas** en total · precio de las piezas: **${precio_total:,.2f}**")
 
+    cot = st.session_state.cotizacion
+    vigente = (cot is not None and cot["cliente"] == st.session_state.cliente.strip()
+               and cot["renglones"] == filas_de(borrador))
     b1, b2 = st.columns([1, 3])
     if b1.button("Llenar al azar", width="stretch", help="Inventa un pedido para probar la app."):
         semilla_azar = st.session_state.get("semilla_azar", 7) + 1
@@ -348,7 +355,17 @@ if vista == "Nuevo pedido":
         st.session_state.version += 1
         st.session_state.cotizacion = None
         st.rerun()
-    cotizar = b2.button("Cotizar", type="primary", width="stretch")
+    cotizar = b2.button("Cotizar de nuevo" if vigente else "Cotizar", type="secondary" if vigente else "primary",
+                        width="stretch")
+    if vigente:
+        st.divider()
+        st.markdown("**¿Al cliente le parece la cotización de arriba?** Presiona «Realizar pedido» para guardarlo; "
+                    "lo verás en la sección «Pedidos» con sus cortes en 3D.")
+        if st.button("Realizar pedido", type="primary", width="stretch"):
+            realizar_pedido(cot)
+        st.caption("Los retazos del almacén que use este pedido se descuentan al realizarlo.")
+    elif cot is not None:
+        st.warning("Cambiaste el pedido después de cotizar: presiona «Cotizar» para actualizar la cotización.")
 
     if cotizar:
         st.session_state.borrador = borrador
@@ -469,7 +486,7 @@ if vista == "Pedidos":
                             width="stretch", key="pedido_informe")
 
         with p_agregar:
-            st.markdown("Si el cliente quiere más piezas después de aceptar, aquí se ve de dónde salen y cuánto se cobra. "
+            st.markdown("Si el cliente quiere más piezas después de realizar el pedido, aquí se ve de dónde salen y cuánto se cobra. "
                         "Si la pieza cabe en uno de sus sobrantes, solo se cobra la pieza. Si no cabe, hay que comprar "
                         "otra barra y **se cobra la barra completa**.")
             perfiles_pedido = sorted({p.perfil for p in problema.piezas} | {f.perfil for f in problema.compras})

@@ -35,7 +35,7 @@ def test_cotizar_aceptar_y_revisar_un_pedido():
     _presionar(app, "Cotizar")
     _sin_errores(app)
     assert app.session_state["cotizacion"] is not None
-    _presionar(app, "Aceptar pedido")
+    _presionar(app, "Realizar pedido")
     _sin_errores(app)
     assert app.session_state["vista"] == "Pedidos"
     pedido = app.session_state["pedidos"][0]
@@ -51,7 +51,7 @@ def test_cotizar_aceptar_y_revisar_un_pedido():
 def test_agregar_piezas_a_un_pedido_aceptado():
     app = AppTest.from_file(APP, default_timeout=180).run()
     _presionar(app, "Cotizar")
-    _presionar(app, "Aceptar pedido")
+    _presionar(app, "Realizar pedido")
     _presionar(app, "Agregar al pedido")
     _sin_errores(app)
     extras = app.session_state["pedidos"][0]["extras"]

@@ -30,6 +30,11 @@
   .etiqueta.pieza { transform: translate(-50%, -50%); font: 500 12px "Fira Code", monospace; color: var(--texto);
     background: rgba(255,255,255,0.85); padding: 0 4px; border-radius: 4px; }
   .ayuda { position: absolute; right: 10px; top: 8px; font-size: 13px; color: var(--suave); background: rgba(255,255,255,0.85); padding: 2px 8px; border-radius: 6px; }
+  .arrancar { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(241, 245, 249, 0.6); }
+  .arrancar button { font-size: 20px; padding: 14px 30px; min-height: 56px; background: var(--primario); color: #fff; border: 0;
+    border-radius: 12px; font-weight: 700; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18); }
+  .arrancar button:hover { background: var(--primario-osc); }
+  .arrancar button:focus-visible { outline: 3px solid var(--primario); outline-offset: 3px; }
   .aviso3d { position: absolute; inset: 0; display: none; place-items: center; text-align: center; color: var(--suave); padding: 20px; }
   .panel { border: 1px solid var(--borde); border-top: 0; border-radius: 0 0 10px 10px; background: #fff; padding: 10px 14px; }
   .estado { min-height: 24px; font-size: 16px; }
@@ -59,6 +64,7 @@
 </div>
 <div class="escena" id="escena">
   <div class="ayuda">Arrastra para girar · rueda para acercar</div>
+  <div class="arrancar" id="arrancar"><button id="iniciar">Reproducir los cortes</button></div>
   <div class="aviso3d" id="aviso3d">No se pudo abrir la vista 3D en este navegador.</div>
 </div>
 <div class="panel">
@@ -344,7 +350,7 @@ async function iniciar(THREE, OrbitControls) {
     await moverCamara(vistaFinal(), 1800);
   }
 
-  $("repetir").onclick = () => { pausado = false; $("pausa").textContent = "Pausar"; cortarTodo(); };
+  $("repetir").onclick = () => { pausado = false; $("pausa").textContent = "Pausar"; arrancar(); };
 
   // ---------------------------------------------------------------- dibujo
   function ajustar() {
@@ -387,14 +393,18 @@ async function iniciar(THREE, OrbitControls) {
   return cortarTodo;
 }
 
-// Empieza a cortar cuando la vista 3D aparece en pantalla, para no perderse el inicio.
+let cortarTodo = null;
+function arrancar() { $("arrancar").style.display = "none"; if (cortarTodo) cortarTodo(); }
+$("iniciar").onclick = arrancar;
+
+// Empieza a cortar sola cuando la vista 3D aparece en pantalla; si el navegador no avisa, queda el botón grande.
 function cuandoSeVea(accion) {
   let hecho = false;
   const una = () => { if (!hecho) { hecho = true; accion(); } };
   if ("IntersectionObserver" in window) {
     const obs = new IntersectionObserver(entradas => {
-      if (entradas.some(e => e.intersectionRatio >= 0.35)) { obs.disconnect(); una(); }
-    }, { threshold: [0, 0.35, 0.6] });
+      if (entradas.some(e => e.isIntersecting && e.intersectionRatio >= 0.2)) { obs.disconnect(); una(); }
+    }, { threshold: [0, 0.2, 0.5] });
     obs.observe($("escena"));
   } else setTimeout(una, 600);
 }
@@ -402,12 +412,13 @@ function cuandoSeVea(accion) {
 try {
   const THREE = await import("three");
   const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
-  const cortarTodo = await iniciar(THREE, OrbitControls);
-  estado("La animación empieza en cuanto la vista 3D aparece en pantalla.");
-  cuandoSeVea(cortarTodo);
+  cortarTodo = await iniciar(THREE, OrbitControls);
+  estado("Presiona «Reproducir los cortes» para ver cómo se corta cada barra.");
+  cuandoSeVea(arrancar);
 } catch (error) {
   console.warn("Vista 3D no disponible:", error);
   $("aviso3d").style.display = "grid";
+  $("arrancar").style.display = "none";
   estado("No se pudo abrir la vista 3D. El dibujo de los cortes de arriba muestra el mismo plan.");
 }
 </script>
