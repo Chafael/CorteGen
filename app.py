@@ -21,7 +21,6 @@ from cortegen.plan import informe_economico, operaciones, verificar_plan
 from cortegen.referencias import first_fit_decreasing
 from cortegen.rendimiento import ejecutar_casos as ejecutar_rendimiento
 from cortegen.resultados import csv_plan, exportar_json, fila_resumen, seleccionar_tres, tabla_informe, triple_legible
-from cortegen.taller import datos_simulacion, html_taller
 from cortegen.taller3d import datos_3d, html_taller3d
 
 st.set_page_config(page_title="CorteGen", layout="wide", initial_sidebar_state="collapsed")
@@ -432,8 +431,8 @@ if vista == "Pedidos":
         t4.metric("Sobrantes para el cliente", plan.sobrantes)
         t5.metric("Tiempo de corte", duracion(plan.tiempo_ms / 1000))
 
-        p_3d, p_cortes, p_carrera, p_cuentas, p_agregar, p_como = st.tabs(
-            ["Cortes en 3D", "Instrucciones", "Contra la forma sencilla", "Cuentas", "Agregar piezas", "Cómo se calculó"])
+        p_3d, p_cortes, p_cuentas, p_agregar, p_como = st.tabs(
+            ["Cortes en 3D", "Instrucciones", "Cuentas", "Agregar piezas", "Cómo encontró este plan"])
 
         with p_cortes:
             st.markdown("**Así se cortan las barras.** Cada fila es una barra; el color es la medida que sale de ella; "
@@ -452,14 +451,6 @@ if vista == "Pedidos":
 
         with p_3d:
             ver_cortes_3d(problema, plan, f"Pedido {numero} · {pedido['cliente']}")
-
-        with p_carrera:
-            st.markdown("Presiona **Reproducir**. Arriba se corta con el plan de CorteGen y abajo de la forma sencilla "
-                        "(primero las piezas más largas). Gana el que termina primero; al final se ve cuánto gastó "
-                        "y cuánto sobró cada uno.")
-            componentes.html(html_taller(datos_simulacion(problema, [("CorteGen", plan),
-                                                                     ("Forma sencilla", pedido["ffd"])])),
-                             height=70 + 362 * 2 + 60, scrolling=False)
 
         with p_cuentas:
             col_a, col_b = st.columns(2)

@@ -16,7 +16,7 @@ streamlit run app.py
 Se abre en el navegador y sigue lo que pasa en un taller: llega un cliente, se le cotiza, acepta y se cortan sus piezas. Arriba hay cinco secciones:
 
 1. Nuevo pedido: se escribe el cliente y las piezas que quiere (tipo de perfil, medida, cuántas, calidad y precio por pieza). La calidad se elige con su explicación. Hay cinco, de menos a más resistente: Estándar (6063-T5), Estándar templado (6063-T6), Semiestructural (6005-T5), Estructural (6061-T6) y Estructural alta (6082-T6). El orden sigue la resistencia mínima de fluencia de las normas ASTM B221 y B241 (110, 172, 241, 241 y 262 MPa); 6005-T5 y 6061-T6 tienen el mismo nivel porque piden la misma resistencia mínima. Se puede llenar al azar. Al presionar «Cotizar» el algoritmo genético busca cómo cortar y muestra el precio para el cliente, cuántas barras se usan (nuevas y retazos), cuánto cuesta el material y la máquina, la ganancia, el tiempo, los sobrantes que se le entregan al cliente y la comparación contra la forma sencilla de cortar. Se puede elegir entre tres formas de cortar. Una vez cotizado, el botón de abajo cambia a «Realizar pedido», que lo guarda, descuenta del almacén los retazos que usa y abre la sección Pedidos.
-2. Pedidos: cada pedido aceptado con su vista 3D, sus cortes dibujados e instrucciones para quien corta, la carrera contra la forma sencilla, las cuentas, la opción de agregar piezas y «Cómo se calculó» (gráfica de evolución, comparación de las tres opciones y datos técnicos).
+2. Pedidos: cada pedido aceptado con su vista 3D, sus cortes dibujados e instrucciones para quien corta, las cuentas, la opción de agregar piezas y «Cómo encontró este plan» (gráfica de evolución, comparación de las tres opciones y datos técnicos).
 3. Almacén: la base de conocimiento en tarjetas. Barras nuevas con su largo y precio, retazos guardados con cuántos quedan y calidades de aluminio con su uso y resistencia. Se puede editar.
 4. Configuración: datos de la máquina de corte (lo que se come el disco, tiempos y costo por hora), precio sugerido por metro y ajustes del algoritmo.
 5. Acerca del proyecto: el problema, cómo se resuelve, variables de decisión, qué se optimiza, reglas, base de conocimiento, estructuras de datos, salidas y, como opción, los 10 casos de rendimiento.
@@ -54,8 +54,7 @@ CorteGen/
     graficas.py             gráficas de la interfaz
     diagnostico.py          medición de los operadores de cruce y mutación
     rendimiento.py          3 casos de buen rendimiento y 7 que los respaldan
-    taller.py               línea de tiempo del Taller en vivo
-    web/taller.html         animación del Taller en vivo (HTML y JavaScript, sin internet)
+    taller.py               línea de tiempo de un plan (operaciones de la sierra y barras en orden de corte)
     taller3d.py             datos del Taller 3D
     pedido.py               las cinco calidades en palabras, sobrantes del cliente y piezas agregadas después de aceptar
     web/taller3d.html       Taller 3D: la mesa corta sola cada barra y al final muestra todas las barras cortadas (Three.js)
@@ -113,7 +112,7 @@ Operadores. Torneo binario. Cruce uniforme con probabilidad 0.8 por pareja. Muta
 
 - Taller 3D: aparece en cada pedido realizado. Corta solo el plan (arranca al verse en pantalla o con el botón «Reproducir los cortes»), una barra a la vez: la barra entra a la mesa, la línea roja va a la medida, baja el disco, se descuenta la pérdida del disco y la pieza sube a la repisa de su barra en un anaquel atrás de la mesa. Lo que queda es el sobrante del cliente. Al terminar se ve el anaquel de frente con todas las barras ya cortadas, una por repisa, con el mismo color por medida que el dibujo del plan. Se puede pausar, cambiar la velocidad y repetir. No deja cortar a mano porque el plan ya está decidido; si algo cambia, se vuelve a cotizar. `tests/test_taller3d.py` comprueba con 61 planes que los cortes que hace la animación dejan exactamente los sobrantes del plan.
 
-- Taller en vivo: una animación del taller trabajando. Cada barra entra a la mesa, el tope se ajusta, el disco corta y cada pieza cae en la caja de su cliente; los sobrantes se acomodan en un estante. Tiene reloj, costo acumulado y un modo de carrera en el que el plan del algoritmo y el del método sencillo trabajan al mismo tiempo. La línea de tiempo se arma con las mismas duraciones de carga, corte y ajuste que la fórmula de T, así que cada animación dura exactamente el T de su plan (lo comprueba `tests/test_taller.py`).
+- Línea de tiempo: las operaciones de la sierra se arman con las mismas duraciones de carga, corte y ajuste que la fórmula de T, así que suman exactamente el T de su plan (lo comprueba `tests/test_taller.py`).
 
 - Plan de corte de tres opciones (individuos): barras dibujadas con cada pieza del color de su cliente, retazos marcados, pérdida por corte y sobrantes.
 - Hoja de corte: de qué barra sale cada pieza, en qué posición, para qué cliente y si sube de calidad.
@@ -153,9 +152,9 @@ Casos de respaldo:
 - R6 (respalda P3). En 5 pedidos chicos generados al azar, con dos perfiles, dos calidades y retazos, encontró la respuesta exacta completa en los 5.
 - R7 (respalda P3). Seleccionando por dominancia encontró todas las alternativas en 5 de 5 semillas; seleccionando solo por aptitud, en 1 de 5.
 
-## Por qué el Taller en vivo y el Taller 3D
+## Por qué el Taller 3D
 
-Revisamos cómo muestran los cortes los programas que ya existen: optimizadores comerciales como OptiCutter, CutLogic 1D, AutoBarSizer o 1DNest, y proyectos de algoritmos genéticos para el corte de material publicados en GitHub. Todos presentan el resultado como un diagrama estático de barras segmentadas, un reporte o una gráfica. No encontramos uno que simule el trabajo del taller en el tiempo, ni que ponga dos planes a trabajar en paralelo para ver cuál termina primero. Por eso lo agregamos: el diagrama dice qué se corta, y el taller en vivo muestra por qué un plan es más rápido (menos barras que cargar y menos cambios de medida).
+Revisamos cómo muestran los cortes los programas que ya existen: optimizadores comerciales como OptiCutter, CutLogic 1D, AutoBarSizer o 1DNest, y proyectos de algoritmos genéticos para el corte de material publicados en GitHub. Todos presentan el resultado como un diagrama estático de barras segmentadas, un reporte o una gráfica. No encontramos uno que simule el trabajo del taller. Por eso lo agregamos: el diagrama dice qué se corta, y el 3D lo muestra cortándose en la mesa.
 
 Para el corte en 3D buscamos algo ya hecho que se pudiera consumir. No lo encontramos: los optimizadores con API (por ejemplo AutoBarSizer, de Fraunhofer) entregan el plan y, cuando mucho, un diagrama HTML plano, y los visores 3D para Streamlit solo muestran un modelo fijo. Además, ninguno trabajaría con el plan de nuestro algoritmo. Por eso usamos Three.js, la biblioteca 3D estándar del navegador, y armamos el visor nosotros. Va dentro del proyecto, así que funciona sin internet.
 
@@ -163,7 +162,7 @@ Para el corte en 3D buscamos algo ya hecho que se pudiera consumir. No lo encont
 
 El diseño sale del skill UI UX Pro Max. Para un tablero con muchos datos recomendó el estilo Data-Dense Dashboard: indicadores en fila, tarjetas compactas y cifras en Fira Code para que los números se comparen en columna. Su paleta por defecto era azul con ámbar, pero la cambiamos por la gris pizarra del mismo skill, porque el gris no compite con los colores de los clientes y de las piezas, que son los que importan al leer un corte. La decisión y los colores exactos están en `design-system/cortegen/pages/interfaz.md`.
 
-Después de leer los requerimientos otra vez, organizamos la interfaz alrededor del pedido (capturar, cotizar, aceptar y revisar), con letra base de 17 px, títulos en Fira Sans y recuadros que dicen qué hacer. Quitamos lo que no se pidió y solo confundía: el paso a paso del cromosoma, la demostración de cruce y mutación, las gráficas de la población, la comparación con búsqueda aleatoria y frente exacto, los 27 casos límite, los escenarios de ejemplo y la animación de un solo plan. Lo técnico que sí se pidió (variables, fórmulas, estructuras de datos) quedó en «Acerca del proyecto».
+Después de leer los requerimientos otra vez, organizamos la interfaz alrededor del pedido (capturar, cotizar, aceptar y revisar), con letra base de 17 px, títulos en Fira Sans y recuadros que dicen qué hacer. Quitamos lo que no se pidió y solo confundía: el paso a paso del cromosoma, la demostración de cruce y mutación, las gráficas de la población, la comparación con búsqueda aleatoria y frente exacto, los 27 casos límite, los escenarios de ejemplo y las animaciones 2D (un solo plan y la carrera contra la forma sencilla), que repetían lo que ya muestra el 3D. Lo técnico que sí se pidió (variables, fórmulas, estructuras de datos) quedó en «Acerca del proyecto».
 
 También seguimos sus reglas de accesibilidad: contraste mínimo de 4.5:1, anillo de foco visible al navegar con teclado, transiciones de menos de 300 ms y, si el sistema tiene activado "reducir movimiento", el disco del taller deja de girar y no suelta chispas.
 

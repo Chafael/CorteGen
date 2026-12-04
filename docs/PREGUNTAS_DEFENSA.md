@@ -14,7 +14,7 @@ Repartir piezas en barras es un problema de corte de material en una dimensión,
 Para tener contra qué comparar. En pedidos chicos sabemos cuál es la respuesta correcta y podemos decir si el algoritmo genético la encontró. Además está comprobado con un segundo método independiente (enumerar todas las particiones) en `tests/test_referencias.py`.
 
 **¿Por qué no usar la regla sencilla de mayor a menor (First Fit Decreasing)?**
-Porque da un solo plan y no mira el tiempo ni los sobrantes. La dejamos como referencia. En el escenario del taller FFD cuesta $2,700, deja 9 sobrantes y tarda 730 s; el algoritmo genético encontró $2,500 de costo, 6 sobrantes y 540 s como mejores valores, y superó a FFD en las 10 semillas. Se ve en cada cotización y en la carrera de cada pedido.
+Porque da un solo plan y no mira el tiempo ni los sobrantes. La dejamos como referencia. En el escenario del taller FFD cuesta $2,700, deja 9 sobrantes y tarda 730 s; el algoritmo genético encontró $2,500 de costo, 6 sobrantes y 540 s como mejores valores, y superó a FFD en las 10 semillas. Se ve en cada cotización y en la pestaña «Cómo encontró este plan» de cada pedido.
 
 ## Sobre las variables de decisión
 
@@ -151,11 +151,8 @@ Porque el disco se come 3 mm al separarlas. Con pérdida de 0 mm sí salen; las 
 
 ## Sobre la interfaz
 
-**¿Qué muestra el Taller en vivo y de dónde salen sus tiempos?**
-Es una simulación del taller: carga de cada barra, ajuste del tope, corte y la pieza cayendo en la caja de su cliente. Usa exactamente los tiempos de carga, corte y ajuste de la fórmula de T, así que la animación de cada plan dura lo mismo que su T. Hay una prueba que lo revisa con 100 planes al azar.
-
-**¿Por qué una animación y no solo el diagrama de barras?**
-El diagrama dice qué piezas salen de cada barra, pero no se ve por qué un plan tarda menos. En la carrera se nota: el plan del algoritmo carga menos barras y cambia menos veces la medida del tope. Revisamos programas comerciales de corte y proyectos similares, y todos muestran solo diagramas estáticos.
+**¿De dónde sale el tiempo de cada plan?**
+De sumar las operaciones de la sierra: carga de cada barra, ajuste del tope cuando cambia la medida y cada corte, con los tiempos de la configuración. Hay una prueba que revisa con 100 planes al azar que esa suma es exactamente T.
 
 **¿Para qué sirve el Taller 3D si ya está el diagrama?**
 Para ver el pedido como se cortaría en la mesa. Corta solo, barra por barra, descontando los 3 mm del disco en cada corte, y al final pone todas las barras cortadas una junto a otra para compararlas. Los sobrantes que quedan son exactamente los que dice F. No deja cortar a mano porque el plan ya lo decidió el algoritmo; si el cliente cambia algo, se vuelve a cotizar.
