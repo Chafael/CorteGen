@@ -208,6 +208,16 @@ vista = st.segmented_control("Sección", VISTAS, key="vista", label_visibility="
 
 
 # ================================================================== NUEVO PEDIDO
+# La página de Streamlit se desplaza dentro de su contenedor principal; este script lo regresa arriba.
+SUBIR_AL_INICIO = """<script>
+const doc = window.parent.document;
+for (const sel of ['[data-testid="stMain"]', '[data-testid="stAppViewContainer"]', "section.main"]) {
+  const el = doc.querySelector(sel); if (el) el.scrollTo({ top: 0, behavior: "smooth" });
+}
+window.parent.scrollTo({ top: 0, behavior: "smooth" });
+</script>"""
+
+
 def comparacion_en_palabras(r, f) -> str:
     """Diferencias del plan contra la forma sencilla de cortar, dichas como en el taller."""
     def plural(n, palabra):
@@ -233,7 +243,69 @@ def texto_opcion(n: int, individuo) -> str:
             f"{plan.sobrantes} sobrantes · {duracion(plan.tiempo_ms / 1000)} de máquina")
 
 
+def ver_cortes_3d(problema, plan, titulo: str, clave: str) -> None:
+    """Los cortes en 3D, cortando solos o a mano."""
+    st.markdown("**Míralo cortarse en 3D**")
+    modo = st.radio("Cómo cortar", ["Automático: corta solo", "A mano: tú mueves la línea y cortas"],
+                    horizontal=True, key=f"modo3d_{clave}", label_visibility="collapsed")
+    automatico = modo.startswith("Automático")
+    st.caption("Las barras se cortan una tras otra; presiona «Detener» para pausar. Puedes girar la vista con el mouse."
+               if automatico else
+               "Mueve la línea roja sobre la barra de abajo (o escribe la medida) y presiona «Aceptar corte». "
+               "«Siguiente corte del plan» pone la línea donde corta el plan.")
+    componentes.html(html_taller3d(datos_3d(problema, plan, titulo, automatico=automatico)), height=690,
+                     scrolling=False)
+
+
+def mostrar_cotizacion(cot: dict) -> None:
+    with st.container(border=True):
+            st.subheader(f"Cotización para {cot['cliente']}")
+            problema, tres = cot["problema"], cot["tres"]
+            eleccion = st.radio("Forma de cortar", list(range(len(tres))), key="opcion_cotizacion",
+                                format_func=lambda k: texto_opcion(k + 1, tres[k]["individuo"]),
+                                help="El programa encontró tres formas buenas. La primera es la que más conviene.")
+            plan = tres[eleccion]["individuo"].plan
+            informe = informe_economico(problema, plan)
+            compradas = plan.barras_compradas
+            st.markdown(
+                f'<div class="veredicto"><div class="titulo">Precio para el cliente: {pesos(informe["ingreso"])}</div>'
+                f'Se usan <b>{len(plan.barras)} barras</b> ({compradas} nuevas y {plan.retazos_usados} retazos del almacén). '
+                f'Tu material cuesta <b>{pesos(informe["material"])}</b> y la máquina <b>{pesos(informe["maquinaria"])}</b>, '
+                f'así que ganas <b>{pesos(informe["utilidad"])}</b>. Cortarlo toma <b>{duracion(plan.tiempo_ms / 1000)}</b> '
+                f'y al cliente se le entregan <b>{plan.sobrantes} sobrantes</b>, porque esas barras las paga.<br>'
+                f'{comparacion_en_palabras(plan.objetivos, cot["ffd"].objetivos)}</div>', unsafe_allow_html=True)
+            st.markdown("**Así se cortarían las barras.** Cada fila es una barra; el color es la medida que sale de ella; "
+                        "lo gris del final es el sobrante. Las barras rayadas son retazos del almacén.")
+            st.plotly_chart(figura_plan(plan, problema.perdida_corte_mm, problema.clientes, por_medida=True),
+                            width="stretch", key="cotizacion_plan")
+            ver_cortes_3d(problema, plan, f"Cotización · {cot['cliente']}", "cotizacion")
+            if st.button("Aceptar pedido", type="primary", width="stretch"):
+                usados = retazos_usados(plan)
+                inventario = almacen["inventario"].copy()
+                for fila in inventario.index:
+                    if inventario.at[fila, "id"] in usados:
+                        inventario.at[fila, "cantidad"] = int(inventario.at[fila, "cantidad"]) - usados[inventario.at[fila, "id"]]
+                almacen["inventario"] = inventario
+                numero = len(st.session_state.pedidos) + 1
+                st.session_state.pedidos.append({
+                    "numero": numero, "cliente": cot["cliente"], "fecha": datetime.now().strftime("%d/%m/%Y %H:%M"),
+                    "problema": problema, "resultado": cot["resultado"], "tres": tres, "ffd": cot["ffd"],
+                    "opcion": eleccion + 1, "plan": plan, "sobrantes": sobrantes_del_plan(plan), "extras": [],
+                })
+                st.session_state.cotizacion = None
+                st.session_state.pedido_abierto = numero
+                st.session_state.vista_siguiente = "Pedidos"
+                st.rerun()
+            st.caption("Al aceptar, los retazos que use este pedido se descuentan del almacén.")
+
+
 if vista == "Nuevo pedido":
+    if st.session_state.pop("subir", False):
+        componentes.html(SUBIR_AL_INICIO, height=0)
+    if st.session_state.cotizacion is not None:
+        mostrar_cotizacion(st.session_state.cotizacion)
+        st.subheader("Cambiar el pedido")
+        st.caption("Si cambias algo, presiona «Cotizar» otra vez.")
     guia("<b>Paso 1.</b> Escribe quién es el cliente y qué piezas quiere. <b>Paso 2.</b> Presiona «Cotizar». "
          "<b>Paso 3.</b> Si al cliente le parece, presiona «Aceptar pedido» y el pedido pasa a la sección «Pedidos».")
     st.session_state.cliente = st.text_input("Cliente", st.session_state.cliente, placeholder="Nombre del cliente")
@@ -308,48 +380,8 @@ if vista == "Nuevo pedido":
                 "resultado": resultado, "tres": seleccionar_tres(resultado.poblacion),
                 "ffd": first_fit_decreasing(problema),
             }
-
-    cot = st.session_state.cotizacion
-    if cot is not None:
-        st.divider()
-        st.subheader(f"Cotización para {cot['cliente']}")
-        problema, tres = cot["problema"], cot["tres"]
-        eleccion = st.radio("Forma de cortar", list(range(len(tres))), key="opcion_cotizacion",
-                            format_func=lambda k: texto_opcion(k + 1, tres[k]["individuo"]),
-                            help="El programa encontró tres formas buenas. La primera es la que más conviene.")
-        plan = tres[eleccion]["individuo"].plan
-        informe = informe_economico(problema, plan)
-        compradas = plan.barras_compradas
-        st.markdown(
-            f'<div class="veredicto"><div class="titulo">Precio para el cliente: {pesos(informe["ingreso"])}</div>'
-            f'Se usan <b>{len(plan.barras)} barras</b> ({compradas} nuevas y {plan.retazos_usados} retazos del almacén). '
-            f'Tu material cuesta <b>{pesos(informe["material"])}</b> y la máquina <b>{pesos(informe["maquinaria"])}</b>, '
-            f'así que ganas <b>{pesos(informe["utilidad"])}</b>. Cortarlo toma <b>{duracion(plan.tiempo_ms / 1000)}</b> '
-            f'y al cliente se le entregan <b>{plan.sobrantes} sobrantes</b>, porque esas barras las paga.<br>'
-            f'{comparacion_en_palabras(plan.objetivos, cot["ffd"].objetivos)}</div>', unsafe_allow_html=True)
-        st.markdown("**Así se cortarían las barras.** Cada fila es una barra; el color es la medida que sale de ella; "
-                    "lo gris del final es el sobrante. Las barras rayadas son retazos del almacén.")
-        st.plotly_chart(figura_plan(plan, problema.perdida_corte_mm, problema.clientes, por_medida=True),
-                        width="stretch", key="cotizacion_plan")
-        if st.button("Aceptar pedido", type="primary", width="stretch"):
-            usados = retazos_usados(plan)
-            inventario = almacen["inventario"].copy()
-            for fila in inventario.index:
-                if inventario.at[fila, "id"] in usados:
-                    inventario.at[fila, "cantidad"] = int(inventario.at[fila, "cantidad"]) - usados[inventario.at[fila, "id"]]
-            almacen["inventario"] = inventario
-            numero = len(st.session_state.pedidos) + 1
-            st.session_state.pedidos.append({
-                "numero": numero, "cliente": cot["cliente"], "fecha": datetime.now().strftime("%d/%m/%Y %H:%M"),
-                "problema": problema, "resultado": cot["resultado"], "tres": tres, "ffd": cot["ffd"],
-                "opcion": eleccion + 1, "plan": plan, "sobrantes": sobrantes_del_plan(plan), "extras": [],
-            })
-            st.session_state.cotizacion = None
-            st.session_state.pedido_abierto = numero
-            st.session_state.vista_siguiente = "Pedidos"
+            st.session_state.subir = True
             st.rerun()
-        st.caption("Al aceptar, los retazos que use este pedido se descuentan del almacén.")
-
 
 # ======================================================================= PEDIDOS
 def instrucciones_de_corte(plan) -> None:
@@ -388,8 +420,8 @@ if vista == "Pedidos":
         t4.metric("Sobrantes para el cliente", plan.sobrantes)
         t5.metric("Tiempo de corte", duracion(plan.tiempo_ms / 1000))
 
-        p_cortes, p_3d, p_carrera, p_cuentas, p_agregar, p_como = st.tabs(
-            ["Cortes", "Verlo en 3D", "Contra la forma sencilla", "Cuentas", "Agregar piezas", "Cómo se calculó"])
+        p_3d, p_cortes, p_carrera, p_cuentas, p_agregar, p_como = st.tabs(
+            ["Cortes en 3D", "Instrucciones", "Contra la forma sencilla", "Cuentas", "Agregar piezas", "Cómo se calculó"])
 
         with p_cortes:
             st.markdown("**Así se cortan las barras.** Cada fila es una barra; el color es la medida que sale de ella; "
@@ -407,10 +439,7 @@ if vista == "Pedidos":
                                file_name=f"pedido_{numero}_hoja_de_corte.csv", mime="text/csv")
 
         with p_3d:
-            st.markdown("Presiona **«Reproducir»** y mira cómo se cortan solas todas las barras. También puedes cortar a "
-                        "mano: mueve la línea roja de abajo y presiona «Aceptar corte».")
-            componentes.html(html_taller3d(datos_3d(problema, plan, f"Pedido {numero} · {pedido['cliente']}")),
-                             height=690, scrolling=False)
+            ver_cortes_3d(problema, plan, f"Pedido {numero} · {pedido['cliente']}", f"pedido_{numero}")
 
         with p_carrera:
             st.markdown("Presiona **Reproducir**. Arriba se corta con el plan de CorteGen y abajo de la forma sencilla "

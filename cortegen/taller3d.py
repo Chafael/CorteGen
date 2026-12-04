@@ -19,8 +19,11 @@ from .taller import linea_de_tiempo
 PLANTILLA = Path(__file__).resolve().parent / "web" / "taller3d.html"
 
 
-def datos_3d(problema: Problema, plan: Plan, titulo: str) -> dict:
-    """JSON que necesita el visor: barras con sus piezas, clientes con su color y la pérdida por corte."""
+def datos_3d(problema: Problema, plan: Plan, titulo: str, automatico: bool = False) -> dict:
+    """JSON que necesita el visor: barras con sus piezas, clientes con su color y la pérdida por corte.
+
+    Con `automatico` el visor empieza a cortar solo en cuanto se abre.
+    """
     barras, _ = linea_de_tiempo(problema, plan)
     colores = colores_por_cliente(problema.clientes)
     totales = {c: 0 for c in problema.clientes}
@@ -29,6 +32,7 @@ def datos_3d(problema: Problema, plan: Plan, titulo: str) -> dict:
             totales[pieza.cliente] += 1
     return {
         "titulo": titulo,
+        "automatico": automatico,
         "perdida": problema.perdida_corte_mm,
         "clientes": [{"nombre": c, "color": colores[c], "total": totales[c]} for c in problema.clientes],
         "barras": barras,

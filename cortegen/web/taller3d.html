@@ -75,7 +75,7 @@
   <label for="barra" style="color:#CBD5E1">Barra</label>
   <select id="barra"></select>
   <button id="reiniciar">Reiniciar barra</button>
-  <button id="reproducir">Reproducir</button>
+  <button id="reproducir">Cortar automáticamente</button>
 </div>
 <div class="escena" id="escena">
   <div class="vista"><button id="vista" aria-pressed="false">Ver de cerca</button></div>
@@ -170,7 +170,7 @@ function mostrarClientes() {
   estados.forEach(e => { if (e && e.resto) estante++; });
   $("clientes").innerHTML = DATOS.clientes.map(c =>
     `<span class="chip"><i style="background:${c.color}"></i>${c.nombre}: <b>${cuenta[c.nombre]} / ${c.total}</b> piezas</span>`
-  ).join("") + `<span class="chip"><i style="background:#94A3B8"></i>Estante de sobrantes: <b>${estante}</b></span>`;
+  ).join("") + `<span class="chip"><i style="background:#94A3B8"></i>Sobrantes para el cliente: <b>${estante}</b></span>`;
 }
 
 function estado(texto, clase = "") { const el = $("estado"); el.className = "estado " + clase; el.innerHTML = texto; }
@@ -178,7 +178,7 @@ function estado(texto, clase = "") { const el = $("estado"); el.className = "est
 function actualizarTexto() {
   const e = est(), r = restante(), L = seleccion;
   if (!e.pendientes.length) {
-    estado(e.resto ? `<b>Barra terminada.</b> Sobraron ${e.resto} mm y se guardaron en el estante.`
+    estado(e.resto ? `<b>Barra terminada.</b> Sobraron ${e.resto} mm y se le entregan al cliente.`
                    : "<b>Barra terminada</b> sin sobrante: se aprovechó completa.", "listo");
     return;
   }
@@ -186,7 +186,7 @@ function actualizarTexto() {
   if (!v.ok) { estado(v.motivo, "error"); return; }
   const accion = v.sinCorte ? "Se toma el tramo final completo, sin cortar" : `Corte a <b>${L} mm</b> del extremo`;
   if (v.pieza) estado(`${accion}: coincide con la pieza <b>${v.pieza.id}</b> de <b>${v.pieza.cliente}</b>. Quedan ${r} mm en la barra.`);
-  else estado(`${accion}. Esa medida no está en el plan: si aceptas, el tramo va al estante de sobrantes.`);
+  else estado(`${accion}. Esa medida no está en el plan: si aceptas, ese tramo queda como sobrante.`);
 }
 
 function refrescarControles() {
@@ -266,7 +266,7 @@ selBarra.onchange = () => abrirBarra(Number(selBarra.value));
 $("otra").onclick = () => abrirBarra(Math.min(actual + 1, DATOS.barras.length - 1));
 $("reiniciar").onclick = () => { reproduciendo = false; estados[actual] = estadoNuevo(actual); abrirBarra(actual); botonReproducir(); };
 
-function botonReproducir() { $("reproducir").textContent = reproduciendo ? "Detener" : "Reproducir"; }
+function botonReproducir() { $("reproducir").textContent = reproduciendo ? "Detener" : "Cortar automáticamente"; }
 $("reproducir").onclick = async () => {
   if (reproduciendo) { reproduciendo = false; botonReproducir(); return; }
   reproduciendo = true; botonReproducir();
@@ -399,7 +399,7 @@ async function crearEscena(THREE, OrbitControls) {
     });
     const estante = new THREE.Mesh(new THREE.BoxGeometry(largoX + 2, 0.14, 1.45), new THREE.MeshStandardMaterial({ color: "#CBD5E1", roughness: 0.9 }));
     estante.position.set(0, -0.35, ESTANTE_Z); estante.receiveShadow = true; mundo.add(estante);
-    etiqueta(`<i style="background:#94A3B8"></i>Estante de sobrantes`, "carril", new THREE.Vector3(x0 - 0.8, -0.2, ESTANTE_Z));
+    etiqueta(`<i style="background:#94A3B8"></i>Sobrantes para el cliente`, "carril", new THREE.Vector3(x0 - 0.8, -0.2, ESTANTE_Z));
 
     // Lo ya cortado de esta barra se muestra en su carril; lo que queda, sobre la mesa.
     let x = 0;
@@ -573,6 +573,7 @@ try {
   $("aviso3d").style.display = "grid";
 }
 abrirBarra(0);
+if (DATOS.automatico) setTimeout(() => { if (!reproduciendo) $("reproducir").click(); }, 900);
 if (document.fonts) document.fonts.ready.then(() => refrescarControles());
 </script>
 </body>
