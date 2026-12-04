@@ -1,10 +1,9 @@
-"""Datos para el Taller 3D: cortar a mano, barra por barra, el plan elegido.
+"""Datos para el Taller 3D: el plan aceptado se corta solo, barra por barra.
 
 El visor recibe las barras del plan con sus piezas en el orden de corte (el mismo
-que usa la hoja de corte y el Taller en vivo). El usuario mueve una línea sobre la
-barra, la línea aparece al mismo tiempo en la escena 3D y, al aceptar, se hace el
-corte con la pérdida del disco. La regla de corte es la del modelo:
-una pieza de largo l sale de un tramo r si l == r (sin corte) o si l + k <= r.
+que usa la hoja de corte). Cada corte descuenta la pérdida del disco, con la regla
+del modelo: una pieza de largo l sale de un tramo r si l == r (sin corte) o si
+l + k <= r. Al final se ven todas las barras ya cortadas, una por fila.
 """
 from __future__ import annotations
 
@@ -19,22 +18,22 @@ from .taller import linea_de_tiempo
 PLANTILLA = Path(__file__).resolve().parent / "web" / "taller3d.html"
 
 
-def datos_3d(problema: Problema, plan: Plan, titulo: str, automatico: bool = False) -> dict:
-    """JSON que necesita el visor: barras con sus piezas, clientes con su color y la pérdida por corte.
+def datos_3d(problema: Problema, plan: Plan, titulo: str) -> dict:
+    """JSON que necesita el visor: barras con sus piezas en orden de corte y la pérdida por corte.
 
-    Con `automatico` el visor empieza a cortar solo en cuanto se abre.
+    Cada pieza lleva el color de su medida, el mismo que usa el dibujo del plan, para que la
+    vista 3D y la gráfica se lean igual.
     """
     barras, _ = linea_de_tiempo(problema, plan)
-    colores = colores_por_cliente(problema.clientes)
-    totales = {c: 0 for c in problema.clientes}
-    for barra in plan.barras:
-        for pieza in barra.piezas:
-            totales[pieza.cliente] += 1
+    medidas = sorted({p["longitud"] for b in barras for p in b["piezas"]}, reverse=True)
+    colores = colores_por_cliente([f"{m} mm" for m in medidas])
+    for barra in barras:
+        for pieza in barra["piezas"]:
+            pieza["color"] = colores[f"{pieza['longitud']} mm"]
     return {
         "titulo": titulo,
-        "automatico": automatico,
         "perdida": problema.perdida_corte_mm,
-        "clientes": [{"nombre": c, "color": colores[c], "total": totales[c]} for c in problema.clientes],
+        "medidas": [{"medida": m, "color": colores[f"{m} mm"]} for m in medidas],
         "barras": barras,
     }
 

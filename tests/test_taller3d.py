@@ -1,4 +1,4 @@
-"""El Taller 3D recibe un plan que se puede cortar tal cual, con la regla del modelo."""
+"""El Taller 3D recibe un plan que se corta tal cual, con la regla del modelo."""
 import json
 import random
 from pathlib import Path
@@ -17,7 +17,7 @@ def _taller():
 
 
 def _cortar_como_el_visor(barra, perdida):
-    """Repite en Python lo que hace «Cortar todo el plan»: corta cada pieza en orden desde la izquierda."""
+    """Repite en Python lo que hace la animación: corta cada pieza en orden desde la izquierda."""
     usado = 0
     for pieza in barra["piezas"]:
         restante = barra["longitud"] - usado
@@ -37,7 +37,10 @@ def test_cortar_todo_el_plan_deja_los_sobrantes_del_plan():
         restos = [_cortar_como_el_visor(b, datos["perdida"]) for b in datos["barras"]]
         assert restos == [b.sobrante_mm for b in plan.barras]
         assert sum(r > 0 for r in restos) == plan.sobrantes
-        assert sum(c["total"] for c in datos["clientes"]) == problema.n
+        assert sum(len(b["piezas"]) for b in datos["barras"]) == problema.n
+        # Cada pieza lleva el color de su medida, el mismo de la leyenda.
+        colores = {m["medida"]: m["color"] for m in datos["medidas"]}
+        assert all(p["color"] == colores[p["longitud"]] for b in datos["barras"] for p in b["piezas"])
 
 
 def test_la_pagina_lleva_los_datos_y_three_js_local():

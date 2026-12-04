@@ -11,59 +11,35 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Fira Sans", "Segoe UI", Arial, sans-serif; color: var(--texto); background: transparent; font-size: 16px; }
   .fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .cabecera { padding: 8px 10px; background: var(--primario-osc); color: #fff; border-radius: 10px 10px 0 0; }
+  .cabecera { padding: 8px 12px; background: var(--primario-osc); color: #fff; border-radius: 10px 10px 0 0; }
   .cabecera b { font-size: 17px; margin-right: auto; }
-  .cabecera select { max-width: 420px; }
-  #reproducir { background: #FFFFFF; color: #0F172A; font-weight: 700; min-width: 130px; border-color: #FFFFFF; }
-  #reproducir:hover { background: #E2E8F0; }
-  button, select, input[type=number] { font: inherit; border: 1px solid var(--borde); background: #F8FAFC; color: var(--texto);
-    border-radius: 8px; padding: 6px 12px; min-height: 36px; cursor: pointer;
+  button, select { font: inherit; border: 1px solid var(--borde); background: #F8FAFC; color: var(--texto);
+    border-radius: 8px; padding: 6px 14px; min-height: 38px; cursor: pointer;
     transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
-  button:hover:not(:disabled) { background: var(--borde); }
-  button.principal { background: var(--primario); border-color: var(--primario); color: #fff; font-weight: 600; }
-  button.principal:hover:not(:disabled) { background: var(--primario-osc); }
-  button.corte { background: var(--rojo); border-color: var(--rojo); color: #fff; font-weight: 600; min-width: 150px; }
-  button.corte:hover:not(:disabled) { background: #B91C1C; }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
-  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--primario); outline-offset: 2px;
-    box-shadow: 0 0 0 4px rgba(51, 65, 85, 0.18); }
-  .escena { position: relative; height: 370px; background: var(--tenue); border-left: 1px solid var(--borde); border-right: 1px solid var(--borde); overflow: hidden; }
+  button:hover { background: var(--borde); }
+  button.blanco { background: #fff; border-color: #fff; font-weight: 700; min-width: 120px; }
+  button:focus-visible, select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(255,255,255,0.3); }
+  label { color: #CBD5E1; font-size: 15px; }
+  .escena { position: relative; height: 520px; background: var(--tenue); border-left: 1px solid var(--borde); border-right: 1px solid var(--borde); overflow: hidden; }
   .escena canvas { display: block; width: 100%; height: 100%; cursor: grab; }
   .escena canvas:active { cursor: grabbing; }
-  .etiqueta { position: absolute; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap; font-size: 14px; }
+  .etiqueta { position: absolute; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap; font-size: 13px; }
   .etiqueta.medida { background: var(--rojo); color: #fff; font: 500 14px "Fira Code", monospace; padding: 3px 8px; border-radius: 6px; }
-  .etiqueta.carril { transform: translate(0, -50%); color: var(--suave); background: rgba(255,255,255,0.85); padding: 1px 6px; border-radius: 6px; }
-  .etiqueta.carril i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .etiqueta.fila3d { transform: translate(-100%, -50%); color: var(--texto); background: rgba(255,255,255,0.92); padding: 2px 8px;
+    border-radius: 6px; font-size: 13px; border: 1px solid var(--borde); text-align: right; line-height: 1.3; }
+  .etiqueta.pieza { transform: translate(-50%, -50%); font: 500 12px "Fira Code", monospace; color: var(--texto);
+    background: rgba(255,255,255,0.85); padding: 0 4px; border-radius: 4px; }
   .ayuda { position: absolute; right: 10px; top: 8px; font-size: 13px; color: var(--suave); background: rgba(255,255,255,0.85); padding: 2px 8px; border-radius: 6px; }
-  .vista { position: absolute; left: 10px; top: 8px; }
-  .vista button { min-height: 30px; padding: 3px 10px; font-size: 13px; background: rgba(255,255,255,0.92); }
   .aviso3d { position: absolute; inset: 0; display: none; place-items: center; text-align: center; color: var(--suave); padding: 20px; }
-  .panel { border: 1px solid var(--borde); border-top: 0; border-radius: 0 0 10px 10px; background: #fff; padding: 10px 12px; }
-  .regla { position: relative; height: 46px; margin: 4px 0 2px 0; }
-  .franja { position: absolute; left: 0; right: 0; top: 8px; height: 26px; border-radius: 4px; background: linear-gradient(#eef0f3, #c9ced6 55%, #dfe3e8);
-    border: 1px solid #94A3B8; overflow: hidden; }
-  .tramo { position: absolute; top: 0; bottom: 0; }
-  .tramo.hecho { opacity: 0.9; }
-  .tramo.plan { border-right: 2px dashed; background: transparent; }
-  .tramo.merma { background: #0F172A; }
-  .tramo.usado { background: repeating-linear-gradient(135deg, #CBD5E1 0 4px, #E2E8F0 4px 8px); }
-  .marca { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--rojo); pointer-events: none; }
-  .marca::before { content: ""; position: absolute; left: -5px; top: -1px; border: 6px solid transparent; border-top-color: var(--rojo); }
-  .regla input[type=range] { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 46px; margin: 0; opacity: 0; cursor: ew-resize; }
-  .regla:focus-within .franja { outline: 2px solid var(--primario); outline-offset: 2px; }
-  .escala { display: flex; justify-content: space-between; color: var(--suave); font: 13px "Fira Code", monospace; }
-  .controles { margin-top: 8px; }
-  .controles label { color: var(--suave); }
-  .controles input[type=number] { width: 110px; font-family: "Fira Code", monospace; cursor: text; }
-  .estado { margin-top: 8px; min-height: 20px; color: var(--suave); }
-  .estado b { color: var(--texto); }
-  .estado.error { color: var(--rojo); }
-  .estado.listo { color: var(--exito); }
-  .clientes { margin-top: 8px; gap: 6px; }
-  .chip { border: 1px solid var(--borde); border-radius: 999px; padding: 4px 12px; font-size: 15px; background: #F8FAFC; }
-  .chip i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-  .chip b { font-family: "Fira Code", monospace; font-weight: 500; }
-  @media (prefers-reduced-motion: reduce) { button, select { transition: none; } }
+  .panel { border: 1px solid var(--borde); border-top: 0; border-radius: 0 0 10px 10px; background: #fff; padding: 10px 14px; }
+  .estado { min-height: 24px; font-size: 16px; }
+  .estado.listo { color: var(--exito); font-weight: 600; }
+  .progreso { height: 8px; border-radius: 4px; background: var(--tenue); margin: 8px 0; overflow: hidden; }
+  .progreso div { height: 100%; width: 0; background: var(--primario); transition: width 300ms ease; }
+  .chips { gap: 6px; }
+  .chip { border: 1px solid var(--borde); border-radius: 999px; padding: 3px 12px; font-size: 14px; background: #F8FAFC; }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  @media (prefers-reduced-motion: reduce) { button, select, .progreso div { transition: none; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "/app/static/three/three.module.js", "three/addons/": "/app/static/three/addons/" } }
@@ -72,244 +48,70 @@
 <body>
 <div class="cabecera fila">
   <b id="titulo"></b>
-  <label for="barra" style="color:#CBD5E1">Barra</label>
-  <select id="barra"></select>
-  <button id="reiniciar">Reiniciar barra</button>
-  <button id="reproducir">Cortar automáticamente</button>
+  <label for="velocidad">Velocidad</label>
+  <select id="velocidad">
+    <option value="0.6">Lenta</option>
+    <option value="1" selected>Normal</option>
+    <option value="2.5">Rápida</option>
+  </select>
+  <button id="pausa" class="blanco">Pausar</button>
+  <button id="repetir">Repetir</button>
 </div>
 <div class="escena" id="escena">
-  <div class="vista"><button id="vista" aria-pressed="false">Ver de cerca</button></div>
   <div class="ayuda">Arrastra para girar · rueda para acercar</div>
-  <div class="aviso3d" id="aviso3d">No se pudo abrir la vista 3D en este navegador. El selector de abajo sigue funcionando.</div>
+  <div class="aviso3d" id="aviso3d">No se pudo abrir la vista 3D en este navegador.</div>
 </div>
 <div class="panel">
-  <div class="regla" id="regla">
-    <div class="franja" id="franja"></div>
-    <input type="range" id="posicion" min="0" step="1" aria-label="Hasta dónde se corta, en milímetros desde el extremo izquierdo">
-  </div>
-  <div class="escala"><span>0 mm</span><span id="escala-medio"></span><span id="escala-fin"></span></div>
-  <div class="controles fila">
-    <label for="medida">Medida de la pieza</label>
-    <input type="number" id="medida" min="1" step="1"> <span style="color:#475569">mm</span>
-    <button id="siguiente">Siguiente corte del plan</button>
-    <button id="aceptar" class="corte">Aceptar corte</button>
-    <button id="otra" style="margin-left:auto">Siguiente barra</button>
-  </div>
-  <div class="estado" id="estado" role="status" aria-live="polite"></div>
-  <div class="clientes fila" id="clientes"></div>
+  <div class="estado" id="estado" role="status" aria-live="polite">Preparando la mesa de corte...</div>
+  <div class="progreso" aria-hidden="true"><div id="progreso"></div></div>
+  <div class="chips fila" id="leyenda"></div>
 </div>
 <script type="module">
 const DATOS = __DATOS__;
-const K = DATOS.perdida;                 // pérdida del disco por corte (mm)
+const K = DATOS.perdida;                 // lo que se come el disco en cada corte (mm)
 const ESCALA = 0.01;                     // 1 unidad 3D = 100 mm de largo
 const GROSOR = 1.0;                      // grosor del perfil en la escena (exagerado para que se vea)
+const SEPARA = 0.09;                     // separación visual entre piezas ya cortadas
 const REDUCIDO = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
-const COLOR = Object.fromEntries(DATOS.clientes.map(c => [c.nombre, c.color]));
+const BARRAS = DATOS.barras;
+const TOTAL_PIEZAS = BARRAS.reduce((s, b) => s + b.piezas.length, 0);
+const mm = n => n.toLocaleString("es-MX") + " mm";
 
-// ------------------------------------------------------------------ estado de corte
-// Por barra: cuánto se ha consumido desde la izquierda y qué tramos ya salieron.
-const estados = DATOS.barras.map(() => null);
-function estadoNuevo(b) {
-  const barra = DATOS.barras[b];
-  return { offset: 0, hechos: [], pendientes: barra.piezas.map((p, k) => ({ ...p, k })), resto: null };
-}
-let actual = 0, seleccion = 0, ocupado = false, reproduciendo = false;
-const est = () => estados[actual];
-const barra = () => DATOS.barras[actual];
-const restante = () => barra().longitud - est().offset;
-
-function evaluar(L) {
-  // Regla del modelo: cabe(l, r, k) = l == r  o  l + k <= r
-  const r = restante();
-  if (!(L >= 1)) return { ok: false, motivo: "Elige un largo mayor que cero." };
-  if (L > r) return { ok: false, motivo: `No alcanza: a la barra le quedan ${r} mm.` };
-  const sinCorte = L === r;
-  if (!sinCorte && L + K > r) return { ok: false, motivo: `No cabe: con ${K} mm del disco quedarían ${r - L - K} mm.` };
-  const pieza = est().pendientes.find(p => p.longitud === L);
-  return { ok: true, sinCorte, pieza };
-}
-
-function siguientePlan() { return est().pendientes[0] || null; }
-
-// ------------------------------------------------------------------ interfaz 2D
-const selBarra = $("barra"), rango = $("posicion"), medida = $("medida"), franja = $("franja");
 $("titulo").textContent = DATOS.titulo;
-DATOS.barras.forEach((b, i) => {
-  const o = document.createElement("option");
-  o.value = i;
-  o.textContent = `${i + 1} de ${DATOS.barras.length} · ${b.fuente} · ${b.aleacion} · ${b.longitud} mm · ${b.inventario ? "retazo" : "comprada"}`;
-  selBarra.appendChild(o);
-});
+$("leyenda").innerHTML = DATOS.medidas.map(m => `<span class="chip"><i style="background:${m.color}"></i>${mm(m.medida)}</span>`).join("")
+  + `<span class="chip"><i style="background:#CBD5E1"></i>Sobrante del cliente</span>`;
+function estado(html, listo = false) { const e = $("estado"); e.innerHTML = html; e.className = "estado" + (listo ? " listo" : ""); }
+function progreso(hechas) { $("progreso").style.width = (100 * hechas / TOTAL_PIEZAS) + "%"; }
 
-function pintarFranja() {
-  const b = barra(), e = est(), total = b.longitud;
-  const pct = mm => (mm / total * 100) + "%";
-  let html = "";
-  let x = 0;
-  for (const h of e.hechos) {
-    html += `<div class="tramo ${h.cliente ? "hecho" : "usado"}" style="left:${pct(x)};width:${pct(h.longitud)};${h.cliente ? "background:" + COLOR[h.cliente] : ""}"></div>`;
-    x += h.longitud;
-    if (h.corte) { html += `<div class="tramo merma" style="left:${pct(x)};width:${pct(K)}"></div>`; x += K; }
-  }
-  let p = e.offset;
-  for (const pz of e.pendientes) {
-    const fin = p + pz.longitud;
-    if (fin > total) break;
-    html += `<div class="tramo plan" style="left:${pct(p)};width:${pct(pz.longitud)};border-color:${pz.color}"></div>`;
-    p = fin + (fin === total ? 0 : K);
-  }
-  html += `<div class="marca" id="marca" style="left:${pct(e.offset + seleccion)}"></div>`;
-  franja.innerHTML = html;
-}
-
-function mostrarClientes() {
-  const cuenta = Object.fromEntries(DATOS.clientes.map(c => [c.nombre, 0]));
-  let estante = 0;
-  estados.forEach(e => e && e.hechos.forEach(h => { if (h.cliente) cuenta[h.cliente]++; else estante++; }));
-  estados.forEach(e => { if (e && e.resto) estante++; });
-  $("clientes").innerHTML = DATOS.clientes.map(c =>
-    `<span class="chip"><i style="background:${c.color}"></i>${c.nombre}: <b>${cuenta[c.nombre]} / ${c.total}</b> piezas</span>`
-  ).join("") + `<span class="chip"><i style="background:#94A3B8"></i>Sobrantes para el cliente: <b>${estante}</b></span>`;
-}
-
-function estado(texto, clase = "") { const el = $("estado"); el.className = "estado " + clase; el.innerHTML = texto; }
-
-function actualizarTexto() {
-  const e = est(), r = restante(), L = seleccion;
-  if (!e.pendientes.length) {
-    estado(e.resto ? `<b>Barra terminada.</b> Sobraron ${e.resto} mm y se le entregan al cliente.`
-                   : "<b>Barra terminada</b> sin sobrante: se aprovechó completa.", "listo");
-    return;
-  }
-  const v = evaluar(L);
-  if (!v.ok) { estado(v.motivo, "error"); return; }
-  const accion = v.sinCorte ? "Se toma el tramo final completo, sin cortar" : `Corte a <b>${L} mm</b> del extremo`;
-  if (v.pieza) estado(`${accion}: coincide con la pieza <b>${v.pieza.id}</b> de <b>${v.pieza.cliente}</b>. Quedan ${r} mm en la barra.`);
-  else estado(`${accion}. Esa medida no está en el plan: si aceptas, ese tramo queda como sobrante.`);
-}
-
-function refrescarControles() {
-  const e = est(), r = restante();
-  rango.max = barra().longitud;
-  rango.value = e.offset + seleccion;
-  medida.max = r; medida.value = seleccion;
-  const v = e.pendientes.length ? evaluar(seleccion) : { ok: false };
-  $("aceptar").disabled = ocupado || !v.ok || r <= 0;
-  $("aceptar").textContent = v.ok && v.sinCorte ? "Tomar pieza" : "Aceptar corte";
-  $("siguiente").disabled = ocupado || !siguientePlan();
-  $("reiniciar").disabled = ocupado && !reproduciendo;
-  $("otra").disabled = ocupado || actual === DATOS.barras.length - 1;
-  $("otra").className = !e.pendientes.length && actual < DATOS.barras.length - 1 ? "principal" : "";
-  selBarra.disabled = ocupado;
-  $("escala-medio").textContent = Math.round(barra().longitud / 2) + " mm";
-  $("escala-fin").textContent = barra().longitud + " mm";
-  pintarFranja(); actualizarTexto(); mostrarClientes();
-  const activa = e.pendientes.length > 0 && r > 0;
-  medida.disabled = !activa; rango.disabled = !activa;
-  if (!activa) medida.value = "";
-  const marca = $("marca"); if (marca) marca.style.display = activa ? "block" : "none";
-  if (escena) { escena.mostrarLinea(activa); if (activa) escena.moverLinea(e.offset + seleccion); }
-}
-
-function fijarSeleccion(L) {
-  seleccion = Math.max(1, Math.min(Math.round(L), Math.max(1, restante())));
-  refrescarControles();
-}
-
-rango.addEventListener("input", () => fijarSeleccion(Number(rango.value) - est().offset));
-medida.addEventListener("input", () => { if (medida.value !== "") fijarSeleccion(Number(medida.value)); });
-
-function animarSeleccion(destino, ms = 450) {
-  return new Promise(listo => {
-    if (REDUCIDO) { fijarSeleccion(destino); listo(); return; }
-    const inicio = seleccion, t0 = performance.now();
-    function paso(ahora) {
-      const u = Math.min(1, (ahora - t0) / ms), s = u * u * (3 - 2 * u);
-      fijarSeleccion(inicio + (destino - inicio) * s);
-      if (u < 1) requestAnimationFrame(paso); else listo();
-    }
-    requestAnimationFrame(paso);
-  });
-}
-
-$("siguiente").onclick = () => { const p = siguientePlan(); if (p) animarSeleccion(p.longitud); };
-
-async function aceptar() {
-  const L = seleccion, v = evaluar(L);
-  if (!v.ok || ocupado) return;
-  ocupado = true; refrescarControles();
-  const e = est(), inicio = e.offset;
-  if (v.pieza) e.pendientes.splice(e.pendientes.indexOf(v.pieza), 1);
-  const hecho = { longitud: L, corte: !v.sinCorte, cliente: v.pieza ? v.pieza.cliente : null, id: v.pieza ? v.pieza.id : null };
-  e.hechos.push(hecho);
-  e.offset += L + (v.sinCorte ? 0 : K);
-  let resto = 0;
-  if (!e.pendientes.length && restante() > 0) { resto = restante(); e.resto = resto; e.offset = barra().longitud; }
-  if (escena) await escena.cortar(actual, inicio, hecho, resto);
-  ocupado = false;
-  const p = siguientePlan();
-  seleccion = p ? Math.min(p.longitud, restante()) : Math.max(1, restante());
-  refrescarControles();
-}
-$("aceptar").onclick = aceptar;
-
-function abrirBarra(i) {
-  actual = i; selBarra.value = i;
-  if (!estados[i]) estados[i] = estadoNuevo(i);
-  const p = siguientePlan();
-  seleccion = p ? p.longitud : Math.max(1, restante());
-  if (escena) escena.construir(i);
-  refrescarControles();
-}
-selBarra.onchange = () => abrirBarra(Number(selBarra.value));
-$("otra").onclick = () => abrirBarra(Math.min(actual + 1, DATOS.barras.length - 1));
-$("reiniciar").onclick = () => { reproduciendo = false; estados[actual] = estadoNuevo(actual); abrirBarra(actual); botonReproducir(); };
-
-function botonReproducir() { $("reproducir").textContent = reproduciendo ? "Detener" : "Cortar automáticamente"; }
-$("reproducir").onclick = async () => {
-  if (reproduciendo) { reproduciendo = false; botonReproducir(); return; }
-  reproduciendo = true; botonReproducir();
-  for (let i = actual; i < DATOS.barras.length && reproduciendo; i++) {
-    if (i !== actual) abrirBarra(i);
-    while (reproduciendo && siguientePlan()) {
-      await animarSeleccion(siguientePlan().longitud, 600);
-      await new Promise(r => setTimeout(r, REDUCIDO ? 150 : 250));
-      if (!reproduciendo) break;
-      await aceptar();
-    }
-    if (reproduciendo) await new Promise(r => setTimeout(r, 500));
-  }
-  reproduciendo = false; botonReproducir(); refrescarControles();
-};
-
-// ------------------------------------------------------------------ escena 3D
-let escena = null;
-
-async function crearEscena(THREE, OrbitControls) {
+async function iniciar(THREE, OrbitControls) {
   const contenedor = $("escena");
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   contenedor.prepend(renderer.domElement);
-  renderer.domElement.setAttribute("aria-label", "Vista 3D de la barra en la mesa de corte");
   renderer.domElement.setAttribute("role", "img");
+  renderer.domElement.setAttribute("aria-label", "Vista 3D de las barras cortándose en la mesa");
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#F1F5F9");
-  const camara = new THREE.PerspectiveCamera(32, 2, 0.1, 500);
+  const camara = new THREE.PerspectiveCamera(32, 2, 0.1, 600);
   const controles = new OrbitControls(camara, renderer.domElement);
-  controles.enableDamping = !REDUCIDO; controles.maxPolarAngle = Math.PI * 0.49; controles.minDistance = 3; controles.maxDistance = 160;
+  controles.enableDamping = true; controles.maxPolarAngle = Math.PI * 0.48; controles.minDistance = 3; controles.maxDistance = 220;
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8b95a5, 1.25));
-  const sol = new THREE.DirectionalLight(0xffffff, 1.8);
-  sol.position.set(12, 22, 14); sol.castShadow = true;
-  sol.shadow.mapSize.set(2048, 1024);
-  Object.assign(sol.shadow.camera, { left: -40, right: 40, top: 12, bottom: -12, near: 1, far: 80 });
+  const sol = new THREE.DirectionalLight(0xffffff, 1.7);
+  sol.position.set(12, 26, 16); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
   scene.add(sol);
-  const relleno = new THREE.DirectionalLight(0xdbe4ff, 0.6); relleno.position.set(-14, 9, -8); scene.add(relleno);
+  const relleno = new THREE.DirectionalLight(0xdbe4ff, 0.55); relleno.position.set(-14, 9, -8); scene.add(relleno);
 
-  // Perfil en corte transversal: tubo cuadrado o ángulo, extruido a lo largo del eje X.
+  // ---------------------------------------------------------------- geometría
+  const LMAX = Math.max(...BARRAS.map(b => b.longitud));
+  const LARGO = LMAX * ESCALA, X0 = -LARGO / 2;
+  const filaZ = i => -3.6 - i * 3.0;
+  const ALUMINIO = "#D5DAE1", RETAZO = "#B9C7DA", SOBRANTE = "#CBD5E1";
+
   function forma(perfil) {
     const s = new THREE.Shape(), h = GROSOR, m = h / 2;
     if (/ngulo/i.test(perfil)) {
@@ -325,30 +127,30 @@ async function crearEscena(THREE, OrbitControls) {
   }
   function tramo(perfil, largoMm, color) {
     const g = new THREE.ExtrudeGeometry(forma(perfil), { depth: Math.max(largoMm * ESCALA, 0.01), bevelEnabled: false });
-    g.rotateY(Math.PI / 2);                         // la extrusión queda a lo largo de +X
-    const mat = new THREE.MeshStandardMaterial({ color, metalness: 0.25, roughness: 0.42 });
-    const malla = new THREE.Mesh(g, mat);
+    g.rotateY(Math.PI / 2);                            // la extrusión queda a lo largo de +X
+    const malla = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, metalness: 0.25, roughness: 0.42 }));
     malla.castShadow = true; malla.receiveShadow = true;
     return malla;
   }
-  const ALUMINIO = "#D5DAE1", RETAZO = "#B9C7DA";
+  function liberar(obj) { obj.traverse(o => { o.geometry && o.geometry.dispose(); o.material && o.material.dispose && o.material.dispose(); }); }
 
-  // Escenario fijo: mesa, carriles por cliente detrás y estante de sobrantes delante.
-  let mundo = new THREE.Group(); scene.add(mundo);
-  let largoX = 60, x0 = -30, piezaBarra = null, anillos = new THREE.Group(), etiquetas = [];
-  const carrilZ = i => -2.6 - i * 1.75, ESTANTE_Z = 2.8;
-  const apilados = new Map();                       // carril -> lista de [x1, x2, nivel]
+  // Mesa fija
+  const mesa = new THREE.Mesh(new THREE.BoxGeometry(LARGO + 4, 0.4, 3), new THREE.MeshStandardMaterial({ color: "#475569", roughness: 0.85 }));
+  mesa.position.y = -0.2; mesa.receiveShadow = true; scene.add(mesa);
+  const tope = new THREE.Mesh(new THREE.BoxGeometry(0.12, GROSOR * 1.4, 1.6), new THREE.MeshStandardMaterial({ color: "#1E293B" }));
+  tope.position.set(X0 - 0.1, GROSOR * 0.7, 0); scene.add(tope);
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(LARGO + 40, 400), new THREE.ShadowMaterial({ opacity: 0.1 }));
+  piso.rotation.x = -Math.PI / 2; piso.position.y = -0.45; piso.receiveShadow = true; scene.add(piso);
 
-  const linea = new THREE.Group();
+  // Línea roja de corte y disco
   const matRojo = new THREE.MeshBasicMaterial({ color: "#DC2626", transparent: true, opacity: 0.9, depthTest: false });
-  const plano = new THREE.Mesh(new THREE.BoxGeometry(0.05, GROSOR * 1.12, GROSOR * 1.12), matRojo);
-  plano.position.y = GROSOR / 2; plano.renderOrder = 2;
+  const linea = new THREE.Group();
+  const banda = new THREE.Mesh(new THREE.BoxGeometry(0.05, GROSOR * 1.12, GROSOR * 1.12), matRojo);
+  banda.position.y = GROSOR / 2; banda.renderOrder = 2;
   const laser = new THREE.Mesh(new THREE.BoxGeometry(0.035, 2.4, 0.035), matRojo);
   laser.position.y = GROSOR + 1.4; laser.renderOrder = 2;
-  linea.add(plano, laser);
-  scene.add(linea);
+  linea.add(banda, laser); scene.add(linea);
 
-  // Disco de la sierra: un engrane delgado que gira sobre el eje X.
   const sierra = new THREE.Group();
   const dientes = new THREE.Shape(), R = 1.55, n = 36;
   for (let k = 0; k <= n * 2; k++) {
@@ -360,195 +162,216 @@ async function crearEscena(THREE, OrbitControls) {
   const disco = new THREE.Mesh(gDisco, new THREE.MeshStandardMaterial({ color: "#A3ADBB", metalness: 0.35, roughness: 0.35 }));
   const eje = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.3, 24), new THREE.MeshStandardMaterial({ color: "#334155" }));
   eje.rotation.z = Math.PI / 2;
-  sierra.add(disco, eje);
-  const ALTO_SIERRA = GROSOR / 2 + R + 1.2, BAJO_SIERRA = GROSOR / 2 - 0.05;
-  sierra.position.y = ALTO_SIERRA;
-  scene.add(sierra);
+  sierra.add(disco, eje); scene.add(sierra);
+  const ALTO = GROSOR / 2 + R + 1.2, BAJO = GROSOR / 2 - 0.05;
+  sierra.position.y = ALTO;
 
-  const chispas = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: "#F97316", size: 0.09 }));
-  scene.add(chispas);
-  let chispasVivas = [];
+  // Chispas: un solo búfer reutilizado, sin crear memoria nueva en cada cuadro
+  const MAX_CHISPAS = 160;
+  const posiciones = new Float32Array(MAX_CHISPAS * 3);
+  const gChispas = new THREE.BufferGeometry();
+  gChispas.setAttribute("position", new THREE.BufferAttribute(posiciones, 3));
+  gChispas.setDrawRange(0, 0);
+  scene.add(new THREE.Points(gChispas, new THREE.PointsMaterial({ color: "#F97316", size: 0.09 })));
+  let chispas = [];
 
-  function etiqueta(texto, clase, pos) {
+  // Etiquetas HTML que siguen a un punto 3D
+  let etiquetas = [];
+  function etiqueta(html, clase, pos) {
     const el = document.createElement("div");
-    el.className = "etiqueta " + clase; el.innerHTML = texto; contenedor.appendChild(el);
+    el.className = "etiqueta " + clase; el.innerHTML = html; contenedor.appendChild(el);
     const e = { el, pos }; etiquetas.push(e); return e;
   }
   const etiquetaMedida = etiqueta("", "medida", new THREE.Vector3());
 
-  function construir(b) {
-    scene.remove(mundo); mundo = new THREE.Group(); scene.add(mundo);
-    etiquetas.filter(e => e !== etiquetaMedida).forEach(e => e.el.remove());
-    etiquetas = [etiquetaMedida];
-    apilados.clear();
-    const datos = DATOS.barras[b], e = estados[b];
-    largoX = datos.longitud * ESCALA; x0 = -largoX / 2;
-
-    const mesa = new THREE.Mesh(new THREE.BoxGeometry(largoX + 4, 0.4, 3), new THREE.MeshStandardMaterial({ color: "#475569", roughness: 0.85 }));
-    mesa.position.y = -0.2; mesa.receiveShadow = true; mundo.add(mesa);
-    const piso = new THREE.Mesh(new THREE.PlaneGeometry(largoX + 30, 40), new THREE.ShadowMaterial({ opacity: 0.12 }));
-    piso.rotation.x = -Math.PI / 2; piso.position.y = -0.42; piso.receiveShadow = true; mundo.add(piso);
-    const tope = new THREE.Mesh(new THREE.BoxGeometry(0.12, GROSOR * 1.4, 1.6), new THREE.MeshStandardMaterial({ color: "#1E293B" }));
-    tope.position.set(x0 - 0.1, GROSOR * 0.7, 0); mundo.add(tope);
-
-    DATOS.clientes.forEach((c, i) => {
-      const color = new THREE.Color(c.color).lerp(new THREE.Color("#ffffff"), 0.55);
-      const tarima = new THREE.Mesh(new THREE.BoxGeometry(largoX + 2, 0.14, 1.45), new THREE.MeshStandardMaterial({ color, roughness: 0.9 }));
-      tarima.position.set(0, -0.35, carrilZ(i)); tarima.receiveShadow = true; mundo.add(tarima);
-      etiqueta(`<i style="background:${c.color}"></i>${c.nombre}`, "carril", new THREE.Vector3(x0 - 0.8, -0.2, carrilZ(i)));
-    });
-    const estante = new THREE.Mesh(new THREE.BoxGeometry(largoX + 2, 0.14, 1.45), new THREE.MeshStandardMaterial({ color: "#CBD5E1", roughness: 0.9 }));
-    estante.position.set(0, -0.35, ESTANTE_Z); estante.receiveShadow = true; mundo.add(estante);
-    etiqueta(`<i style="background:#94A3B8"></i>Sobrantes para el cliente`, "carril", new THREE.Vector3(x0 - 0.8, -0.2, ESTANTE_Z));
-
-    // Lo ya cortado de esta barra se muestra en su carril; lo que queda, sobre la mesa.
-    let x = 0;
-    for (const h of e.hechos) {
-      const m = tramo(datos.perfil, h.longitud, h.cliente ? COLOR[h.cliente] : RETAZO);
-      colocarEnCarril(m, x, h.longitud, h.cliente); mundo.add(m);
-      x += h.longitud + (h.corte ? K : 0);
-    }
-    if (e.resto) {
-      const m = tramo(datos.perfil, e.resto, datos.inventario ? RETAZO : ALUMINIO);
-      colocarEnCarril(m, datos.longitud - e.resto, e.resto, null); mundo.add(m);
-    }
-    piezaBarra = null;
-    rehacerBarra(b);
-    encuadrar();
-  }
-
-  function colocarEnCarril(malla, inicioMm, largoMm, cliente) {
-    const i = cliente ? DATOS.clientes.findIndex(c => c.nombre === cliente) : -1;
-    const z = i >= 0 ? carrilZ(i) : ESTANTE_Z;
-    const a = inicioMm * ESCALA, bx = a + largoMm * ESCALA;
-    const lista = apilados.get(z) || []; apilados.set(z, lista);
-    let nivel = 0;
-    while (lista.some(([p, q, n]) => n === nivel && p < bx && a < q)) nivel++;
-    lista.push([a, bx, nivel]);
-    malla.position.set(x0 + a, -0.28 + nivel * (GROSOR + 0.04), z);
-    return malla.position.clone();
-  }
-
-  function rehacerBarra(b) {
-    const datos = DATOS.barras[b], e = estados[b];
-    if (piezaBarra) { mundo.remove(piezaBarra); piezaBarra.geometry.dispose(); }
-    mundo.remove(anillos); anillos = new THREE.Group(); mundo.add(anillos);
-    const r = datos.longitud - e.offset;
-    piezaBarra = null;
-    if (r > 0) {
-      piezaBarra = tramo(datos.perfil, r, datos.inventario ? RETAZO : ALUMINIO);
-      piezaBarra.position.set(x0 + e.offset * ESCALA, 0, 0);
-      mundo.add(piezaBarra);
-      // Anillos de color: dónde termina cada pieza que el plan todavía tiene pendiente.
-      let p = e.offset;
-      for (const pz of e.pendientes) {
-        const fin = p + pz.longitud;
-        if (fin > datos.longitud) break;
-        const anillo = new THREE.Mesh(new THREE.BoxGeometry(0.05, GROSOR * 1.08, GROSOR * 1.08),
-          new THREE.MeshBasicMaterial({ color: pz.color, transparent: true, opacity: 0.85 }));
-        anillo.position.set(x0 + fin * ESCALA, GROSOR / 2, 0);
-        anillos.add(anillo);
-        p = fin + (fin === datos.longitud ? 0 : K);
-      }
-    }
-  }
-
-  let cerca = false;
-  const objetivo = new THREE.Vector3();
-  function encuadrar() {
-    const w = contenedor.clientWidth, h = contenedor.clientHeight, aspecto = w / h;
-    const hfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camara.fov / 2)) * aspecto);
-    const d = (largoX / 2 + 4.5) / Math.tan(hfov / 2) * 1.02;
-    objetivo.set(0, -0.2, -0.9 - DATOS.clientes.length * 0.5);
-    if (cerca) { const xl = linea.position.x; objetivo.set(xl, GROSOR / 2, 0); camara.position.set(xl + 3.2, 3.6, 7.5); }
-    else camara.position.set(0, d * 0.78, d * 0.62);
-    controles.target.copy(objetivo); controles.update();
-  }
-  $("vista").onclick = () => { cerca = !cerca; $("vista").textContent = cerca ? "Ver barra completa" : "Ver de cerca";
-    $("vista").setAttribute("aria-pressed", String(cerca)); encuadrar(); };
-
-  function mostrarLinea(visible) {
-    linea.visible = visible; sierra.visible = visible; etiquetaMedida.el.style.visibility = visible ? "visible" : "hidden";
-  }
-
-  function moverLinea(mm) {
-    const x = x0 + mm * ESCALA;
-    if (cerca) { const dx = x - controles.target.x; controles.target.x += dx; camara.position.x += dx; }
-    linea.position.x = x; sierra.position.x = x;
-    etiquetaMedida.pos.set(x, GROSOR + 2.75, 0);
-    etiquetaMedida.el.textContent = seleccion + " mm";
-  }
-
-  // Animaciones simples por tiempo (se omiten con "reducir movimiento").
+  // ---------------------------------------------------------------- tiempo
+  // Todo se anima con "tweens" que avanzan con el reloj del cuadro; así pausar y cambiar la velocidad es inmediato.
+  let velocidad = 1, pausado = false, corrida = 0, girando = false;
   const tweens = [];
   function animar(ms, alAvanzar) {
     return new Promise(listo => {
-      if (REDUCIDO) { alAvanzar(1); listo(); return; }
-      tweens.push({ t0: performance.now(), ms, alAvanzar, listo });
+      if (REDUCIDO || ms <= 0) { alAvanzar(1); listo(); return; }
+      tweens.push({ ms, t: 0, alAvanzar, listo });
     });
   }
+  const esperar = ms => animar(ms, () => {});
   const suave = u => u * u * (3 - 2 * u);
-  let girando = false;
+  $("velocidad").onchange = e => { velocidad = Number(e.target.value); };
+  $("pausa").onclick = () => { pausado = !pausado; $("pausa").textContent = pausado ? "Continuar" : "Pausar"; };
 
-  async function cortar(b, inicioMm, hecho, restoMm) {
-    const datos = DATOS.barras[b];
-    // 1. el disco baja y atraviesa el perfil (solo si hay corte)
-    if (hecho.corte) {
-      girando = true;
-      await animar(420, u => { sierra.position.y = ALTO_SIERRA + (BAJO_SIERRA - ALTO_SIERRA) * suave(u); });
-      for (let k = 0; k < 90 && !REDUCIDO; k++) {
-        chispasVivas.push({ p: new THREE.Vector3(sierra.position.x, GROSOR * 0.5, 0.5),
-          v: new THREE.Vector3((Math.random() - 0.5) * 0.06, Math.random() * 0.09, 0.05 + Math.random() * 0.12), vida: 1 });
-      }
-    }
-    // 2. se separa la pieza: queda una malla propia y la barra se rehace después de la pérdida del disco
-    const pieza = tramo(datos.perfil, hecho.longitud, datos.inventario ? RETAZO : ALUMINIO);
-    pieza.position.set(x0 + inicioMm * ESCALA, 0, 0);
-    mundo.add(pieza);
-    rehacerBarra(b);
-    let resto = null;
-    if (restoMm > 0) {                                // el tramo que sobra se queda en la mesa hasta guardarlo
-      resto = tramo(datos.perfil, restoMm, datos.inventario ? RETAZO : ALUMINIO);
-      resto.position.set(x0 + (datos.longitud - restoMm) * ESCALA, 0, 0);
-      mundo.add(resto);
-    }
-    if (hecho.corte) {
-      await animar(300, u => { sierra.position.y = BAJO_SIERRA + (ALTO_SIERRA - BAJO_SIERRA) * suave(u); });
-      girando = false;
-    }
-    pieza.material.color.set(hecho.cliente ? COLOR[hecho.cliente] : RETAZO);
-    // 3. la pieza viaja a su carril (o al estante si no está en el plan)
-    const desde = pieza.position.clone();
-    const hacia = colocarEnCarril(pieza, inicioMm, hecho.longitud, hecho.cliente);
-    pieza.position.copy(desde);
-    await animar(650, u => { const s = suave(u); pieza.position.lerpVectors(desde, hacia, s); pieza.position.y += Math.sin(Math.PI * s) * 1.4; });
-    // 4. si el plan de esta barra terminó, el resto va al estante
-    if (resto) {
-      const d0 = resto.position.clone();
-      const d1 = colocarEnCarril(resto, datos.longitud - restoMm, restoMm, null);
-      resto.position.copy(d0);
-      await animar(600, u => { const s = suave(u); resto.position.lerpVectors(d0, d1, s); resto.position.y += Math.sin(Math.PI * s); });
+  // ---------------------------------------------------------------- cámara
+  const MARGEN_ETIQUETAS = 6;                        // espacio a la izquierda para el nombre de cada barra
+  function encuadre(zCentro, profundidad, alto) {
+    const w = contenedor.clientWidth, h = contenedor.clientHeight, aspecto = w / h;
+    const vfov = THREE.MathUtils.degToRad(camara.fov);
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspecto);
+    const d = Math.max((LARGO / 2 + 1.5 + MARGEN_ETIQUETAS / 2) / Math.tan(hfov / 2), (profundidad / 2 + 0.6) / Math.tan(vfov / 2)) * 1.04;
+    const x = -MARGEN_ETIQUETAS / 2;
+    return { target: new THREE.Vector3(x, 0, zCentro), pos: new THREE.Vector3(x, d * alto, zCentro + d * Math.sqrt(1 - alto * alto)) };
+  }
+  function moverCamara(dest, ms) {
+    const p0 = camara.position.clone(), t0 = controles.target.clone();
+    return animar(ms, u => { const s = suave(u); camara.position.lerpVectors(p0, dest.pos, s); controles.target.lerpVectors(t0, dest.target, s); });
+  }
+  const vistaTrabajo = b => { const z1 = filaZ(b); return encuadre(z1 / 2, Math.abs(z1) + 3, 0.8); };
+  const vistaFinal = () => { const z1 = filaZ(BARRAS.length - 1); return encuadre((filaZ(0) + z1) / 2 - 0.4, Math.abs(z1 - filaZ(0)) + 2.6, 0.985); };
+
+  // ---------------------------------------------------------------- escena de una corrida
+  let grupo = new THREE.Group(); scene.add(grupo);
+  let enMesa = null;
+
+  function limpiar() {
+    tweens.length = 0;
+    scene.remove(grupo); liberar(grupo); grupo = new THREE.Group(); scene.add(grupo);
+    etiquetas.filter(e => e !== etiquetaMedida).forEach(e => e.el.remove());
+    etiquetas = [etiquetaMedida];
+    enMesa = null; chispas = []; girando = false;
+    sierra.position.y = ALTO; linea.visible = sierra.visible = true;
+    etiquetaMedida.el.style.visibility = "hidden";
+    progreso(0);
+  }
+
+  function filaBase(b) {
+    const datos = BARRAS[b];
+    const largo = datos.longitud * ESCALA + datos.piezas.length * SEPARA;
+    const tarima = new THREE.Mesh(new THREE.BoxGeometry(largo + 1.2, 0.14, 1.4),
+      new THREE.MeshStandardMaterial({ color: "#E2E8F0", roughness: 0.9 }));
+    tarima.position.set(X0 + largo / 2, -0.33, filaZ(b));
+    tarima.receiveShadow = true; grupo.add(tarima);
+    const origen = datos.inventario ? "retazo" : "nueva";
+    return etiqueta(`<b>Barra ${b + 1}</b><br>${datos.fuente} ${origen}`, "fila3d",
+      new THREE.Vector3(X0 - 0.5, -0.3, filaZ(b)));
+  }
+
+  function rehacerMesa(b, desdeMm) {
+    const datos = BARRAS[b];
+    if (enMesa) { grupo.remove(enMesa); liberar(enMesa); enMesa = null; }
+    const resto = datos.longitud - desdeMm;
+    if (resto > 0) {
+      enMesa = tramo(datos.perfil, resto, datos.inventario ? RETAZO : ALUMINIO);
+      enMesa.position.set(X0 + desdeMm * ESCALA, 0, 0);
+      grupo.add(enMesa);
     }
   }
 
+  function moverA(malla, destino, ms, salto = 1.3) {
+    const desde = malla.position.clone();
+    return animar(ms, u => { const s = suave(u); malla.position.lerpVectors(desde, destino, s); malla.position.y += Math.sin(Math.PI * s) * salto; });
+  }
+
+  async function cortarTodo() {
+    const mia = ++corrida;
+    const sigue = () => mia === corrida;
+    limpiar();
+    let hechas = 0;
+    const inicio = vistaTrabajo(0);
+    camara.position.copy(inicio.pos); controles.target.copy(inicio.target);
+
+    for (let b = 0; b < BARRAS.length && sigue(); b++) {
+      const datos = BARRAS[b];
+      const etiquetaFila = filaBase(b);
+      estado(`<b>Barra ${b + 1} de ${BARRAS.length}</b> · ${datos.inventario ? "retazo del almacén" : "barra nueva"} ${datos.fuente} · `
+        + `${datos.perfil}, ${datos.aleacion}, ${mm(datos.longitud)}`);
+      if (b > 0) moverCamara(vistaTrabajo(b), 1200);
+      // La barra entra a la mesa desde la izquierda
+      rehacerMesa(b, 0);
+      const barraNueva = enMesa;
+      barraNueva.position.x = X0 - LARGO - 2;
+      await animar(1000, u => { barraNueva.position.x = X0 - LARGO - 2 + (LARGO + 2) * suave(u); });
+      if (!sigue()) return;
+
+      for (let k = 0; k < datos.piezas.length && sigue(); k++) {
+        const pz = datos.piezas[k];
+        const xCorte = X0 + (pz.inicio + pz.longitud) * ESCALA;
+        etiquetaMedida.el.textContent = mm(pz.longitud);
+        etiquetaMedida.el.style.visibility = "visible";
+        estado(`<b>Barra ${b + 1} de ${BARRAS.length}</b> · pieza ${k + 1} de ${datos.piezas.length}: <b>${mm(pz.longitud)}</b>`
+          + (pz.corte ? "" : " (es el tramo que queda, se toma sin cortar)"));
+        // 1. la línea y el disco van a la medida
+        const xl = linea.position.x;
+        await animar(750, u => {
+          const x = xl + (xCorte - xl) * suave(u);
+          linea.position.x = sierra.position.x = x; etiquetaMedida.pos.set(x, GROSOR + 2.75, 0);
+        });
+        if (!sigue()) return;
+        // 2. corte: el disco baja girando y suelta chispas
+        if (pz.corte) {
+          girando = true;
+          await animar(850, u => {
+            sierra.position.y = ALTO + (BAJO - ALTO) * suave(u);
+            if (u > 0.55 && !REDUCIDO && chispas.length < MAX_CHISPAS - 4) for (let c = 0; c < 3; c++) chispas.push({
+              x: sierra.position.x, y: GROSOR * 0.5, z: 0.5,
+              vx: (Math.random() - 0.5) * 0.05, vy: Math.random() * 0.08, vz: 0.04 + Math.random() * 0.1, vida: 1 });
+          });
+        }
+        if (!sigue()) return;
+        // 3. la pieza se separa de la barra y el disco sube
+        const pieza = tramo(datos.perfil, pz.longitud, datos.inventario ? RETAZO : ALUMINIO);
+        pieza.position.set(X0 + pz.inicio * ESCALA, 0, 0);
+        grupo.add(pieza);
+        rehacerMesa(b, pz.inicio + pz.longitud + (pz.corte ? K : 0));
+        if (pz.corte) { await animar(550, u => { sierra.position.y = BAJO + (ALTO - BAJO) * suave(u); }); girando = false; }
+        if (!sigue()) return;
+        // 4. toma el color de su medida y viaja a la fila de esa barra
+        pieza.material.color.set(pz.color);
+        etiquetaMedida.el.style.visibility = "hidden";
+        await moverA(pieza, new THREE.Vector3(X0 + pz.inicio * ESCALA + k * SEPARA, -0.26, filaZ(b)), 1050);
+        etiqueta(String(pz.longitud), "pieza",
+          new THREE.Vector3(X0 + (pz.inicio + pz.longitud / 2) * ESCALA + k * SEPARA, GROSOR - 0.25, filaZ(b)));
+        progreso(++hechas);
+        await esperar(250);
+        if (!sigue()) return;
+      }
+      // 5. lo que queda es el sobrante del cliente y va al final de la fila
+      if (datos.sobrante > 0 && enMesa) {
+        const resto = enMesa; enMesa = null;
+        resto.material.color.set(SOBRANTE);
+        estado(`<b>Barra ${b + 1} de ${BARRAS.length}</b> · sobran ${mm(datos.sobrante)}: se le entregan al cliente`);
+        const xs = X0 + datos.inicio_sobrante * ESCALA + datos.piezas.length * SEPARA;
+        await moverA(resto, new THREE.Vector3(xs, -0.26, filaZ(b)), 950, 1.0);
+        etiqueta(`sobra ${datos.sobrante}`, "pieza", new THREE.Vector3(xs + datos.sobrante * ESCALA / 2, GROSOR - 0.2, filaZ(b)));
+      }
+      etiquetaFila.el.innerHTML += datos.sobrante > 0 ? `<br>sobran ${mm(datos.sobrante)}` : "<br>sin sobrante";
+      await esperar(450);
+    }
+    if (!sigue()) return;
+    linea.visible = sierra.visible = false;
+    const sobrantes = BARRAS.filter(b => b.sobrante > 0);
+    const totalSobra = sobrantes.reduce((s, b) => s + b.sobrante, 0);
+    estado(`Listo: se cortaron ${TOTAL_PIEZAS} piezas de ${BARRAS.length} barras. `
+      + (sobrantes.length ? `Sobran ${sobrantes.length} pedazos (${mm(totalSobra)} en total), que se le entregan al cliente.` : "No sobró nada.")
+      + " Aquí están todas las barras ya cortadas para compararlas.", true);
+    await moverCamara(vistaFinal(), 1800);
+  }
+
+  $("repetir").onclick = () => { pausado = false; $("pausa").textContent = "Pausar"; cortarTodo(); };
+
+  // ---------------------------------------------------------------- dibujo
   function ajustar() {
     const w = contenedor.clientWidth, h = contenedor.clientHeight;
     renderer.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
   }
-  new ResizeObserver(() => { ajustar(); if (!cerca) encuadrar(); }).observe(contenedor);
+  new ResizeObserver(ajustar).observe(contenedor);
   ajustar();
 
   const v = new THREE.Vector3();
+  let antes = performance.now();
   function cuadro(ahora) {
-    for (let i = tweens.length - 1; i >= 0; i--) {
-      const t = tweens[i], u = Math.min(1, (ahora - t.t0) / t.ms);
-      t.alAvanzar(u);
-      if (u >= 1) { tweens.splice(i, 1); t.listo(); }
+    const dt = Math.min(ahora - antes, 50); antes = ahora;
+    if (!pausado) {
+      for (let i = tweens.length - 1; i >= 0; i--) {
+        const t = tweens[i];
+        t.t += dt * velocidad;
+        const u = Math.min(1, t.t / t.ms);
+        t.alAvanzar(u);
+        if (u >= 1) { tweens.splice(i, 1); t.listo(); }
+      }
+      if (girando) disco.rotation.x -= 0.02 * dt * velocidad;
+      chispas = chispas.filter(c => (c.vida -= 0.0016 * dt * velocidad) > 0);
+      chispas.forEach((c, i) => { c.x += c.vx; c.y += c.vy; c.z += c.vz; c.vy -= 0.006; posiciones.set([c.x, c.y, c.z], i * 3); });
+      gChispas.setDrawRange(0, chispas.length);
+      gChispas.attributes.position.needsUpdate = true;
     }
-    if (girando && !REDUCIDO) disco.rotation.x -= 0.45;
-    chispasVivas = chispasVivas.filter(c => (c.vida -= 0.03) > 0);
-    chispasVivas.forEach(c => { c.p.add(c.v); c.v.y -= 0.006; });
-    chispas.geometry.setAttribute("position", new THREE.Float32BufferAttribute(chispasVivas.flatMap(c => [c.p.x, c.p.y, c.p.z]), 3));
     controles.update();
     renderer.render(scene, camara);
     const w = contenedor.clientWidth, h = contenedor.clientHeight;
@@ -556,25 +379,37 @@ async function crearEscena(THREE, OrbitControls) {
       v.copy(e.pos).project(camara);
       const visible = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05;
       e.el.style.display = visible ? "block" : "none";
-      e.el.style.left = ((v.x + 1) / 2 * w) + "px"; e.el.style.top = ((1 - v.y) / 2 * h) + "px";
+      if (visible) { e.el.style.left = ((v.x + 1) / 2 * w) + "px"; e.el.style.top = ((1 - v.y) / 2 * h) + "px"; }
     }
     requestAnimationFrame(cuadro);
   }
   requestAnimationFrame(cuadro);
-  return { construir, cortar, moverLinea, mostrarLinea };
+  return cortarTodo;
+}
+
+// Empieza a cortar cuando la vista 3D aparece en pantalla, para no perderse el inicio.
+function cuandoSeVea(accion) {
+  let hecho = false;
+  const una = () => { if (!hecho) { hecho = true; accion(); } };
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(entradas => {
+      if (entradas.some(e => e.intersectionRatio >= 0.35)) { obs.disconnect(); una(); }
+    }, { threshold: [0, 0.35, 0.6] });
+    obs.observe($("escena"));
+  } else setTimeout(una, 600);
 }
 
 try {
   const THREE = await import("three");
   const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
-  escena = await crearEscena(THREE, OrbitControls);
+  const cortarTodo = await iniciar(THREE, OrbitControls);
+  estado("La animación empieza en cuanto la vista 3D aparece en pantalla.");
+  cuandoSeVea(cortarTodo);
 } catch (error) {
   console.warn("Vista 3D no disponible:", error);
   $("aviso3d").style.display = "grid";
+  estado("No se pudo abrir la vista 3D. El dibujo de los cortes de arriba muestra el mismo plan.");
 }
-abrirBarra(0);
-if (DATOS.automatico) setTimeout(() => { if (!reproduciendo) $("reproducir").click(); }, 900);
-if (document.fonts) document.fonts.ready.then(() => refrescarControles());
 </script>
 </body>
 </html>

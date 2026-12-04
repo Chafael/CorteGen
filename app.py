@@ -243,18 +243,13 @@ def texto_opcion(n: int, individuo) -> str:
             f"{plan.sobrantes} sobrantes · {duracion(plan.tiempo_ms / 1000)} de máquina")
 
 
-def ver_cortes_3d(problema, plan, titulo: str, clave: str) -> None:
-    """Los cortes en 3D, cortando solos o a mano."""
+def ver_cortes_3d(problema, plan, titulo: str) -> None:
+    """Los cortes del plan en 3D: se cortan solos, barra por barra, y al final se ven todas las barras cortadas."""
     st.markdown("**Míralo cortarse en 3D**")
-    modo = st.radio("Cómo cortar", ["Automático: corta solo", "A mano: tú mueves la línea y cortas"],
-                    horizontal=True, key=f"modo3d_{clave}", label_visibility="collapsed")
-    automatico = modo.startswith("Automático")
-    st.caption("Las barras se cortan una tras otra; presiona «Detener» para pausar. Puedes girar la vista con el mouse."
-               if automatico else
-               "Mueve la línea roja sobre la barra de abajo (o escribe la medida) y presiona «Aceptar corte». "
-               "«Siguiente corte del plan» pone la línea donde corta el plan.")
-    componentes.html(html_taller3d(datos_3d(problema, plan, titulo, automatico=automatico)), height=690,
-                     scrolling=False)
+    st.caption("Cada barra entra a la mesa, el disco corta cada pieza y la pieza va a la fila de su barra, atrás de la "
+               "mesa. Al terminar se ven todas las barras ya cortadas para compararlas. Puedes pausar, cambiar la "
+               "velocidad, repetir y girar la vista con el mouse.")
+    componentes.html(html_taller3d(datos_3d(problema, plan, titulo)), height=690, scrolling=False)
 
 
 def mostrar_cotizacion(cot: dict) -> None:
@@ -278,7 +273,7 @@ def mostrar_cotizacion(cot: dict) -> None:
                         "lo gris del final es el sobrante. Las barras rayadas son retazos del almacén.")
             st.plotly_chart(figura_plan(plan, problema.perdida_corte_mm, problema.clientes, por_medida=True),
                             width="stretch", key="cotizacion_plan")
-            ver_cortes_3d(problema, plan, f"Cotización · {cot['cliente']}", "cotizacion")
+            ver_cortes_3d(problema, plan, f"Cotización · {cot['cliente']}")
             if st.button("Aceptar pedido", type="primary", width="stretch"):
                 usados = retazos_usados(plan)
                 inventario = almacen["inventario"].copy()
@@ -439,7 +434,7 @@ if vista == "Pedidos":
                                file_name=f"pedido_{numero}_hoja_de_corte.csv", mime="text/csv")
 
         with p_3d:
-            ver_cortes_3d(problema, plan, f"Pedido {numero} · {pedido['cliente']}", f"pedido_{numero}")
+            ver_cortes_3d(problema, plan, f"Pedido {numero} · {pedido['cliente']}")
 
         with p_carrera:
             st.markdown("Presiona **Reproducir**. Arriba se corta con el plan de CorteGen y abajo de la forma sencilla "

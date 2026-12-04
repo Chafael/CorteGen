@@ -16,7 +16,7 @@ streamlit run app.py
 Se abre en el navegador y sigue lo que pasa en un taller: llega un cliente, se le cotiza, acepta y se cortan sus piezas. Arriba hay cinco secciones:
 
 1. Nuevo pedido: se escribe el cliente y las piezas que quiere (tipo de perfil, medida, cuántas, calidad y precio por pieza). La calidad se elige con su explicación. Hay cinco, de menos a más resistente: Estándar (6063-T5), Estándar templado (6063-T6), Semiestructural (6005-T5), Estructural (6061-T6) y Estructural alta (6082-T6). El orden sigue la resistencia mínima de fluencia de las normas ASTM B221 y B241 (110, 172, 241, 241 y 262 MPa); 6005-T5 y 6061-T6 tienen el mismo nivel porque piden la misma resistencia mínima. Se puede llenar al azar. Al presionar «Cotizar» el algoritmo genético busca cómo cortar y muestra el precio para el cliente, cuántas barras se usan (nuevas y retazos), cuánto cuesta el material y la máquina, la ganancia, el tiempo, los sobrantes que se le entregan al cliente y la comparación contra la forma sencilla de cortar. Se puede elegir entre tres formas de cortar. «Aceptar pedido» lo guarda y descuenta del almacén los retazos que usa.
-2. Pedidos: cada pedido aceptado con sus cortes dibujados e instrucciones para quien corta, la vista 3D con «Reproducir», la carrera contra la forma sencilla, las cuentas, la opción de agregar piezas y «Cómo se calculó» (gráfica de evolución, comparación de las tres opciones y datos técnicos).
+2. Pedidos: cada pedido aceptado con su vista 3D, sus cortes dibujados e instrucciones para quien corta, la carrera contra la forma sencilla, las cuentas, la opción de agregar piezas y «Cómo se calculó» (gráfica de evolución, comparación de las tres opciones y datos técnicos).
 3. Almacén: la base de conocimiento en tarjetas. Barras nuevas con su largo y precio, retazos guardados con cuántos quedan y calidades de aluminio con su uso y resistencia. Se puede editar.
 4. Configuración: datos de la máquina de corte (lo que se come el disco, tiempos y costo por hora), precio sugerido por metro y ajustes del algoritmo.
 5. Acerca del proyecto: el problema, cómo se resuelve, variables de decisión, qué se optimiza, reglas, base de conocimiento, estructuras de datos, salidas y, como opción, los 10 casos de rendimiento.
@@ -58,7 +58,7 @@ CorteGen/
     web/taller.html         animación del Taller en vivo (HTML y JavaScript, sin internet)
     taller3d.py             datos del Taller 3D
     pedido.py               las cinco calidades en palabras, sobrantes del cliente y piezas agregadas después de aceptar
-    web/taller3d.html       Taller 3D: barra, línea de corte, disco y carriles por cliente (Three.js)
+    web/taller3d.html       Taller 3D: la mesa corta sola cada barra y al final muestra todas las barras cortadas (Three.js)
   datos/almacen.json        almacén con el que arranca la app (cinco calidades, barras y retazos de ejemplo)
   datos/escenarios.json     escenarios de demostración (los usan las pruebas y los casos de rendimiento)
   docs/MODELO.md            ecuaciones, rangos y estructuras de datos
@@ -111,7 +111,7 @@ Operadores. Torneo binario. Cruce uniforme con probabilidad 0.8 por pareja. Muta
 
 ## Salidas
 
-- Taller 3D: el usuario corta el plan barra por barra. Mueve una línea roja sobre la barra (o escribe el largo) y la misma línea se mueve en la escena 3D; al aceptar baja el disco, se descuenta la pérdida del disco y la pieza se va al carril de su cliente. Los anillos de color marcan dónde corta el plan. Si la medida no está en el plan, el tramo va al estante de sobrantes, y si no cabe por el disco, el botón no deja cortar (misma regla `cabe` del modelo). «Cortar todo el plan» lo hace solo y termina con las piezas de cada cliente y los sobrantes del plan; `tests/test_taller3d.py` lo comprueba con 61 planes.
+- Taller 3D: aparece en la cotización y en cada pedido. Corta solo el plan, una barra a la vez: la barra entra a la mesa, la línea roja va a la medida, baja el disco, se descuenta la pérdida del disco y la pieza va a la fila de su barra, atrás de la mesa. Lo que queda es el sobrante del cliente. Al terminar, la cámara se pone encima y se ven todas las barras ya cortadas, una por fila, con el mismo color por medida que el dibujo del plan. Se puede pausar, cambiar la velocidad y repetir. No deja cortar a mano porque el plan ya está decidido; si algo cambia, se vuelve a cotizar. `tests/test_taller3d.py` comprueba con 61 planes que los cortes que hace la animación dejan exactamente los sobrantes del plan.
 
 - Taller en vivo: una animación del taller trabajando. Cada barra entra a la mesa, el tope se ajusta, el disco corta y cada pieza cae en la caja de su cliente; los sobrantes se acomodan en un estante. Tiene reloj, costo acumulado y un modo de carrera en el que el plan del algoritmo y el del método sencillo trabajan al mismo tiempo. La línea de tiempo se arma con las mismas duraciones de carga, corte y ajuste que la fórmula de T, así que cada animación dura exactamente el T de su plan (lo comprueba `tests/test_taller.py`).
 
