@@ -73,7 +73,7 @@ def ubicar_piezas_extra(problema: Problema, sobrantes: list[dict], perfil: str, 
         if utiles:
             s = min(utiles, key=lambda x: x["largo_mm"])
             s["largo_mm"] = 0 if medida_mm == s["largo_mm"] else s["largo_mm"] - medida_mm - k
-            movimientos.append({"de": f"sobrante de la barra {s['barra']}", "cobro_centavos": precio_pieza_centavos})
+            movimientos.append({"de": f"del sobrante de la barra {s['barra']}", "cobro_centavos": precio_pieza_centavos})
             cargo += precio_pieza_centavos
             continue
         compras = [f for f in problema.compras if compatible(f.perfil, f.nivel, f.longitud_mm)]
@@ -84,7 +84,7 @@ def ubicar_piezas_extra(problema: Problema, sobrantes: list[dict], perfil: str, 
         largo = 0 if medida_mm == fuente.longitud_mm else fuente.longitud_mm - medida_mm - k
         restantes.append({"barra": siguiente_barra, "perfil": fuente.perfil, "aleacion": fuente.aleacion,
                           "nivel": fuente.nivel, "largo_mm": largo})
-        movimientos.append({"de": f"barra nueva {fuente.id} ({fuente.longitud_mm} mm), se cobra completa",
+        movimientos.append({"de": f"de una barra nueva {fuente.id} ({fuente.longitud_mm} mm), que se cobra completa",
                             "cobro_centavos": fuente.precio_centavos})
         cargo += fuente.precio_centavos
         siguiente_barra += 1

@@ -152,7 +152,8 @@ def duracion(segundos: float) -> str:
 
 
 def pesos(centavos: float) -> str:
-    return f"${centavos / 100:,.0f}"
+    signo = "-" if centavos < 0 else ""
+    return f"{signo}${abs(centavos) / 100:,.0f}"
 
 
 # ------------------------------------------------------------------- estado inicial
@@ -263,9 +264,10 @@ def mostrar_cotizacion(cot: dict) -> None:
             compradas = plan.barras_compradas
             st.markdown(
                 f'<div class="veredicto"><div class="titulo">Precio para el cliente: {pesos(informe["ingreso"])}</div>'
-                f'Se usan <b>{len(plan.barras)} barras</b> ({compradas} nuevas y {plan.retazos_usados} retazos del almacén). '
+                f'Se usan <b>{len(plan.barras)} barras</b> ({compradas} nueva{"s" if compradas != 1 else ""} y '
+                f'{plan.retazos_usados} retazo{"s" if plan.retazos_usados != 1 else ""} del almacén). '
                 f'Tu material cuesta <b>{pesos(informe["material"])}</b> y la máquina <b>{pesos(informe["maquinaria"])}</b>, '
-                f'así que ganas <b>{pesos(informe["utilidad"])}</b>. Cortarlo toma <b>{duracion(plan.tiempo_ms / 1000)}</b> '
+                f'así que {"ganas" if informe["utilidad"] >= 0 else "pierdes"} <b>{pesos(abs(informe["utilidad"]))}</b>. Cortarlo toma <b>{duracion(plan.tiempo_ms / 1000)}</b> '
                 f'y al cliente se le entregan <b>{plan.sobrantes} sobrantes</b>, porque esas barras las paga.<br>'
                 f'{comparacion_en_palabras(plan.objetivos, cot["ffd"].objetivos)}</div>', unsafe_allow_html=True)
             st.markdown("**Así se cortarían las barras.** Cada fila es una barra; el color es la medida que sale de ella; "
@@ -445,7 +447,7 @@ if vista == "Pedidos":
                 st.markdown("**Piezas agregadas después:**")
                 for extra in pedido["extras"]:
                     st.write(f"{extra['cantidad']} de {extra['medida_mm']} mm ({extra['perfil']}, "
-                             f"{nombre_calidad(extra['aleacion'])}): " + "; ".join(m["de"] for m in extra["movimientos"]))
+                             f"{nombre_calidad(extra['aleacion'])}): sale " + "; ".join(m["de"] for m in extra["movimientos"]))
             st.download_button("Descargar la hoja de corte (CSV)", csv_plan(plan),
                                file_name=f"pedido_{numero}_hoja_de_corte.csv", mime="text/csv")
 
@@ -495,7 +497,7 @@ if vista == "Pedidos":
                 st.error(propuesta["motivo"])
             else:
                 st.info("**Así saldría:**\n\n" + "\n".join(
-                    f"- Pieza {k}: del {m['de']} → se cobra {pesos(m['cobro_centavos'])}"
+                    f"- Pieza {k}: sale {m['de']}; se cobran {pesos(m['cobro_centavos'])}"
                     for k, m in enumerate(propuesta["movimientos"], start=1))
                     + f"\n\n**Total a cobrar: {pesos(propuesta['cargo_centavos'])}**")
                 if st.button("Agregar al pedido", type="primary", key=f"extra_ok_{numero}"):
