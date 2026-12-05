@@ -245,8 +245,8 @@ def csv_hoja_de_corte(tres: list[dict]) -> str:
 
 
 def csv_plan(plan: Plan) -> str:
-    """Hoja de corte de un solo plan."""
-    return _csv(hoja_de_corte(plan))
+    """Hoja de corte de un solo plan. Empieza con la marca BOM para que Excel lea bien los acentos."""
+    return "\ufeff" + _csv(hoja_de_corte(plan))
 
 
 def csv_resultados(problema: Problema, tres: list[dict]) -> str:
