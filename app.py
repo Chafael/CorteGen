@@ -12,6 +12,7 @@ import streamlit.components.v1 as componentes
 
 from cortegen import __version__
 from cortegen.aptitud import aptitud
+from cortegen.excel import excel_pedido
 from cortegen.graficas import figura_barras, figura_desglose_tiempo, figura_evolucion, figura_informe, figura_plan
 from cortegen.modelo import ErrorDeValidacion, crear_problema
 from cortegen.nsga2 import ConfigAG, ejecutar_ag
@@ -448,7 +449,16 @@ if vista == "Pedidos":
                 for extra in pedido["extras"]:
                     st.write(f"{extra['cantidad']} de {extra['medida_mm']} mm ({extra['perfil']}, "
                              f"{nombre_calidad(extra['aleacion'])}): sale " + "; ".join(m["de"] for m in extra["movimientos"]))
-            st.download_button("Descargar la hoja de corte (CSV)", csv_plan(plan),
+            d1, d2 = st.columns(2)
+            d1.download_button(
+                "Descargar el pedido en Excel", excel_pedido(
+                    problema, plan, resultado, pedido["tres"], pedido["ffd"],
+                    aptitud(pedido["ffd"].objetivos, resultado.referencias), pedido["cliente"], numero,
+                    pedido["fecha"], pedido["opcion"], pedido["extras"], pedido["sobrantes"]),
+                file_name=f"pedido_{numero}.xlsx", type="primary", width="stretch",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                help="Cuentas, hoja de corte, barras, sobrantes y cómo se calculó, cada cosa en su pestaña.")
+            d2.download_button("Descargar solo la hoja de corte (CSV)", csv_plan(plan), width="stretch",
                                file_name=f"pedido_{numero}_hoja_de_corte.csv", mime="text/csv")
 
         with p_3d:
