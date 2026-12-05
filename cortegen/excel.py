@@ -1,4 +1,4 @@
-"""Exportación del pedido a un libro de Excel con formato (estilo formal en azul).
+"""Exportación del pedido a un libro de Excel con formato formal, en la paleta gris de la app.
 
 Hojas: Resumen, Hoja de corte, Barras, Sobrantes, Opciones, Evolución y Configuración.
 Las sumas, la utilidad y los porcentajes son fórmulas, así que se recalculan si alguien cambia un dato.
@@ -16,45 +16,65 @@ from .nsga2 import ResultadoAG
 from .plan import Plan, informe_economico
 from .resultados import hoja_de_corte, mxn, segundos
 
-AZUL = "1F4E79"
-AZUL_MEDIO = "2E75B6"
-AZUL_CLARO = "DDEBF7"
-GRIS = "595959"
-BORDE = "BFBFBF"
+# Paleta gris pizarra de la app (.streamlit/config.toml y design-system/cortegen).
+PIZARRA = "334155"       # encabezados de tabla
+TINTA = "0F172A"         # títulos y texto
+SECUNDARIO = "475569"    # etiquetas y notas
+TENUE = "F1F5F9"         # filas alternas
+LINEA = "CBD5E1"         # separadores
 FUENTE = "Arial"
 
-_linea = Side(style="thin", color=BORDE)
-_borde = Border(left=_linea, right=_linea, top=_linea, bottom=_linea)
-_cabeza = PatternFill("solid", fgColor=AZUL)
-_banda = PatternFill("solid", fgColor=AZUL_CLARO)
-_total = PatternFill("solid", fgColor="BDD7EE")
+_fina = Side(style="thin", color=LINEA)
+_fuerte = Side(style="medium", color=PIZARRA)
+_cabeza = PatternFill("solid", fgColor=PIZARRA)
+_banda = PatternFill("solid", fgColor=TENUE)
+_renglon = Border(bottom=_fina)
+_borde_total = Border(top=Side(style="thin", color=PIZARRA), bottom=Side(style="double", color=PIZARRA))
 
 PESOS = '"$"#,##0.00;-"$"#,##0.00;"-"'
 ENTERO = "#,##0"
 
 
-def _titulo(ws, texto: str, subtitulo: str, ancho: int) -> int:
-    ws["A1"] = texto
-    ws["A1"].font = Font(name=FUENTE, size=16, bold=True, color=AZUL)
-    ws["A2"] = subtitulo
-    ws["A2"].font = Font(name=FUENTE, size=10, italic=True, color=GRIS)
-    for col in range(1, ancho + 1):
-        ws.cell(row=3, column=col).border = Border(top=Side(style="medium", color=AZUL))
+def _texto(celda, tamano=10, negrita=False, color=TINTA):
+    celda.font = Font(name=FUENTE, size=tamano, bold=negrita, color=color)
+
+
+def _titulo(ws, texto: str, ficha: list[tuple[str, str]], ancho: int) -> int:
+    """Título, ficha del documento (etiqueta: valor) y una línea. Devuelve la siguiente fila libre."""
     ws.sheet_view.showGridLines = False
-    return 4
+    ws["A1"] = "CorteGen"
+    _texto(ws["A1"], 9, True, SECUNDARIO)
+    ws["A2"] = texto
+    _texto(ws["A2"], 15, True)
+    fila = 3
+    for etiqueta, valor in ficha:
+        ws.cell(row=fila, column=1, value=f"{etiqueta}: {valor}")
+        _texto(ws.cell(row=fila, column=1), 9, color=SECUNDARIO)
+        fila += 1
+    for col in range(1, ancho + 1):
+        ws.cell(row=fila, column=col).border = Border(bottom=_fuerte)
+    return fila + 2
+
+
+def _alinear(valor, numerico: bool) -> str:
+    if numerico or isinstance(valor, (int, float)):
+        return "right"
+    return "center" if isinstance(valor, str) and valor in ("sí", "no") else "left"
 
 
 def _tabla(ws, fila: int, columnas: list[str], filas: list[list], formatos: dict | None = None,
            banda_por=None) -> tuple[int, int]:
-    """Escribe encabezado y filas. Devuelve (primera fila de datos, última fila de datos)."""
+    """Encabezado gris pizarra y renglones con separadores finos. Devuelve (primera, última) fila de datos."""
     formatos = formatos or {}
+    numericas = [bool(filas) and isinstance(filas[0][c], (int, float)) or columnas[c] in formatos
+                 for c in range(len(columnas))]
     for c, nombre in enumerate(columnas, start=1):
         celda = ws.cell(row=fila, column=c, value=nombre)
-        celda.font = Font(name=FUENTE, bold=True, color="FFFFFF")
+        _texto(celda, 10, True, "FFFFFF")
         celda.fill = _cabeza
-        celda.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        celda.border = _borde
-    ws.row_dimensions[fila].height = 32
+        celda.alignment = Alignment(horizontal="right" if numericas[c - 1] else "left", vertical="center",
+                                    wrap_text=True, indent=1)
+    ws.row_dimensions[fila].height = 30
     inicio = fila + 1
     grupo, sombreado = None, False
     for r, valores in enumerate(filas, start=inicio):
@@ -65,17 +85,27 @@ def _tabla(ws, fila: int, columnas: list[str], filas: list[list], formatos: dict
             sombreado = (r - inicio) % 2 == 1
         for c, valor in enumerate(valores, start=1):
             celda = ws.cell(row=r, column=c, value=valor)
-            celda.font = Font(name=FUENTE, size=10)
-            celda.border = _borde
-            corto = (isinstance(valor, str) and len(valor) <= 8) or (isinstance(valor, int)
-                                                                       and columnas[c - 1] not in formatos)
-            celda.alignment = Alignment(vertical="center", horizontal="center" if corto else None,
+            _texto(celda)
+            celda.border = _renglon
+            lado = _alinear(valor, numericas[c - 1])
+            celda.alignment = Alignment(vertical="center", horizontal=lado, indent=0 if lado == "center" else 1,
                                         wrap_text=isinstance(valor, str) and len(valor) > 30)
             if sombreado:
                 celda.fill = _banda
             if columnas[c - 1] in formatos:
                 celda.number_format = formatos[columnas[c - 1]]
+        ws.row_dimensions[r].height = 18
     return inicio, inicio + len(filas) - 1
+
+
+def _renglon_total(ws, fila: int, ancho: int) -> None:
+    for c in range(1, ancho + 1):
+        celda = ws.cell(row=fila, column=c)
+        _texto(celda, 10, True)
+        celda.border = _borde_total
+        if c > 1:
+            celda.alignment = Alignment(horizontal="right", indent=1)
+    ws.row_dimensions[fila].height = 20
 
 
 def _anchos(ws, anchos: list[int]) -> None:
@@ -83,22 +113,23 @@ def _anchos(ws, anchos: list[int]) -> None:
         ws.column_dimensions[get_column_letter(c)].width = ancho
 
 
-def _par(ws, fila: int, etiqueta: str, valor, formato: str | None = None, negrita: bool = False,
-         relleno=None) -> None:
+def _par(ws, fila: int, etiqueta: str, valor, formato: str | None = None, total: bool = False) -> None:
     a = ws.cell(row=fila, column=1, value=etiqueta)
     b = ws.cell(row=fila, column=2, value=valor)
     for celda in (a, b):
-        celda.font = Font(name=FUENTE, size=11, bold=negrita)
-        celda.border = _borde
-        if relleno:
-            celda.fill = relleno
+        _texto(celda, 10, total)
+        celda.border = _borde_total if total else _renglon
     if formato:
         b.number_format = formato
     b.alignment = Alignment(horizontal="right")
+    ws.row_dimensions[fila].height = 20 if total else 18
 
 
-def _seccion(ws, fila: int, texto: str) -> int:
-    ws.cell(row=fila, column=1, value=texto).font = Font(name=FUENTE, size=12, bold=True, color=AZUL_MEDIO)
+def _seccion(ws, fila: int, texto: str, ancho: int = 2) -> int:
+    ws.cell(row=fila, column=1, value=texto.upper())
+    _texto(ws.cell(row=fila, column=1), 9, True, SECUNDARIO)
+    for c in range(1, ancho + 1):
+        ws.cell(row=fila, column=c).border = Border(bottom=Side(style="thin", color=PIZARRA))
     return fila + 1
 
 
@@ -111,12 +142,13 @@ def excel_pedido(problema: Problema, plan: Plan, resultado: ResultadoAG, tres: l
         sobrantes = [{"barra": b.id_barra, "perfil": b.fuente.perfil, "aleacion": b.fuente.aleacion,
                       "largo_mm": b.sobrante_mm} for b in plan.barras if b.sobrante_mm > 0]
     libro = Workbook()
-    subtitulo = f"Cliente: {cliente} · Fecha: {fecha} · Forma de cortar: opción {opcion} · CorteGen {__version__}"
+    ficha = [("Pedido", str(numero)), ("Cliente", cliente), ("Fecha", fecha),
+             ("Forma de cortar", f"opción {opcion}")]
 
     # ---------------------------------------------------------------- Resumen
     ws = libro.active
     ws.title = "Resumen"
-    fila = _titulo(ws, f"Pedido {numero}: {cliente}", subtitulo, 2) + 1
+    fila = _titulo(ws, "Resumen del pedido", ficha, 2)
     inf = informe_economico(problema, plan)
 
     fila = _seccion(ws, fila, "Cuentas del pedido")
@@ -132,7 +164,7 @@ def excel_pedido(problema: Problema, plan: Plan, resultado: ResultadoAG, tres: l
         f_extra = fila
         fila += 1
     formula = f"=B{f_ingreso}-B{f_ingreso + 1}-B{f_ingreso + 2}" + (f"+B{f_extra}" if extras else "")
-    _par(ws, fila, "Ganancia", formula, PESOS, negrita=True, relleno=_total)
+    _par(ws, fila, "Ganancia", formula, PESOS, total=True)
     fila += 2
 
     fila = _seccion(ws, fila, "Plan de corte")
@@ -153,7 +185,7 @@ def excel_pedido(problema: Problema, plan: Plan, resultado: ResultadoAG, tres: l
     fila += 1
 
     if extras:
-        fila = _seccion(ws, fila, "Piezas agregadas después de realizar el pedido")
+        fila = _seccion(ws, fila, "Piezas agregadas después de realizar el pedido", 3) + 1
         filas = []
         for e in extras:
             for m in e["movimientos"]:
@@ -164,71 +196,69 @@ def excel_pedido(problema: Problema, plan: Plan, resultado: ResultadoAG, tres: l
 
     nota = ws.cell(row=fila, column=1, value="La ganancia se recalcula sola si cambias un importe. "
                                              "Cada corte está en la pestaña «Hoja de corte».")
-    nota.font = Font(name=FUENTE, size=9, italic=True, color=GRIS)
-    _anchos(ws, [62, 18, 16])
+    _texto(nota, 9, color=SECUNDARIO)
+    _anchos(ws, [50, 30, 14])
 
     # ---------------------------------------------------------- Hoja de corte
     ws = libro.create_sheet("Hoja de corte")
-    _titulo(ws, "Hoja de corte", subtitulo + " · Una fila por pieza, en el orden en que se corta", 12)
+    arriba = _titulo(ws, "Hoja de corte", ficha + [("Orden", "una fila por pieza, en el orden en que se corta")], 12)
     hoja = hoja_de_corte(plan)
     columnas = list(hoja[0].keys())
-    inicio, fin = _tabla(ws, 5, columnas, [list(f.values()) for f in hoja],
+    inicio, fin = _tabla(ws, arriba, columnas, [list(f.values()) for f in hoja],
                          {"Medida (mm)": ENTERO}, banda_por=0)
     total = fin + 1
-    ws.cell(row=total, column=1, value="Total").font = Font(name=FUENTE, bold=True)
+    _renglon_total(ws, total, len(columnas))
+    ws.cell(row=total, column=1, value="Total").alignment = Alignment(horizontal="left", indent=1)
     ws.cell(row=total, column=7, value=f"=COUNTA(F{inicio}:F{fin})").number_format = '0" piezas"'
     ws.cell(row=total, column=9, value=f"=SUM(I{inicio}:I{fin})").number_format = '#,##0" mm"'
-    for c in range(1, len(columnas) + 1):
-        celda = ws.cell(row=total, column=c)
-        celda.fill, celda.border = _total, _borde
-        celda.font = Font(name=FUENTE, bold=True)
-    ws.freeze_panes = "A6"
-    ws.auto_filter.ref = f"A5:{get_column_letter(len(columnas))}{fin}"
-    _anchos(ws, [8, 10, 11, 13, 10, 8, 24, 16, 12, 15, 11, 11])
-    ws.print_title_rows = "5:5"
+    ws.freeze_panes = f"A{inicio}"
+    ws.auto_filter.ref = f"A{inicio - 1}:{get_column_letter(len(columnas))}{fin}"
+    _anchos(ws, [9, 10, 12, 14, 11, 9, 24, 16, 13, 16, 11, 11])
+    ws.print_title_rows = f"{inicio - 1}:{inicio - 1}"
 
     # ----------------------------------------------------------------- Barras
     ws = libro.create_sheet("Barras")
-    _titulo(ws, "Barras usadas", subtitulo, 11)
+    arriba = _titulo(ws, "Barras usadas", ficha, 11)
     columnas = ["Barra", "Fuente", "Origen", "Perfil", "Aleación", "Largo (mm)", "Piezas (mm)", "Usado (mm)",
                 "Pérdida por corte (mm)", "Sobrante (mm)", "Aprovechamiento"]
     filas = [[b.id_barra, b.fuente.id, b.fuente.origen, b.fuente.perfil, b.fuente.aleacion, b.fuente.longitud_mm,
               ", ".join(str(p.longitud_mm) for p in b.piezas), sum(p.longitud_mm for p in b.piezas),
               b.perdida_mm, b.sobrante_mm, None] for b in plan.barras]
-    inicio, fin = _tabla(ws, 5, columnas, filas, {c: ENTERO for c in columnas[5:10]})
+    inicio, fin = _tabla(ws, arriba, columnas, filas, {c: ENTERO for c in columnas[5:10] if c != "Piezas (mm)"}
+                         | {"Aprovechamiento": "0.0%"})
     for r in range(inicio, fin + 1):
-        ws.cell(row=r, column=11, value=f"=IFERROR(H{r}/F{r},0)").number_format = "0.0%"
+        celda = ws.cell(row=r, column=11, value=f"=IFERROR(H{r}/F{r},0)")
+        celda.number_format, celda.alignment = "0.0%", Alignment(horizontal="right", vertical="center", indent=1)
     total = fin + 1
-    ws.cell(row=total, column=1, value="Total")
+    _renglon_total(ws, total, len(columnas))
+    ws.cell(row=total, column=1, value="Total").alignment = Alignment(horizontal="left", indent=1)
     for c in (6, 8, 9, 10):
         letra = get_column_letter(c)
         ws.cell(row=total, column=c, value=f"=SUM({letra}{inicio}:{letra}{fin})").number_format = ENTERO
     ws.cell(row=total, column=11, value=f"=IFERROR(H{total}/F{total},0)").number_format = "0.0%"
-    for c in range(1, len(columnas) + 1):
-        celda = ws.cell(row=total, column=c)
-        celda.fill, celda.border, celda.font = _total, _borde, Font(name=FUENTE, bold=True)
-    ws.freeze_panes = "A6"
-    _anchos(ws, [8, 10, 11, 16, 11, 11, 32, 11, 13, 12, 15])
+    ws.freeze_panes = f"A{inicio}"
+    _anchos(ws, [9, 10, 12, 15, 11, 11, 34, 11, 14, 12, 18])
 
     # --------------------------------------------------------------- Sobrantes
     ws = libro.create_sheet("Sobrantes")
-    _titulo(ws, "Sobrantes que se entregan al cliente", "El cliente paga las barras completas, así que los "
-                                                        "sobrantes son suyos.", 5)
+    arriba = _titulo(ws, "Sobrantes que se entregan al cliente",
+                     ficha + [("Nota", "el cliente paga las barras completas, así que los sobrantes son suyos")], 4)
     filas = [[s["barra"], s["perfil"], s["aleacion"], s["largo_mm"]] for s in sobrantes]
     if filas:
-        inicio, fin = _tabla(ws, 5, ["Barra", "Perfil", "Aleación", "Largo (mm)"], filas, {"Largo (mm)": ENTERO})
-        ws.cell(row=fin + 1, column=3, value="Total").font = Font(name=FUENTE, bold=True)
-        celda = ws.cell(row=fin + 1, column=4, value=f"=SUM(D{inicio}:D{fin})")
-        celda.number_format, celda.font = '#,##0" mm"', Font(name=FUENTE, bold=True)
+        inicio, fin = _tabla(ws, arriba, ["Barra", "Perfil", "Aleación", "Largo (mm)"], filas,
+                             {"Largo (mm)": ENTERO})
+        _renglon_total(ws, fin + 1, 4)
+        ws.cell(row=fin + 1, column=1, value="Total").alignment = Alignment(horizontal="left", indent=1)
+        ws.cell(row=fin + 1, column=4, value=f"=SUM(D{inicio}:D{fin})").number_format = '#,##0" mm"'
     else:
-        ws["A5"] = "Este plan no deja sobrantes."
-        ws["A5"].font = Font(name=FUENTE)
+        ws.cell(row=arriba, column=1, value="Este plan no deja sobrantes.")
+        _texto(ws.cell(row=arriba, column=1))
     _anchos(ws, [10, 18, 12, 14])
 
     # ---------------------------------------------------------------- Opciones
     ws = libro.create_sheet("Opciones")
-    _titulo(ws, "Opciones que encontró el algoritmo", "Comparadas con la forma sencilla (primero las piezas más "
-                                                       "largas, First Fit Decreasing)", 9)
+    arriba = _titulo(ws, "Opciones que encontró el algoritmo",
+                     ficha + [("Referencia", "forma sencilla: primero las piezas más largas (First Fit Decreasing)")], 9)
     columnas = ["Plan", "Aptitud A", "Material C (MXN)", "Sobrantes F", "Tiempo T (s)", "Barras nuevas",
                 "Retazos", "Cortes", "Ajustes"]
 
@@ -239,27 +269,28 @@ def excel_pedido(problema: Problema, plan: Plan, resultado: ResultadoAG, tres: l
     filas = [fila_de(f"Opción {n}" + (" (elegida)" if n == opcion else ""), e["individuo"].plan,
                      e["individuo"].aptitud) for n, e in enumerate(tres, start=1)]
     filas.append(fila_de("Forma sencilla", ffd, aptitud_ffd))
-    _tabla(ws, 5, columnas, filas, {"Aptitud A": "0.0000", "Material C (MXN)": PESOS, "Tiempo T (s)": "0.0"})
+    _tabla(ws, arriba, columnas, filas, {"Aptitud A": "0.0000", "Material C (MXN)": PESOS, "Tiempo T (s)": "0.0"})
     _anchos(ws, [20, 11, 16, 12, 13, 13, 10, 9, 9])
 
     # --------------------------------------------------------------- Evolución
     ws = libro.create_sheet("Evolución")
-    _titulo(ws, "Evolución del algoritmo genético", "Mejor y promedio de la población en cada generación", 8)
+    arriba = _titulo(ws, "Evolución del algoritmo genético",
+                     ficha + [("Datos", "mejor y promedio de la población en cada generación")], 6)
     columnas = ["Generación", "Aptitud mejor", "Aptitud promedio", "Material mínimo (MXN)", "Sobrantes mínimos",
                 "Tiempo mínimo (s)"]
     filas = [[h["generacion"], round(h["A_max"], 6), round(h["A_prom"], 6), mxn(h["C_min"]), h["F_min"],
               segundos(h["T_min"])] for h in resultado.historial]
-    inicio, fin = _tabla(ws, 5, columnas, filas, {"Aptitud mejor": "0.0000", "Aptitud promedio": "0.0000",
+    inicio, fin = _tabla(ws, arriba, columnas, filas, {"Aptitud mejor": "0.0000", "Aptitud promedio": "0.0000",
                                                   "Material mínimo (MXN)": PESOS, "Tiempo mínimo (s)": "0.0"})
-    ws.freeze_panes = "A6"
+    ws.freeze_panes = f"A{inicio}"
     _anchos(ws, [12, 14, 16, 20, 17, 16])
     grafica = LineChart()
     grafica.title = "Aptitud por generación"
     grafica.y_axis.title = "Aptitud A"
     grafica.x_axis.title = "Generación"
-    grafica.add_data(Reference(ws, min_col=2, max_col=3, min_row=5, max_row=fin), titles_from_data=True)
+    grafica.add_data(Reference(ws, min_col=2, max_col=3, min_row=inicio - 1, max_row=fin), titles_from_data=True)
     grafica.set_categories(Reference(ws, min_col=1, min_row=inicio, max_row=fin))
-    for serie, color in zip(grafica.series, (AZUL, "9DC3E6")):
+    for serie, color in zip(grafica.series, (PIZARRA, "94A3B8")):
         serie.graphicalProperties.line.solidFill = color
         serie.graphicalProperties.line.width = 22000
         serie.smooth = False
@@ -273,11 +304,11 @@ def excel_pedido(problema: Problema, plan: Plan, resultado: ResultadoAG, tres: l
     grafica.legend.overlay = False
     grafica.title.overlay = False
     grafica.height, grafica.width = 9, 18
-    ws.add_chart(grafica, "H5")
+    ws.add_chart(grafica, f"H{inicio - 1}")
 
     # ----------------------------------------------------------- Configuración
     ws = libro.create_sheet("Configuración")
-    fila = _titulo(ws, "Configuración y datos de la corrida", subtitulo, 2) + 1
+    fila = _titulo(ws, "Configuración de la corrida", ficha + [("Programa", f"CorteGen {__version__}")], 2)
     fila = _seccion(ws, fila, "Algoritmo genético")
     cfg = resultado.config
     for etiqueta, valor, formato in [
@@ -303,7 +334,10 @@ def excel_pedido(problema: Problema, plan: Plan, resultado: ResultadoAG, tres: l
     _anchos(ws, [40, 18])
 
     for hoja in libro.worksheets:
-        hoja.sheet_properties.tabColor = AZUL
+        hoja.sheet_properties.tabColor = PIZARRA
+        hoja.page_margins.left = hoja.page_margins.right = 0.5
+        hoja.oddFooter.center.text = "Página &P de &N"
+        hoja.oddFooter.center.size, hoja.oddFooter.center.font = 8, FUENTE
         hoja.page_setup.orientation = "portrait" if hoja.title in ("Resumen", "Configuración", "Sobrantes") \
             else "landscape"
         hoja.page_setup.fitToWidth, hoja.page_setup.fitToHeight = 1, 0
