@@ -208,6 +208,10 @@ class Evaluacion:
     tiempo_ms: int
     fragmentacion: int
 
+    def __post_init__(self):
+        for nombre in ("costo_centavos", "tiempo_ms", "fragmentacion"):
+            entero(getattr(self, nombre), nombre)
+
     @property
     def objetivos(self) -> tuple[int, int, int]:
         """Orden explícito (C,T,F); distinto del (C,F,T) del motor anterior."""
