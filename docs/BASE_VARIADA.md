@@ -1,3 +1,6 @@
+> El catálogo estricto de esta guía permanece disponible. La app abre ahora
+> [el ejemplo con alternativas académicas autorizadas](OPTIMIZACION_Y_ALTERNATIVAS.md).
+
 # Base de conocimiento variada
 
 La variedad se había establecido como objetivo del proyecto. Los documentos
@@ -7,7 +10,7 @@ sin reducir la compatibilidad a una jerarquía de calidad.
 
 ## Escenario inicial
 
-La app abre **Catálogo variado** (`datos/planificacion/catalogo_variado.json`).
+El escenario **Catálogo variado** está disponible en Base de conocimiento (`datos/planificacion/catalogo_variado.json`).
 Contiene siete combinaciones de aleación y temple:
 
 | Material | Fuente de identidad y temple |

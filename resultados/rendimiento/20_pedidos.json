@@ -1,0 +1,38 @@
+{
+  "revision_anterior": "efad24aeeee9bc9e99da3781ed12cf359d9566ed",
+  "escenario": "catalogo_variado.json",
+  "pedidos": 20,
+  "piezas": 78,
+  "semilla_pedidos": 42,
+  "config": {
+    "poblacion": 20,
+    "generaciones": 10,
+    "p_cruce": 0.9,
+    "p_mutacion": null,
+    "semilla": 42
+  },
+  "evaluaciones": 220,
+  "antes_s": [
+    8.675961712000117,
+    8.483186179999848,
+    8.236762920000274
+  ],
+  "despues_s": [
+    0.5137624119997781,
+    0.4907144349999726,
+    0.4938229070003217
+  ],
+  "mediana_antes_s": 8.483186179999848,
+  "mediana_despues_s": 0.4938229070003217,
+  "factor": 17.178599979353166,
+  "igualdad_verificada": [
+    "poblacion",
+    "archivo",
+    "historial",
+    "evaluaciones",
+    "genes_mutados"
+  ],
+  "python": "3.12.16",
+  "limites": "Tres repeticiones locales y sin instrumentación. Se mantuvo el escenario estricto; no se mezcló este cambio con las nuevas autorizaciones. No es una promesa de tiempo para otra PC o presupuesto.",
+  "huella_resultados_antes_y_despues": "c792be26850aea96b3537ff8ee404528746e06dc0685e67262dc3f37e41ceb08"
+}

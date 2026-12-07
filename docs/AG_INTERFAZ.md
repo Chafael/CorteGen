@@ -1,3 +1,7 @@
+> La preparación reutilizable y la verificación final del motor se describen
+> en [rendimiento y alternativas](OPTIMIZACION_Y_ALTERNATIVAS.md). La evaluación
+> pública de planes externos continúa reproduciendo su traza completa.
+
 # Integración del algoritmo y la app
 
 `python -m streamlit run app.py` abre la aplicación vigente. Utiliza

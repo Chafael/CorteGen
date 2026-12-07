@@ -1,0 +1,17 @@
+{
+  "pedidos": 20,
+  "piezas": 78,
+  "config": {
+    "poblacion": 100,
+    "generaciones": 200,
+    "p_cruce": 0.9,
+    "p_mutacion": null,
+    "semilla": 42
+  },
+  "evaluaciones": 20100,
+  "computo_s": 47.4855965859997,
+  "planes_archivados": 31,
+  "generaciones_completadas": 200,
+  "escenario": "catalogo_variado.json",
+  "observacion": "Una corrida local con presupuesto predeterminado; no extrapolar a otro equipo."
+}

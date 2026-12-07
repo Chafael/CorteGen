@@ -15,6 +15,11 @@ python -m streamlit run app.py
 
 Abre http://localhost:8501 si el navegador no se abre automáticamente.
 
+La app abre **Ejemplo con sustituciones autorizadas**, con cinco alternativas
+académicas aceptadas por los clientes ficticios del ejemplo. La matriz permite
+consultar el alcance por pedido. **Catálogo variado** mantiene sus coincidencias
+estrictas y se puede seleccionar en Base de conocimiento.
+
 La navegación se divide en cinco pestañas:
 
 | Pestaña | Uso |
@@ -48,7 +53,7 @@ operativo correcto aparece en la hoja de corte y la tabla de eventos.
 
 Pedidos e Inventario incluyen **material (aleación–temple)**. Las barras,
 compras y remanentes conservan esa identidad; perfil y material se comprueban
-por separado. **Catálogo variado** es el escenario inicial: 6061-T6,
+por separado. **Catálogo variado** contiene: 6061-T6,
 6063-T5, 6063-T6, 6060-T5, 6060-T6, 6005A-T6 y 6082-T6. Conserva los 16 perfiles
 anteriores y añade cuatro geometrías académicas, con 132 ofertas ilimitadas,
 46 barras completas y un lote de 18 piezas que utiliza los siete materiales.
@@ -169,3 +174,14 @@ El piloto usa P=12/G=8 y 30 semillas en seis familias; el comando sin `--piloto`
 usa P=100/G=200. NSGA-II y azar tienen el mismo presupuesto. La heurística y la
 enumeración exacta pequeña utilizan también el modelo nuevo. No confundir este
 protocolo con `experimentos.ejecutar_protocolo`, que conserva el modelo histórico.
+
+## Rendimiento y ejemplo flexible
+
+La preparación y las consultas repetidas se reutilizan durante una búsqueda,
+sin cambiar el presupuesto ni las decisiones del AG. La población y el archivo
+entregados se verifican; los planes externos siguen requiriendo verificación.
+
+Se incluyen mediciones locales con20 pedidos/78 piezas y un ejemplo con cinco
+sustituciones dirigidas autorizadas como **supuestos académicos por pedido**.
+Los demás escenarios conservan sus reglas. Detalle, cifras y límites:
+[optimización y alternativas](docs/OPTIMIZACION_Y_ALTERNATIVAS.md).
