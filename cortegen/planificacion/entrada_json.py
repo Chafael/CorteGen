@@ -5,6 +5,13 @@ from dataclasses import fields
 from decimal import Decimal
 from pathlib import Path
 
+from .catalogos import (
+    CompatibilidadMaterial,
+    Disco,
+    FuenteDocumental,
+    Material,
+    Procedencia,
+)
 from .constructor import filas_desde_vector
 from .dominio import (
     BarraInventario,
@@ -72,7 +79,12 @@ def _entidad(tipo, fila):
     for clave, valor in fila.items():
         if clave in traduccion:
             valores[traduccion[clave]] = longitud_cmm(valor)
-        elif clave in ("perfiles_compatibles", "accesorios_requeridos"):
+        elif clave in (
+            "perfiles_compatibles",
+            "accesorios_requeridos",
+            "materiales_compatibles",
+            "fuentes",
+        ):
             valores[clave] = _conjunto(valor, clave)
         else:
             valores[clave] = valor
@@ -94,10 +106,41 @@ def escenario_desde_dict(datos: dict) -> Escenario:
     _campos(
         datos,
         ("schema_version", *tipos),
-        ("descripcion", "procedencia", "accesorios", "parametros", "claves", "esperado"),
+        (
+            "descripcion",
+            "procedencia",
+            "accesorios",
+            "parametros",
+            "claves",
+            "esperado",
+            "materiales",
+            "compatibilidad_materiales",
+            "discos",
+        ),
     )
-    if datos["schema_version"] != "1.0":
-        raise ValueError("schema_version debe ser '1.0' para planificación.")
+    if datos["schema_version"] not in {"1.0", "1.1"}:
+        raise ValueError("schema_version debe ser '1.0' o '1.1' para planificación.")
+    for nombre in ("piezas", "inventario", "ofertas"):
+        if not isinstance(datos[nombre], list):
+            raise ValueError(f"{nombre}: se esperaba una lista.")
+        for fila in datos[nombre]:
+            if not isinstance(fila, dict) or "material_id" not in fila:
+                raise ValueError(
+                    f"{nombre}: falta material_id explícito. Identifica aleación y temple; no se deducen de calidad ni del perfil."
+                )
+    if datos["schema_version"] == "1.1":
+        _exigir_fichas(datos)
+    for nombre, tipo in [
+        ("materiales", Material),
+        ("compatibilidad_materiales", CompatibilidadMaterial),
+        ("discos", Disco),
+    ]:
+        if nombre in datos:
+            if not isinstance(datos[nombre], list):
+                raise ValueError(f"{nombre}: se esperaba una lista.")
+            # Se incorporan después de la conversión de las colecciones originales.
+            tipos[nombre] = tipo
+
     colecciones = {}
     for nombre, tipo in tipos.items():
         if not isinstance(datos[nombre], list):
@@ -112,8 +155,17 @@ def escenario_desde_dict(datos: dict) -> Escenario:
     parametros = dict(parametros)
     if "umbral_remanente_mm" in parametros:
         parametros["umbral_remanente_cmm"] = longitud_cmm(parametros.pop("umbral_remanente_mm"))
+    procedencia = datos.get("procedencia", {})
+    _campos(procedencia, (), {f.name for f in fields(Procedencia)})
+    procedencia = dict(procedencia)
+    procedencia["fuentes"] = tuple(
+        _entidad(FuenteDocumental, f) for f in procedencia.get("fuentes", [])
+    )
+    procedencia["supuestos"] = tuple(procedencia.get("supuestos", []))
     escenario = Escenario(
         **colecciones,
+        procedencia=Procedencia(**procedencia),
+        descripcion=datos.get("descripcion", "Escenario didáctico"),
         parametros=Parametros(**parametros),
         accesorios=_conjunto(datos.get("accesorios", []), "accesorios"),
     )
@@ -147,3 +199,26 @@ def claves_desde_dict(datos: dict, n: int) -> tuple[tuple[float, ...], ...]:
         raise ValueError("El JSON debe incluir n filas de cuatro claves p/a/s/h.")
     vector = [float(v) if isinstance(v, Decimal) else v for fila in filas for v in fila]
     return filas_desde_vector(vector, n)
+
+
+def _exigir_fichas(datos):
+    for nombre in ("materiales", "discos", "compatibilidad_materiales", "procedencia"):
+        if nombre not in datos:
+            raise ValueError(f"Esquema 1.1 requiere {nombre}.")
+    for nombre, requeridos in {
+        "perfiles": {"seccion", "ancho_mm", "altura_mm", "pared_mm", "fuentes"},
+        "maquinas": {"modelo", "rpm", "diametro_mm", "eje_mm", "fuentes"},
+        "configuraciones": {"rpm", "materiales_compatibles", "fuentes"},
+        "piezas": {"material_id"},
+        "inventario": {"material_id"},
+        "ofertas": {"material_id"},
+    }.items():
+        if not isinstance(datos[nombre], list):
+            raise ValueError(f"{nombre}: se esperaba una lista.")
+        for fila in datos[nombre]:
+            if not isinstance(fila, dict):
+                raise ValueError(f"{nombre}: se esperaba una ficha.")
+            if not requeridos <= fila.keys():
+                raise ValueError(
+                    f"{nombre}: ficha 1.1 incompleta: {sorted(requeridos - fila.keys())}."
+                )

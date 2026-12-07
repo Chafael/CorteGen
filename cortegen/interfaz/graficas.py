@@ -108,7 +108,7 @@ def html_plan_3d(escenario, plan, titulo):
                 etiqueta=f"Barra {b.id}",
                 fuente=html.escape(b.fuente_id),
                 inventario=isinstance(fuentes[b.fuente_id], BarraInventario),
-                aleacion="",
+                aleacion=html.escape(fuentes[b.fuente_id].material_id),
                 perfil=html.escape(fuentes[b.fuente_id].perfil_id),
                 longitud=b.longitud_inicial_cmm / 100,
                 piezas=piezas,

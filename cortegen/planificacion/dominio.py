@@ -8,6 +8,14 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from enum import Enum
 
+from .catalogos import (
+    MATERIALES_LEGACY,
+    CompatibilidadMaterial,
+    Disco,
+    Material,
+    Procedencia,
+    validar_fuentes,
+)
 from .unidades import decimal_finito, entero, identificador
 
 
@@ -17,6 +25,11 @@ class Perfil:
     altura_mm: Decimal
     pared_mm: Decimal
     accesorios_requeridos: frozenset[str] = frozenset()
+    seccion: str = "idealizada"
+    ancho_mm: Decimal | None = None
+    fabricante: str = ""
+    referencia: str = ""
+    fuentes: frozenset[str] = frozenset()
 
     def __post_init__(self):
         identificador(self.id)
@@ -30,6 +43,20 @@ class Perfil:
         for accesorio in self.accesorios_requeridos:
             identificador(accesorio, "accesorio del perfil")
 
+        validar_fuentes(self.fuentes)
+        if self.seccion not in {"idealizada", "cuadrado", "rectangular", "redondo"}:
+            raise ValueError("Sección de perfil desconocida.")
+        if self.ancho_mm is not None:
+            ancho = decimal_finito(self.ancho_mm, "ancho")
+            if ancho <= 0:
+                raise ValueError("El ancho debe ser positivo.")
+            object.__setattr__(self, "ancho_mm", ancho)
+        if self.seccion != "idealizada":
+            if self.ancho_mm is None or self.pared_mm * 2 >= min(self.altura_mm, self.ancho_mm):
+                raise ValueError("Dimensiones de sección hueca incoherentes.")
+            if self.seccion in {"cuadrado", "redondo"} and self.ancho_mm != self.altura_mm:
+                raise ValueError("Cuadrado/redondo requiere ancho igual a altura/diámetro.")
+
 
 @dataclass(frozen=True)
 class Pieza:
@@ -39,10 +66,12 @@ class Pieza:
     perfil_id: str
     longitud_cmm: int
     precio_venta_centavos: int = 0
+    material_id: str = "6061-T6"
 
     def __post_init__(self):
         for nombre in ("id", "pedido_id", "cliente_id", "perfil_id"):
             identificador(getattr(self, nombre), nombre)
+        identificador(self.material_id, "material requerido")
         entero(self.longitud_cmm, "longitud de pieza", 1)
         entero(self.precio_venta_centavos, "precio de venta")
 
@@ -54,10 +83,12 @@ class BarraInventario:
     id: str
     perfil_id: str
     longitud_cmm: int
+    material_id: str = "6061-T6"
 
     def __post_init__(self):
         identificador(self.id)
         identificador(self.perfil_id, "perfil")
+        identificador(self.material_id, "material de inventario")
         entero(self.longitud_cmm, "longitud de inventario", 1)
 
 
@@ -69,11 +100,13 @@ class OfertaCompra:
     perfil_id: str
     longitud_cmm: int
     precio_centavos: int
+    material_id: str = "6061-T6"
 
     def __post_init__(self):
         identificador(self.id)
         identificador(self.perfil_id, "perfil")
         entero(self.longitud_cmm, "longitud comercial", 1)
+        identificador(self.material_id, "material comercial")
         entero(self.precio_centavos, "precio comercial", 1)
 
 
@@ -85,6 +118,20 @@ class Maquina:
     id: str
     disco_inicial_id: str | None
     habilitada: bool = True
+    modelo: str = ""
+    rpm: int = 0
+    diametro_mm: Decimal = Decimal(0)
+    eje_mm: Decimal = Decimal(0)
+    ancho_max_mm: Decimal = Decimal(0)
+    altura_max_mm: Decimal = Decimal(0)
+    cuadrado_max_mm: Decimal = Decimal(0)
+    redondo_max_mm: Decimal = Decimal(0)
+    ancho_min_mm: Decimal = Decimal(0)
+    altura_min_mm: Decimal = Decimal(0)
+    entrada_minima_cmm: int = 0
+    pieza_minima_cmm: int = 0
+    admite_redondos: bool = True
+    fuentes: frozenset[str] = frozenset()
 
     def __post_init__(self):
         identificador(self.id)
@@ -92,6 +139,29 @@ class Maquina:
             identificador(self.disco_inicial_id, "disco inicial")
         if type(self.habilitada) is not bool:
             raise ValueError("habilitada debe ser un booleano.")
+
+        validar_fuentes(self.fuentes)
+        entero(self.rpm, "RPM")
+        entero(self.entrada_minima_cmm, "entrada mínima")
+        entero(self.pieza_minima_cmm, "pieza mínima")
+        if type(self.admite_redondos) is not bool:
+            raise ValueError("admite_redondos debe ser booleano.")
+        for nombre in (
+            "diametro_mm",
+            "eje_mm",
+            "ancho_max_mm",
+            "altura_max_mm",
+            "cuadrado_max_mm",
+            "redondo_max_mm",
+            "ancho_min_mm",
+            "altura_min_mm",
+        ):
+            valor = decimal_finito(getattr(self, nombre), nombre)
+            if valor < 0:
+                raise ValueError("Las capacidades no pueden ser negativas.")
+            object.__setattr__(self, nombre, valor)
+        if self.modelo and (not self.rpm or not self.diametro_mm or not self.eje_mm):
+            raise ValueError("Una máquina documental requiere RPM, diámetro y eje.")
 
 
 @dataclass(frozen=True)
@@ -106,6 +176,10 @@ class Configuracion:
     pieza_minima_cmm: int = 0
     accesorios_requeridos: frozenset[str] = frozenset()
     habilitada: bool = True
+
+    materiales_compatibles: frozenset[str] = frozenset({"6061-T6"})
+    rpm: int = 0
+    fuentes: frozenset[str] = frozenset()
 
     def __post_init__(self):
         for nombre in ("id", "maquina_id", "disco_id"):
@@ -125,6 +199,13 @@ class Configuracion:
         object.__setattr__(self, "avance_mm_min", avance)
         if type(self.habilitada) is not bool:
             raise ValueError("habilitada debe ser un booleano.")
+
+        validar_fuentes(self.fuentes)
+        if not isinstance(self.materiales_compatibles, frozenset):
+            raise ValueError("materiales_compatibles debe ser frozenset.")
+        for material in self.materiales_compatibles:
+            identificador(material, "material de configuración")
+        entero(self.rpm, "RPM de configuración")
 
 
 @dataclass(frozen=True)
@@ -171,6 +252,11 @@ class Escenario:
     configuraciones: tuple[Configuracion, ...]
     accesorios: frozenset[str] = frozenset()
     parametros: Parametros = field(default_factory=Parametros)
+    materiales: tuple[Material, ...] = MATERIALES_LEGACY
+    compatibilidad_materiales: tuple[CompatibilidadMaterial, ...] = ()
+    discos: tuple[Disco, ...] = ()
+    procedencia: Procedencia = field(default_factory=Procedencia)
+    descripcion: str = "Escenario didáctico"
 
 
 class TipoEvento(str, Enum):
@@ -191,6 +277,13 @@ class Evento:
     barra_id: int
     maquina_id: str | None
     duracion_ms: int
+    disco_antes: str | None = None
+    disco_despues: str | None = None
+    medida_antes_cmm: int | None = None
+    medida_despues_cmm: int | None = None
+    barra_antes: int | None = None
+    barra_despues: int | None = None
+    estacion_origen_id: str | None = None
 
 
 @dataclass(frozen=True)

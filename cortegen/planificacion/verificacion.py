@@ -1,7 +1,7 @@
 """Comprobación estructural y reproducción de la traza de un plan recibido."""
 
 from .dominio import BarraInventario, Escenario, Plan
-from .reglas import configuraciones_factibles, validar_escenario
+from .reglas import configuraciones_factibles, fuente_factible, validar_escenario
 from .simulacion import EstadoBarra, atender, estaciones_iniciales
 
 
@@ -48,12 +48,16 @@ def verificar_plan(escenario: Escenario, plan: Plan) -> None:
             abiertas.add(a.barra_id)
         barra = estados[a.barra_id]
         pieza = piezas[a.pieza_id]
-        if barra.fuente.perfil_id != pieza.perfil_id:
-            raise ValueError("El perfil de la pieza no coincide con la fuente.")
+        if not fuente_factible(escenario, pieza, barra.fuente, barra.restante_cmm):
+            raise ValueError("La fuente no cumple perfil, material o capacidad de la pieza.")
         configuracion = None
         if a.configuracion_id is not None:
             candidatas = configuraciones_factibles(
-                escenario, pieza, barra.fuente.perfil_id, barra.restante_cmm
+                escenario,
+                pieza,
+                barra.fuente.perfil_id,
+                barra.restante_cmm,
+                barra.fuente.material_id,
             )
             configuracion = next((c for c in candidatas if c.id == a.configuracion_id), None)
             if configuracion is None:

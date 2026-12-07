@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "descripcion": "Ejemplo didáctico del PDF de estudio: perfil y configuraciones hipotéticos; dos pedidos comparten barras.",
+  "descripcion": "Ejemplo didáctico del PDF de estudio: perfil y configuraciones hipotéticos; dos pedidos comparten barras. Material 6061-T6 explícito; dimensiones y herramientas abstractas de ejemplo, no fichas industriales.",
   "procedencia": {
     "documento": "CorteGen_Guia_Estudio_AG_NSGAII.pdf, secciones 15-19 y 28",
     "naturaleza": "Datos hipotéticos para comprender el AG, sin atribución a fabricantes."
@@ -18,35 +18,40 @@
       "pedido_id": "A",
       "cliente_id": "CLI-A",
       "perfil_id": "P",
-      "longitud_mm": 1200
+      "longitud_mm": 1200,
+      "material_id": "6061-T6"
     },
     {
       "id": "P2",
       "pedido_id": "B",
       "cliente_id": "CLI-B",
       "perfil_id": "P",
-      "longitud_mm": 795
+      "longitud_mm": 795,
+      "material_id": "6061-T6"
     },
     {
       "id": "P3",
       "pedido_id": "A",
       "cliente_id": "CLI-A",
       "perfil_id": "P",
-      "longitud_mm": 1000
+      "longitud_mm": 1000,
+      "material_id": "6061-T6"
     },
     {
       "id": "P4",
       "pedido_id": "B",
       "cliente_id": "CLI-B",
       "perfil_id": "P",
-      "longitud_mm": 1995
+      "longitud_mm": 1995,
+      "material_id": "6061-T6"
     }
   ],
   "inventario": [
     {
       "id": "01-I1",
       "perfil_id": "P",
-      "longitud_mm": 2000
+      "longitud_mm": 2000,
+      "material_id": "6061-T6"
     }
   ],
   "ofertas": [
@@ -54,13 +59,15 @@
       "id": "02-C1",
       "perfil_id": "P",
       "longitud_mm": 2000,
-      "precio_centavos": 10000
+      "precio_centavos": 10000,
+      "material_id": "6061-T6"
     },
     {
       "id": "03-C2",
       "perfil_id": "P",
       "longitud_mm": 3000,
-      "precio_centavos": 14000
+      "precio_centavos": 14000,
+      "material_id": "6061-T6"
     }
   ],
   "maquinas": [

@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "descripcion": "Escenario didáctico explícito; precios y existencias propios de este ejemplo, no los 48 precios del escenario base",
   "procedencia": {
-    "documento": "CorteGen_Datos_Referencia_AG_v3.json, 2026-12-06 (solo contrato del taller; no reglas evolutivas escalares antiguas)",
-    "perfiles_y_configuraciones": "Snapshot documental del proyecto; matriz de compatibilidad aprobada, no inferida del costo ni de la aptitud.",
-    "precios_y_tiempos": "Supuestos académicos intercambiables.",
+    "documento": "Catálogo documental acordado v3; restauración de fichas 1.1",
+    "perfiles_y_configuraciones": "Dimensiones, montajes y matrices documentales. Capacidades como envolventes geométricas académicas; no homologación industrial.",
+    "precios_y_tiempos": "Precios, avances y tiempos auxiliares simulados.",
     "fuentes": [
       {
         "id": "S01",
@@ -80,7 +80,29 @@
         "id": "S15",
         "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
         "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+      },
+      {
+        "id": "S16",
+        "title": "Disco A210TCT-60MS: discrepancia de velocidad",
+        "url": "https://shop.evolutionpowertools.com/collections/aluminium-blades/products/210mm-aluminium-blade-60t"
+      },
+      {
+        "id": "S17",
+        "title": "Disco A255TCT-80MS: discrepancia de kerf y velocidad",
+        "url": "https://shop.evolutionpowertools.com/collections/all-products/products/evolution-255mm-aluminium-cutting-80t-blade"
+      },
+      {
+        "id": "S18",
+        "title": "Kinkelder, calculadora de tiempo: avance y dimensión; no calibra nuestros valores supuestos",
+        "url": "https://www.kinkelder.com/en/solutions/cutting-time-calculator"
       }
+    ],
+    "supuestos": [
+      "Solo coincidencia exacta aleación/temple; no sustituciones cruzadas acreditadas.",
+      "UK/EU 220–240 V, 50 Hz; velocidades publicadas para estas variantes, sin extrapolar a otras regiones.",
+      "Orientación rectangular fija: lado mayor sobre mesa.",
+      "Matrices conservadas y contrastadas con las capacidades dimensionales y montaje.",
+      "Las RPM no determinan por sí solas el tiempo simulado."
     ]
   },
   "perfiles": [
@@ -88,7 +110,14 @@
       "id": "P06",
       "altura_mm": "50.8",
       "pared_mm": "3.175",
-      "accesorios_requeridos": []
+      "accesorios_requeridos": [],
+      "seccion": "cuadrado",
+      "ancho_mm": 50.8,
+      "fabricante": "Cuprum",
+      "referencia": "22091",
+      "fuentes": [
+        "S01"
+      ]
     }
   ],
   "piezas": [
@@ -97,40 +126,46 @@
       "pedido_id": "A",
       "cliente_id": "CLI-A",
       "perfil_id": "P06",
-      "longitud_mm": 1200
+      "longitud_mm": 1200,
+      "material_id": "6061-T6"
     },
     {
       "id": "P2",
       "pedido_id": "A",
       "cliente_id": "CLI-A",
       "perfil_id": "P06",
-      "longitud_mm": 1800
+      "longitud_mm": 1800,
+      "material_id": "6061-T6"
     },
     {
       "id": "P3",
       "pedido_id": "B",
       "cliente_id": "CLI-B",
       "perfil_id": "P06",
-      "longitud_mm": 1000
+      "longitud_mm": 1000,
+      "material_id": "6061-T6"
     },
     {
       "id": "P4",
       "pedido_id": "B",
       "cliente_id": "CLI-B",
       "perfil_id": "P06",
-      "longitud_mm": 1500
+      "longitud_mm": 1500,
+      "material_id": "6061-T6"
     }
   ],
   "inventario": [
     {
       "id": "I1",
       "perfil_id": "P06",
-      "longitud_mm": 4000
+      "longitud_mm": 4000,
+      "material_id": "6061-T6"
     },
     {
       "id": "I2",
       "perfil_id": "P06",
-      "longitud_mm": 3000
+      "longitud_mm": 3000,
+      "material_id": "6061-T6"
     }
   ],
   "ofertas": [
@@ -138,23 +173,59 @@
       "id": "V1",
       "perfil_id": "P06",
       "longitud_mm": 3500,
-      "precio_centavos": 35000
+      "precio_centavos": 35000,
+      "material_id": "6061-T6"
     },
     {
       "id": "V2",
       "perfil_id": "P06",
       "longitud_mm": 6000,
-      "precio_centavos": 54000
+      "precio_centavos": 54000,
+      "material_id": "6061-T6"
     }
   ],
   "maquinas": [
     {
       "id": "M01",
-      "disco_inicial_id": "H01"
+      "disco_inicial_id": "H01",
+      "modelo": "R210SMS+",
+      "rpm": 3750,
+      "diametro_mm": 210,
+      "eje_mm": 25.4,
+      "ancho_max_mm": 230,
+      "altura_max_mm": 65,
+      "cuadrado_max_mm": 0,
+      "redondo_max_mm": 0,
+      "ancho_min_mm": 20,
+      "altura_min_mm": 3,
+      "entrada_minima_mm": 145,
+      "pieza_minima_mm": 0,
+      "admite_redondos": false,
+      "fuentes": [
+        "S02",
+        "S12"
+      ]
     },
     {
       "id": "M02",
-      "disco_inicial_id": "H02"
+      "disco_inicial_id": "H02",
+      "modelo": "R255SMS+",
+      "rpm": 2500,
+      "diametro_mm": 255,
+      "eje_mm": 25.4,
+      "ancho_max_mm": 300,
+      "altura_max_mm": 80,
+      "cuadrado_max_mm": 0,
+      "redondo_max_mm": 0,
+      "ancho_min_mm": 20,
+      "altura_min_mm": 3,
+      "entrada_minima_mm": 140,
+      "pieza_minima_mm": 0,
+      "admite_redondos": false,
+      "fuentes": [
+        "S03",
+        "S13"
+      ]
     }
   ],
   "configuraciones": [
@@ -171,6 +242,15 @@
       "pieza_minima_mm": 0,
       "accesorios_requeridos": [
         "apoyo_largo"
+      ],
+      "rpm": 3750,
+      "fuentes": [
+        "S02",
+        "S12",
+        "S07"
+      ],
+      "materiales_compatibles": [
+        "6061-T6"
       ]
     },
     {
@@ -186,6 +266,15 @@
       "pieza_minima_mm": 0,
       "accesorios_requeridos": [
         "apoyo_largo"
+      ],
+      "rpm": 2500,
+      "fuentes": [
+        "S03",
+        "S13",
+        "S08"
+      ],
+      "materiales_compatibles": [
+        "6061-T6"
       ]
     }
   ],
@@ -224,5 +313,44 @@
     "T_ms": 257266,
     "F": 2,
     "J": "0.228010721924"
-  }
+  },
+  "discos": [
+    {
+      "id": "H01",
+      "sku": "R210TCT-24MS",
+      "diametro_mm": 210,
+      "eje_mm": 25.4,
+      "dientes": 24,
+      "kerf_mm": 1.7,
+      "rpm_maximas": 5000,
+      "uso_material": "multimaterial, incluido aluminio",
+      "fuentes": [
+        "S07"
+      ]
+    },
+    {
+      "id": "H02",
+      "sku": "R255TCT-28MS",
+      "diametro_mm": 255,
+      "eje_mm": 25.4,
+      "dientes": 28,
+      "kerf_mm": 2,
+      "rpm_maximas": 4500,
+      "uso_material": "multimaterial, incluido aluminio",
+      "fuentes": [
+        "S08"
+      ]
+    }
+  ],
+  "materiales": [
+    {
+      "id": "6061-T6",
+      "aleacion": "6061",
+      "temple": "T6",
+      "fuentes": [
+        "S01"
+      ]
+    }
+  ],
+  "compatibilidad_materiales": []
 }

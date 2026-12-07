@@ -9,6 +9,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from cortegen import __version__
 
+from .compatibilidad import ficha_perfil
 from .dominio import BarraInventario, Escenario, Plan
 from .recomendacion import seleccionar_alternativas
 from .unidades import entero
@@ -18,10 +19,17 @@ def hoja_corte(escenario: Escenario, plan: Plan) -> list[dict]:
     piezas = {p.id: p for p in escenario.piezas}
     fuentes = {b.id: b for b in plan.barras}
     configs = {c.id: c for c in escenario.configuraciones}
+    perfiles = {p.id: p for p in escenario.perfiles}
+    materiales = {m.id: m for m in escenario.materiales}
+    fuentes_catalogo = {f.id: f for f in escenario.inventario + escenario.ofertas}
+    maquinas = {m.id: m for m in escenario.maquinas}
+    discos = {d.id: d for d in escenario.discos}
     filas = []
     for paso, a in enumerate(plan.atenciones, 1):
         p = piezas[a.pieza_id]
         c = configs.get(a.configuracion_id)
+        fuente = fuentes_catalogo[fuentes[a.barra_id].fuente_id]
+        material = materiales[fuente.material_id]
         filas.append(
             dict(
                 paso=paso,
@@ -31,10 +39,18 @@ def hoja_corte(escenario: Escenario, plan: Plan) -> list[dict]:
                 barra=a.barra_id,
                 fuente=fuentes[a.barra_id].fuente_id,
                 perfil=p.perfil_id,
+                descripcion_perfil=ficha_perfil(perfiles[p.perfil_id]),
+                material_requerido=p.material_id,
+                material_utilizado=fuente.material_id,
+                aleacion=material.aleacion,
+                temple=material.temple,
                 longitud_mm=p.longitud_cmm / 100,
                 configuracion=c.id if c else "Sin corte",
                 maquina=c.maquina_id if c else "",
                 disco=c.disco_id if c else "",
+                modelo_maquina=maquinas[c.maquina_id].modelo if c else "",
+                sku_disco=discos[c.disco_id].sku if c and c.disco_id in discos else "",
+                rpm=c.rpm if c else 0,
                 kerf_mm=c.kerf_cmm / 100 if c else 0,
                 tramo_antes_mm=a.restante_antes_cmm / 100,
                 remanente_mm=a.restante_despues_cmm / 100,
@@ -51,6 +67,13 @@ def tabla_barras(escenario: Escenario, plan: Plan) -> list[dict]:
             fuente=b.fuente_id,
             origen="Inventario" if isinstance(fuentes[b.fuente_id], BarraInventario) else "Compra",
             perfil=fuentes[b.fuente_id].perfil_id,
+            material=fuentes[b.fuente_id].material_id,
+            aleacion=next(
+                m.aleacion for m in escenario.materiales if m.id == fuentes[b.fuente_id].material_id
+            ),
+            temple=next(
+                m.temple for m in escenario.materiales if m.id == fuentes[b.fuente_id].material_id
+            ),
             longitud_mm=b.longitud_inicial_cmm / 100,
             remanente_mm=b.restante_cmm / 100,
             compra_mxn=getattr(fuentes[b.fuente_id], "precio_centavos", 0) / 100,
@@ -71,7 +94,18 @@ def tabla_eventos(escenario: Escenario, plan: Plan) -> list[dict]:
                 pieza=e.pieza_id,
                 barra=e.barra_id,
                 estacion=e.maquina_id or "Entrega",
+                estacion_origen=e.estacion_origen_id or "",
                 evento=e.tipo.value,
+                disco_antes=e.disco_antes or "",
+                disco_despues=e.disco_despues or "",
+                medida_antes_mm=e.medida_antes_cmm / 100
+                if e.medida_antes_cmm is not None
+                else None,
+                medida_despues_mm=e.medida_despues_cmm / 100
+                if e.medida_despues_cmm is not None
+                else None,
+                barra_antes=e.barra_antes,
+                barra_despues=e.barra_despues,
                 inicio_s=reloj / 1000,
                 duracion_s=e.duracion_ms / 1000,
                 fin_s=(reloj + e.duracion_ms) / 1000,
@@ -165,7 +199,7 @@ def _entrada(valor):
 
 
 def escenario_a_dict(escenario: Escenario) -> dict:
-    return {"schema_version": "1.0", **_entrada(asdict(escenario))}
+    return {"schema_version": "1.1" if escenario.discos else "1.0", **_entrada(asdict(escenario))}
 
 
 def exportar_json(resultado, pesos) -> bytes:
@@ -179,6 +213,7 @@ def exportar_json(resultado, pesos) -> bytes:
         referencias=asdict(resultado.referencias),
         pesos_recomendacion=[str(p) for p in pesos],
         evaluaciones=resultado.evaluaciones,
+        generaciones_completadas=len(resultado.historial) - 1,
         tiempo_computo_s=resultado.tiempo_computo_s,
         motivo_parada=resultado.motivo_parada,
         historial=resultado.historial,
@@ -256,6 +291,24 @@ def exportar_excel(resultado, pesos, tarifa_centavos_h=30000) -> bytes:
             cotizacion(resultado.escenario, a.individuo.plan, tarifa_centavos_h)["pedidos"],
         )
     hoja("Evolucion", list(resultado.historial))
+    hoja(
+        "Materiales",
+        [
+            dict(
+                id=m.id, aleacion=m.aleacion, temple=m.temple, fuentes=", ".join(sorted(m.fuentes))
+            )
+            for m in resultado.escenario.materiales
+        ],
+    )
+    hoja("Fuentes documentales", [asdict(f) for f in resultado.escenario.procedencia.fuentes])
+    hoja(
+        "Procedencia",
+        [
+            dict(campo=k, valor=str(v))
+            for k, v in asdict(resultado.escenario.procedencia).items()
+            if k != "fuentes"
+        ],
+    )
     hoja(
         "Reproduccion",
         [dict(parametro=k, valor=str(v)) for k, v in asdict(resultado.config).items()]

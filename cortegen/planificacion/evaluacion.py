@@ -51,8 +51,10 @@ def calcular_referencias(escenario: Escenario) -> Referencias:
         tiempos = [
             tiempo_corte_ms(perfiles[pieza.perfil_id], c, escenario)
             for f in escenario.inventario + escenario.ofertas
-            if f.perfil_id == pieza.perfil_id
-            for c in configuraciones_factibles(escenario, pieza, f.perfil_id, f.longitud_cmm)
+            if fuente_factible(escenario, pieza, f)
+            for c in configuraciones_factibles(
+                escenario, pieza, f.perfil_id, f.longitud_cmm, f.material_id
+            )
         ]
         tiempo += envolvente_ms + max(tiempos, default=0)
     return Referencias(

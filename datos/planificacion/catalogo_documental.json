@@ -1,0 +1,1679 @@
+{
+  "machine_variant": "UK/EU 220–240 V, 50 Hz; velocidades publicadas para estas variantes, sin extrapolar a otras regiones.",
+  "profiles": [
+    {
+      "id": "P01",
+      "manufacturer": "Cuprum",
+      "die": "22276",
+      "shape": "cuadrado",
+      "dimensions_in": {
+        "A": 0.75,
+        "B": 0.75,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 19.05,
+        "B": 19.05,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P02",
+      "manufacturer": "Cuprum",
+      "die": "15227",
+      "shape": "cuadrado",
+      "dimensions_in": {
+        "A": 1,
+        "B": 1,
+        "wall": 0.1
+      },
+      "dimensions_mm": {
+        "A": 25.4,
+        "B": 25.4,
+        "wall": 2.54
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P03",
+      "manufacturer": "Cuprum",
+      "die": "22267",
+      "shape": "cuadrado",
+      "dimensions_in": {
+        "A": 1,
+        "B": 1,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 25.4,
+        "B": 25.4,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P04",
+      "manufacturer": "Cuprum",
+      "die": "22274",
+      "shape": "cuadrado",
+      "dimensions_in": {
+        "A": 1.25,
+        "B": 1.25,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 31.75,
+        "B": 31.75,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P05",
+      "manufacturer": "Cuprum",
+      "die": "22268",
+      "shape": "cuadrado",
+      "dimensions_in": {
+        "A": 1.5,
+        "B": 1.5,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 38.1,
+        "B": 38.1,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P06",
+      "manufacturer": "Cuprum",
+      "die": "22091",
+      "shape": "cuadrado",
+      "dimensions_in": {
+        "A": 2,
+        "B": 2,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 50.8,
+        "B": 50.8,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P07",
+      "manufacturer": "Cuprum",
+      "die": "22269",
+      "shape": "cuadrado",
+      "dimensions_in": {
+        "A": 3,
+        "B": 3,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 76.2,
+        "B": 76.2,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P08",
+      "manufacturer": "Cuprum",
+      "die": "18269",
+      "shape": "cuadrado",
+      "dimensions_in": {
+        "A": 4,
+        "B": 4,
+        "wall": 0.093
+      },
+      "dimensions_mm": {
+        "A": 101.6,
+        "B": 101.6,
+        "wall": 2.3622
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P09",
+      "manufacturer": "Cuprum",
+      "die": "22284",
+      "shape": "rectangular",
+      "dimensions_in": {
+        "A": 0.5,
+        "B": 1,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 12.7,
+        "B": 25.4,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P10",
+      "manufacturer": "Cuprum",
+      "die": "22272",
+      "shape": "rectangular",
+      "dimensions_in": {
+        "A": 1,
+        "B": 2,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 25.4,
+        "B": 50.8,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P11",
+      "manufacturer": "Cuprum",
+      "die": "22286",
+      "shape": "rectangular",
+      "dimensions_in": {
+        "A": 1,
+        "B": 3,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 25.4,
+        "B": 76.2,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P12",
+      "manufacturer": "Cuprum",
+      "die": "50028",
+      "shape": "rectangular",
+      "dimensions_in": {
+        "A": 1,
+        "B": 4,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 25.4,
+        "B": 101.6,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P13",
+      "manufacturer": "Cuprum",
+      "die": "2161",
+      "shape": "redondo",
+      "dimensions_in": {
+        "A": 0.5,
+        "B": 0.5,
+        "wall": 0.093
+      },
+      "dimensions_mm": {
+        "A": 12.7,
+        "B": 12.7,
+        "wall": 2.3622
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P14",
+      "manufacturer": "Cuprum",
+      "die": "22328",
+      "shape": "redondo",
+      "dimensions_in": {
+        "A": 1,
+        "B": 1,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 25.4,
+        "B": 25.4,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P15",
+      "manufacturer": "Cuprum",
+      "die": "22310",
+      "shape": "redondo",
+      "dimensions_in": {
+        "A": 2,
+        "B": 2,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 50.8,
+        "B": 50.8,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "P16",
+      "manufacturer": "Cuprum",
+      "die": "22312",
+      "shape": "redondo",
+      "dimensions_in": {
+        "A": 3,
+        "B": 3,
+        "wall": 0.125
+      },
+      "dimensions_mm": {
+        "A": 76.2,
+        "B": 76.2,
+        "wall": 3.175
+      },
+      "material": "6061-T6",
+      "source_ids": [
+        "S01"
+      ]
+    }
+  ],
+  "machines": [
+    {
+      "id": "M01",
+      "model": "R210SMS+",
+      "diameter_mm": 210,
+      "bore_mm": 25.4,
+      "rpm": 3750,
+      "max_width_mm": 230,
+      "max_height_mm": 65,
+      "min_input_length_mm": 145,
+      "min_input_width_mm": 20,
+      "min_input_height_mm": 3,
+      "round_admitted": false,
+      "source_ids": [
+        "S02",
+        "S12"
+      ]
+    },
+    {
+      "id": "M02",
+      "model": "R255SMS+",
+      "diameter_mm": 255,
+      "bore_mm": 25.4,
+      "rpm": 2500,
+      "max_width_mm": 300,
+      "max_height_mm": 80,
+      "min_input_length_mm": 140,
+      "min_input_width_mm": 20,
+      "min_input_height_mm": 3,
+      "round_admitted": false,
+      "source_ids": [
+        "S03",
+        "S13"
+      ]
+    },
+    {
+      "id": "M03",
+      "model": "R355CPS",
+      "diameter_mm": 355,
+      "bore_mm": 25.4,
+      "rpm": 1550,
+      "max_square_mm": 120,
+      "max_rect_width_mm": 180,
+      "max_rect_height_mm": 95,
+      "max_round_mm": 130,
+      "min_cutoff_length_mm": 8,
+      "round_admitted": true,
+      "source_ids": [
+        "S04",
+        "S14"
+      ]
+    },
+    {
+      "id": "M04",
+      "model": "S355CPS",
+      "diameter_mm": 355,
+      "bore_mm": 25.4,
+      "rpm": 1550,
+      "max_square_mm": 120,
+      "max_rect_width_mm": 180,
+      "max_rect_height_mm": 95,
+      "max_round_mm": 130,
+      "min_cutoff_length_mm": 8,
+      "round_admitted": true,
+      "source_ids": [
+        "S05"
+      ]
+    },
+    {
+      "id": "M05",
+      "model": "S355MCS",
+      "diameter_mm": 355,
+      "bore_mm": 25.4,
+      "rpm": 1550,
+      "max_square_mm": 120,
+      "max_rect_width_mm": 165,
+      "max_rect_height_mm": 100,
+      "max_round_mm": 120,
+      "min_cutoff_length_mm": 8,
+      "round_admitted": true,
+      "source_ids": [
+        "S06",
+        "S15"
+      ]
+    }
+  ],
+  "blades": [
+    {
+      "id": "H01",
+      "sku": "R210TCT-24MS",
+      "diameter_mm": 210,
+      "bore_mm": 25.4,
+      "teeth": 24,
+      "kerf_mm": 1.7,
+      "max_rpm": 5000,
+      "material_use": "multimaterial, incluido aluminio",
+      "source_ids": [
+        "S07"
+      ]
+    },
+    {
+      "id": "H02",
+      "sku": "R255TCT-28MS",
+      "diameter_mm": 255,
+      "bore_mm": 25.4,
+      "teeth": 28,
+      "kerf_mm": 2,
+      "max_rpm": 4500,
+      "material_use": "multimaterial, incluido aluminio",
+      "source_ids": [
+        "S08"
+      ]
+    },
+    {
+      "id": "H03",
+      "sku": "R355TCT-36MS",
+      "diameter_mm": 355,
+      "bore_mm": 25.4,
+      "teeth": 36,
+      "kerf_mm": 2.2,
+      "max_rpm": 1600,
+      "material_use": "multimaterial, incluido aluminio",
+      "source_ids": [
+        "S09"
+      ]
+    },
+    {
+      "id": "H04",
+      "sku": "A355TCT-80CS",
+      "diameter_mm": 355,
+      "bore_mm": 25.4,
+      "teeth": 80,
+      "kerf_mm": 2.4,
+      "max_rpm": 1600,
+      "material_use": "aluminio",
+      "source_ids": [
+        "S10"
+      ]
+    },
+    {
+      "id": "H05",
+      "sku": "A355TCT-100CSMAX",
+      "diameter_mm": 355,
+      "bore_mm": 25.4,
+      "teeth": 100,
+      "kerf_mm": 2.4,
+      "max_rpm": 1600,
+      "material_use": "aluminio",
+      "source_ids": [
+        "S11"
+      ]
+    }
+  ],
+  "configurations": [
+    {
+      "id": "C01",
+      "machine_id": "M01",
+      "blade_id": "H01",
+      "rpm": 3750,
+      "kerf_mm": 1.7,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S02",
+        "S12",
+        "S07"
+      ]
+    },
+    {
+      "id": "C02",
+      "machine_id": "M02",
+      "blade_id": "H02",
+      "rpm": 2500,
+      "kerf_mm": 2,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S03",
+        "S13",
+        "S08"
+      ]
+    },
+    {
+      "id": "C03",
+      "machine_id": "M03",
+      "blade_id": "H03",
+      "rpm": 1550,
+      "kerf_mm": 2.2,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S04",
+        "S14",
+        "S09"
+      ]
+    },
+    {
+      "id": "C04",
+      "machine_id": "M03",
+      "blade_id": "H04",
+      "rpm": 1550,
+      "kerf_mm": 2.4,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S04",
+        "S14",
+        "S10"
+      ]
+    },
+    {
+      "id": "C05",
+      "machine_id": "M03",
+      "blade_id": "H05",
+      "rpm": 1550,
+      "kerf_mm": 2.4,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S04",
+        "S14",
+        "S11"
+      ]
+    },
+    {
+      "id": "C06",
+      "machine_id": "M04",
+      "blade_id": "H03",
+      "rpm": 1550,
+      "kerf_mm": 2.2,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S05",
+        "S09"
+      ]
+    },
+    {
+      "id": "C07",
+      "machine_id": "M04",
+      "blade_id": "H04",
+      "rpm": 1550,
+      "kerf_mm": 2.4,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S05",
+        "S10"
+      ]
+    },
+    {
+      "id": "C08",
+      "machine_id": "M04",
+      "blade_id": "H05",
+      "rpm": 1550,
+      "kerf_mm": 2.4,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S05",
+        "S11"
+      ]
+    },
+    {
+      "id": "C09",
+      "machine_id": "M05",
+      "blade_id": "H03",
+      "rpm": 1550,
+      "kerf_mm": 2.2,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S06",
+        "S15",
+        "S09"
+      ]
+    },
+    {
+      "id": "C10",
+      "machine_id": "M05",
+      "blade_id": "H04",
+      "rpm": 1550,
+      "kerf_mm": 2.4,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S06",
+        "S15",
+        "S10"
+      ]
+    },
+    {
+      "id": "C11",
+      "machine_id": "M05",
+      "blade_id": "H05",
+      "rpm": 1550,
+      "kerf_mm": 2.4,
+      "mitre_deg": 0,
+      "bevel_deg": 0,
+      "feed": "manual; sin valor numérico documentado",
+      "source_ids": [
+        "S06",
+        "S15",
+        "S11"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Cuprum: American Standard Line, tubos",
+      "url": "https://cuprum.com/industrial/productos/asl"
+    },
+    {
+      "id": "S02",
+      "title": "Evolution R210SMS+",
+      "url": "https://shop.evolutionpowertools.com/products/r210sms"
+    },
+    {
+      "id": "S03",
+      "title": "Evolution R255SMS+",
+      "url": "https://shop.evolutionpowertools.com/products/r255sms"
+    },
+    {
+      "id": "S04",
+      "title": "Evolution R355CPS",
+      "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+    },
+    {
+      "id": "S05",
+      "title": "Evolution S355CPS",
+      "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+    },
+    {
+      "id": "S06",
+      "title": "Evolution S355MCS",
+      "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+    },
+    {
+      "id": "S07",
+      "title": "Disco R210TCT-24MS",
+      "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+    },
+    {
+      "id": "S08",
+      "title": "Disco R255TCT-28MS",
+      "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+    },
+    {
+      "id": "S09",
+      "title": "Disco R355TCT-36MS",
+      "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+    },
+    {
+      "id": "S10",
+      "title": "Disco A355TCT-80CS",
+      "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+    },
+    {
+      "id": "S11",
+      "title": "Disco A355TCT-100CSMAX",
+      "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+    },
+    {
+      "id": "S12",
+      "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+      "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+    },
+    {
+      "id": "S13",
+      "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+      "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+    },
+    {
+      "id": "S14",
+      "title": "Manual R355CPS, preparación del corte p. 13",
+      "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+    },
+    {
+      "id": "S15",
+      "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+      "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+    },
+    {
+      "id": "S16",
+      "title": "Disco A210TCT-60MS: discrepancia de velocidad",
+      "url": "https://shop.evolutionpowertools.com/collections/aluminium-blades/products/210mm-aluminium-blade-60t"
+    },
+    {
+      "id": "S17",
+      "title": "Disco A255TCT-80MS: discrepancia de kerf y velocidad",
+      "url": "https://shop.evolutionpowertools.com/collections/all-products/products/evolution-255mm-aluminium-cutting-80t-blade"
+    },
+    {
+      "id": "S18",
+      "title": "Kinkelder, calculadora de tiempo: avance y dimensión; no calibra nuestros valores supuestos",
+      "url": "https://www.kinkelder.com/en/solutions/cutting-time-calculator"
+    }
+  ],
+  "matrices": {
+    "machine_blade": {
+      "rows": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "columns": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05"
+      ],
+      "values": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "profile_machine_documentary": {
+      "rows": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "columns": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "values": [
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "profile_configuration_documentary": {
+      "rows": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "columns": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ],
+      "values": [
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "documentary_reasons": [
+    {
+      "profile_id": "P01",
+      "machine_id": "M01",
+      "admitted": 0,
+      "reason": "R1: ancho inferior al mínimo sin apoyo adicional documentado"
+    },
+    {
+      "profile_id": "P01",
+      "machine_id": "M02",
+      "admitted": 0,
+      "reason": "R1: ancho inferior al mínimo sin apoyo adicional documentado"
+    },
+    {
+      "profile_id": "P01",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P01",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P01",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P02",
+      "machine_id": "M01",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P02",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P02",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P02",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P02",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P03",
+      "machine_id": "M01",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P03",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P03",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P03",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P03",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P04",
+      "machine_id": "M01",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P04",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P04",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P04",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P04",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P05",
+      "machine_id": "M01",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P05",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P05",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P05",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P05",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P06",
+      "machine_id": "M01",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P06",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P06",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P06",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P06",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P07",
+      "machine_id": "M01",
+      "admitted": 0,
+      "reason": "R2: excede envolvente dimensional"
+    },
+    {
+      "profile_id": "P07",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P07",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P07",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P07",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P08",
+      "machine_id": "M01",
+      "admitted": 0,
+      "reason": "R2: excede envolvente dimensional"
+    },
+    {
+      "profile_id": "P08",
+      "machine_id": "M02",
+      "admitted": 0,
+      "reason": "R2: excede envolvente dimensional"
+    },
+    {
+      "profile_id": "P08",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P08",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P08",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P09",
+      "machine_id": "M01",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P09",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P09",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P09",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P09",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P10",
+      "machine_id": "M01",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P10",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P10",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P10",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P10",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P11",
+      "machine_id": "M01",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P11",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P11",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P11",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P11",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P12",
+      "machine_id": "M01",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P12",
+      "machine_id": "M02",
+      "admitted": 1,
+      "reason": "A1: aluminio admitido por disco y equipo; envolvente geométrica válida"
+    },
+    {
+      "profile_id": "P12",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P12",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P12",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P13",
+      "machine_id": "M01",
+      "admitted": 0,
+      "reason": "R3: sin dispositivo específico de sujeción de redondos incorporado al catálogo"
+    },
+    {
+      "profile_id": "P13",
+      "machine_id": "M02",
+      "admitted": 0,
+      "reason": "R3: sin dispositivo específico de sujeción de redondos incorporado al catálogo"
+    },
+    {
+      "profile_id": "P13",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P13",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P13",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P14",
+      "machine_id": "M01",
+      "admitted": 0,
+      "reason": "R3: sin dispositivo específico de sujeción de redondos incorporado al catálogo"
+    },
+    {
+      "profile_id": "P14",
+      "machine_id": "M02",
+      "admitted": 0,
+      "reason": "R3: sin dispositivo específico de sujeción de redondos incorporado al catálogo"
+    },
+    {
+      "profile_id": "P14",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P14",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P14",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P15",
+      "machine_id": "M01",
+      "admitted": 0,
+      "reason": "R3: sin dispositivo específico de sujeción de redondos incorporado al catálogo"
+    },
+    {
+      "profile_id": "P15",
+      "machine_id": "M02",
+      "admitted": 0,
+      "reason": "R3: sin dispositivo específico de sujeción de redondos incorporado al catálogo"
+    },
+    {
+      "profile_id": "P15",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P15",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P15",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P16",
+      "machine_id": "M01",
+      "admitted": 0,
+      "reason": "R3: sin dispositivo específico de sujeción de redondos incorporado al catálogo"
+    },
+    {
+      "profile_id": "P16",
+      "machine_id": "M02",
+      "admitted": 0,
+      "reason": "R3: sin dispositivo específico de sujeción de redondos incorporado al catálogo"
+    },
+    {
+      "profile_id": "P16",
+      "machine_id": "M03",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P16",
+      "machine_id": "M04",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    },
+    {
+      "profile_id": "P16",
+      "machine_id": "M05",
+      "admitted": 1,
+      "reason": "A2: aluminio admitido y envolvente geométrica válida; V-block obligatorio para redondos"
+    }
+  ],
+  "exclusions": [
+    {
+      "reference": "A210TCT-60MS",
+      "reason": "3750 y 3900 rpm publicados en distintas tablas de la misma ficha",
+      "source_ids": [
+        "S16"
+      ]
+    },
+    {
+      "reference": "A255TCT-80MS",
+      "reason": "kerf 2.0 y 2.4 mm, y máximos 3250 y 3000 rpm, en una misma ficha",
+      "source_ids": [
+        "S17"
+      ]
+    },
+    {
+      "reference": "Redondos con M01/M02",
+      "reason": "No se incorpora un dispositivo específico documentado; exclusión de alcance, no imposibilidad física"
+    },
+    {
+      "reference": "Combinaciones de otros fabricantes sin montaje exacto acreditado",
+      "reason": "No se deduce compatibilidad de coincidencias parciales como el diámetro"
+    }
+  ]
+}

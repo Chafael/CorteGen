@@ -49,8 +49,27 @@ def atender(
     parametros = escenario.parametros
     eventos = []
 
-    def registrar(tipo, ms, maquina_id=None):
-        eventos.append(Evento(tipo, pieza.id, barra.id, maquina_id, ms))
+    def registrar(tipo, ms, maquina_id=None, **cambios):
+        estado = estaciones.get(maquina_id or barra.estacion_id)
+        disco = estado.disco_id if estado else None
+        medida = estado.medida_cmm if estado else None
+        colocada = estado.barra_id if estado else None
+        eventos.append(
+            Evento(
+                tipo,
+                pieza.id,
+                barra.id,
+                maquina_id,
+                ms,
+                disco,
+                cambios.get("disco", disco),
+                medida,
+                cambios.get("medida", medida),
+                colocada,
+                cambios.get("barra", colocada),
+                barra.estacion_id if tipo == TipoEvento.TRASLADO else None,
+            )
+        )
 
     if configuracion is None:
         if antes != pieza.longitud_cmm:
@@ -59,37 +78,56 @@ def atender(
             registrar(TipoEvento.CARGA, parametros.carga_ms)
         else:
             estacion = estaciones[barra.estacion_id]
-            if estacion.barra_id == barra.id:
-                estacion.barra_id = None
-            else:
+            if estacion.barra_id != barra.id:
                 # Recuperar para entregar no desplaza otro tramo de la estación.
                 registrar(TipoEvento.RECARGA, parametros.recarga_ms)
-        registrar(TipoEvento.ENTREGA_EXACTA, 0)
+        recuperar = barra.estacion_id and estaciones[barra.estacion_id].barra_id == barra.id
+        registrar(
+            TipoEvento.ENTREGA_EXACTA,
+            0,
+            barra=None
+            if recuperar
+            else (estaciones[barra.estacion_id].barra_id if barra.estacion_id else None),
+        )
+        if recuperar:
+            estaciones[barra.estacion_id].barra_id = None
         barra.restante_cmm = 0
     else:
         maquina_id = configuracion.maquina_id
         estacion = estaciones[maquina_id]
         if barra.estacion_id is None:
-            registrar(TipoEvento.CARGA, parametros.carga_ms, maquina_id)
+            registrar(TipoEvento.CARGA, parametros.carga_ms, maquina_id, barra=barra.id)
         elif barra.estacion_id != maquina_id:
             anterior = estaciones[barra.estacion_id]
             if anterior.barra_id == barra.id:
                 anterior.barra_id = None
             registrar(TipoEvento.TRASLADO, parametros.traslado_ms, maquina_id)
-            registrar(TipoEvento.RECARGA, parametros.recarga_ms, maquina_id)
+            registrar(TipoEvento.RECARGA, parametros.recarga_ms, maquina_id, barra=barra.id)
         elif estacion.barra_id != barra.id:
-            registrar(TipoEvento.RECARGA, parametros.recarga_ms, maquina_id)
+            registrar(TipoEvento.RECARGA, parametros.recarga_ms, maquina_id, barra=barra.id)
         estacion.barra_id = barra.id
         barra.estacion_id = maquina_id
         if estacion.disco_id != configuracion.disco_id:
-            registrar(TipoEvento.CAMBIO_DISCO, parametros.cambio_disco_ms, maquina_id)
+            registrar(
+                TipoEvento.CAMBIO_DISCO,
+                parametros.cambio_disco_ms,
+                maquina_id,
+                disco=configuracion.disco_id,
+            )
             estacion.disco_id = configuracion.disco_id
         if estacion.medida_cmm != pieza.longitud_cmm:
-            registrar(TipoEvento.AJUSTE, parametros.ajuste_ms, maquina_id)
+            registrar(
+                TipoEvento.AJUSTE, parametros.ajuste_ms, maquina_id, medida=pieza.longitud_cmm
+            )
             estacion.medida_cmm = pieza.longitud_cmm
         perfil = next(p for p in escenario.perfiles if p.id == pieza.perfil_id)
         registrar(TipoEvento.SUJECION, parametros.sujecion_ms, maquina_id)
-        registrar(TipoEvento.CORTE, tiempo_corte_ms(perfil, configuracion, escenario), maquina_id)
+        registrar(
+            TipoEvento.CORTE,
+            tiempo_corte_ms(perfil, configuracion, escenario),
+            maquina_id,
+            barra=None if antes == pieza.longitud_cmm + configuracion.kerf_cmm else barra.id,
+        )
         barra.restante_cmm -= pieza.longitud_cmm + configuracion.kerf_cmm
         if barra.restante_cmm == 0:
             estacion.barra_id = None

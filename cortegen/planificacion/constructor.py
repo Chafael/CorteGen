@@ -79,7 +79,11 @@ def decodificar(escenario: Escenario, claves: Sequence[Sequence[float]]) -> Plan
         configuracion = None
         if pieza.longitud_cmm != barra.restante_cmm:
             candidatas = configuraciones_factibles(
-                escenario, pieza, barra.fuente.perfil_id, barra.restante_cmm
+                escenario,
+                pieza,
+                barra.fuente.perfil_id,
+                barra.restante_cmm,
+                barra.fuente.material_id,
             )
             configuracion = candidatas[elegir(h, len(candidatas))]
         atencion, nuevos_eventos = atender(escenario, pieza, barra, configuracion, estaciones)

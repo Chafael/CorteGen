@@ -24,7 +24,13 @@ def expandir_lineas(filas) -> tuple[Pieza, ...]:
             for unidad in range(1, int(cantidad) + 1):
                 piezas.append(
                     Pieza(
-                        f"L{numero:03d}-P{unidad:04d}", pedido, cliente, perfil, largo, int(precio)
+                        f"L{numero:03d}-P{unidad:04d}",
+                        pedido,
+                        cliente,
+                        perfil,
+                        largo,
+                        int(precio),
+                        fila["material"],
                     )
                 )
         except (ValueError, KeyError) as exc:
@@ -43,18 +49,26 @@ def construir_lote(base: Escenario, filas) -> Escenario:
 def lineas_del_escenario(escenario: Escenario) -> list[dict]:
     grupos = OrderedDict()
     for p in escenario.piezas:
-        clave = p.pedido_id, p.cliente_id, p.perfil_id, p.longitud_cmm, p.precio_venta_centavos
+        clave = (
+            p.pedido_id,
+            p.cliente_id,
+            p.perfil_id,
+            p.longitud_cmm,
+            p.precio_venta_centavos,
+            p.material_id,
+        )
         grupos[clave] = grupos.get(clave, 0) + 1
     return [
         dict(
             pedido=o,
             cliente=c,
             perfil=f,
+            material=m,
             longitud_mm=longitud / 100,
             cantidad=q,
             precio_venta_mxn=v / 100,
         )
-        for (o, c, f, longitud, v), q in grupos.items()
+        for (o, c, f, longitud, v, m), q in grupos.items()
     ]
 
 
@@ -73,6 +87,7 @@ def generar_pedidos(base: Escenario, cantidad: int, semilla: int) -> list[dict]:
                     pedido=f"PED-{numero:02d}",
                     cliente=f"Cliente {numero}",
                     perfil=patron.perfil_id,
+                    material=patron.material_id,
                     longitud_mm=patron.longitud_cmm / 100,
                     cantidad=rng.randint(1, 3),
                     precio_venta_mxn=patron.precio_venta_centavos / 100,
