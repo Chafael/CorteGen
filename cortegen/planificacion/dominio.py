@@ -3,6 +3,7 @@
 Todos los largos y kerfs usan centésimas de mm (cmm); importes, centavos;
 duraciones, milisegundos. Las dimensiones nominales de sección son Decimal.
 """
+
 from dataclasses import dataclass, field
 from decimal import Decimal
 from enum import Enum
@@ -15,6 +16,7 @@ class Perfil:
     id: str
     altura_mm: Decimal
     pared_mm: Decimal
+    accesorios_requeridos: frozenset[str] = frozenset()
 
     def __post_init__(self):
         identificador(self.id)
@@ -23,6 +25,10 @@ class Perfil:
             if valor <= 0:
                 raise ValueError(f"{nombre}: debe ser positivo.")
             object.__setattr__(self, nombre, valor)
+        if not isinstance(self.accesorios_requeridos, frozenset):
+            raise ValueError("Los accesorios del perfil deben ser frozenset.")
+        for accesorio in self.accesorios_requeridos:
+            identificador(accesorio, "accesorio del perfil")
 
 
 @dataclass(frozen=True)
@@ -44,6 +50,7 @@ class Pieza:
 @dataclass(frozen=True)
 class BarraInventario:
     """Una unidad física completa; no una cantidad ni un remanente inicial."""
+
     id: str
     perfil_id: str
     longitud_cmm: int
@@ -57,6 +64,7 @@ class BarraInventario:
 @dataclass(frozen=True)
 class OfertaCompra:
     """Presentación siempre disponible. No tiene un campo de stock."""
+
     id: str
     perfil_id: str
     longitud_cmm: int
@@ -134,8 +142,15 @@ class Parametros:
     penalizacion_pequeno: int = 2
 
     def __post_init__(self):
-        for nombre in ("carga_ms", "recarga_ms", "ajuste_ms", "sujecion_ms",
-                       "traslado_ms", "cambio_disco_ms", "aproximacion_ms"):
+        for nombre in (
+            "carga_ms",
+            "recarga_ms",
+            "ajuste_ms",
+            "sujecion_ms",
+            "traslado_ms",
+            "cambio_disco_ms",
+            "aproximacion_ms",
+        ):
             entero(getattr(self, nombre), nombre)
         entero(self.carga_ms, "carga_ms", 1)  # escala temporal positiva
         for nombre in ("umbral_remanente_cmm", "penalizacion_largo", "penalizacion_pequeno"):

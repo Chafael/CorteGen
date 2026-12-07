@@ -1,7 +1,16 @@
 """Transiciones locales del taller; el estado pertenece a una sola evaluación."""
+
 from dataclasses import dataclass
 
-from .dominio import Atencion, Configuracion, Escenario, Evento, Fuente, Pieza, TipoEvento
+from .dominio import (
+    Atencion,
+    Configuracion,
+    Escenario,
+    Evento,
+    Fuente,
+    Pieza,
+    TipoEvento,
+)
 from .reglas import tiempo_corte_ms
 
 
@@ -25,8 +34,11 @@ def estaciones_iniciales(escenario: Escenario) -> dict[str, EstadoEstacion]:
 
 
 def atender(
-    escenario: Escenario, pieza: Pieza, barra: EstadoBarra,
-    configuracion: Configuracion | None, estaciones: dict[str, EstadoEstacion],
+    escenario: Escenario,
+    pieza: Pieza,
+    barra: EstadoBarra,
+    configuracion: Configuracion | None,
+    estaciones: dict[str, EstadoEstacion],
 ) -> tuple[Atencion, tuple[Evento, ...]]:
     """Actualiza barra/estaciones locales y devuelve eventos en orden de ejecución.
 
@@ -81,5 +93,6 @@ def atender(
         barra.restante_cmm -= pieza.longitud_cmm + configuracion.kerf_cmm
         if barra.restante_cmm == 0:
             estacion.barra_id = None
-    return Atencion(pieza.id, barra.id, configuracion.id if configuracion else None,
-                    antes, barra.restante_cmm), tuple(eventos)
+    return Atencion(
+        pieza.id, barra.id, configuracion.id if configuracion else None, antes, barra.restante_cmm
+    ), tuple(eventos)

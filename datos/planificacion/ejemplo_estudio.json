@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "descripcion": "Ejemplo didáctico del PDF de estudio: perfil y configuraciones hipotéticos; dos pedidos comparten barras.",
+  "procedencia": {
+    "documento": "CorteGen_Guia_Estudio_AG_NSGAII.pdf, secciones 15-19 y 28",
+    "naturaleza": "Datos hipotéticos para comprender el AG, sin atribución a fabricantes."
+  },
+  "perfiles": [
+    {
+      "id": "P",
+      "altura_mm": "20",
+      "pared_mm": "3.175"
+    }
+  ],
+  "piezas": [
+    {
+      "id": "P1",
+      "pedido_id": "A",
+      "cliente_id": "CLI-A",
+      "perfil_id": "P",
+      "longitud_mm": 1200
+    },
+    {
+      "id": "P2",
+      "pedido_id": "B",
+      "cliente_id": "CLI-B",
+      "perfil_id": "P",
+      "longitud_mm": 795
+    },
+    {
+      "id": "P3",
+      "pedido_id": "A",
+      "cliente_id": "CLI-A",
+      "perfil_id": "P",
+      "longitud_mm": 1000
+    },
+    {
+      "id": "P4",
+      "pedido_id": "B",
+      "cliente_id": "CLI-B",
+      "perfil_id": "P",
+      "longitud_mm": 1995
+    }
+  ],
+  "inventario": [
+    {
+      "id": "01-I1",
+      "perfil_id": "P",
+      "longitud_mm": 2000
+    }
+  ],
+  "ofertas": [
+    {
+      "id": "02-C1",
+      "perfil_id": "P",
+      "longitud_mm": 2000,
+      "precio_centavos": 10000
+    },
+    {
+      "id": "03-C2",
+      "perfil_id": "P",
+      "longitud_mm": 3000,
+      "precio_centavos": 14000
+    }
+  ],
+  "maquinas": [
+    {
+      "id": "M1",
+      "disco_inicial_id": "H01"
+    },
+    {
+      "id": "M2",
+      "disco_inicial_id": "H03"
+    }
+  ],
+  "configuraciones": [
+    {
+      "id": "A",
+      "maquina_id": "M1",
+      "disco_id": "H01",
+      "perfiles_compatibles": [
+        "P"
+      ],
+      "kerf_mm": 2,
+      "avance_mm_min": 180
+    },
+    {
+      "id": "B",
+      "maquina_id": "M2",
+      "disco_id": "H03",
+      "perfiles_compatibles": [
+        "P"
+      ],
+      "kerf_mm": 3,
+      "avance_mm_min": 300
+    }
+  ],
+  "claves": [
+    [
+      0.1,
+      0.2,
+      0.1,
+      0.1
+    ],
+    [
+      0.2,
+      0.1,
+      0.8,
+      0.1
+    ],
+    [
+      0.3,
+      0.9,
+      0.9,
+      0.9
+    ],
+    [
+      0.4,
+      0.1,
+      0.2,
+      0.1
+    ]
+  ],
+  "esperado": {
+    "C_centavos": 14000,
+    "T_ms": 177001,
+    "F": 2,
+    "J": "0.245362464024"
+  }
+}

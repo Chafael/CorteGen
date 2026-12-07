@@ -4,7 +4,14 @@ from decimal import Decimal
 import pytest
 
 from cortegen.planificacion.dominio import (
-    BarraInventario, Configuracion, Escenario, Maquina, OfertaCompra, Parametros, Perfil, Pieza,
+    BarraInventario,
+    Configuracion,
+    Escenario,
+    Maquina,
+    OfertaCompra,
+    Parametros,
+    Perfil,
+    Pieza,
 )
 from cortegen.planificacion.reglas import configuraciones_factibles, validar_escenario
 from cortegen.planificacion.unidades import longitud_cmm, milisegundos
@@ -39,11 +46,16 @@ def test_perdida_de_configuracion_decide_factibilidad():
     assert not configuraciones_factibles(e, e.piezas[0], "OTRO", 199700)
 
 
-@pytest.mark.parametrize("cambio", [
-    {"habilitada": False}, {"entrada_minima_cmm": 400000},
-    {"pieza_minima_cmm": 200000}, {"accesorios_requeridos": frozenset({"apoyo"})},
-    {"perfiles_compatibles": frozenset()},
-])
+@pytest.mark.parametrize(
+    "cambio",
+    [
+        {"habilitada": False},
+        {"entrada_minima_cmm": 400000},
+        {"pieza_minima_cmm": 200000},
+        {"accesorios_requeridos": frozenset({"apoyo"})},
+        {"perfiles_compatibles": frozenset()},
+    ],
+)
 def test_se_rechaza_cobertura_comercial_sin_configuracion_disponible(cambio):
     e = escenario_minimo()
     e = replace(e, configuraciones=(replace(e.configuraciones[0], **cambio),))
@@ -56,26 +68,34 @@ def test_inventario_no_sustituye_cobertura_comercial_y_exacta_no_exige_sierra():
     e = replace(e, ofertas=(replace(e.ofertas[0], longitud_cmm=100),))
     with pytest.raises(ValueError, match="cobertura comercial"):
         validar_escenario(e)
-    e = replace(e, ofertas=(replace(e.ofertas[0], longitud_cmm=199500),),
-                maquinas=(), configuraciones=())
+    e = replace(
+        e, ofertas=(replace(e.ofertas[0], longitud_cmm=199500),), maquinas=(), configuraciones=()
+    )
     validar_escenario(e)
 
 
-@pytest.mark.parametrize("cambio", [
-    {"piezas": ()}, {"piezas": [Pieza("p", "o", "c", "P", 100)]},
-    {"accesorios": set()}, {"perfiles": (Perfil("Q", 20, 2),)},
-    {"maquinas": ()},
-])
+@pytest.mark.parametrize(
+    "cambio",
+    [
+        {"piezas": ()},
+        {"piezas": [Pieza("p", "o", "c", "P", 100)]},
+        {"accesorios": set()},
+        {"perfiles": (Perfil("Q", 20, 2),)},
+        {"maquinas": ()},
+    ],
+)
 def test_escenarios_invalidos(cambio):
     with pytest.raises(ValueError):
         validar_escenario(replace(escenario_minimo(), **cambio))
 
 
 def test_ids_y_unidades_se_validan_al_crear_entidades():
-    for construir in [lambda: OfertaCompra("V", "P", 1000, 0),
-                      lambda: BarraInventario("I", "P", True),
-                      lambda: Perfil("P", "NaN", 1),
-                      lambda: Parametros(carga_ms=0),
-                      lambda: Pieza(" p", "o", "c", "P", 100)]:
+    for construir in [
+        lambda: OfertaCompra("V", "P", 1000, 0),
+        lambda: BarraInventario("I", "P", True),
+        lambda: Perfil("P", "NaN", 1),
+        lambda: Parametros(carga_ms=0),
+        lambda: Pieza(" p", "o", "c", "P", 100),
+    ]:
         with pytest.raises(ValueError):
             construir()

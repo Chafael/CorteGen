@@ -1,40 +1,62 @@
 """Factibilidad local y validación previa; nunca ordena por conveniencia."""
+
 from decimal import Decimal
 
-from .dominio import Escenario, Fuente, Perfil, Pieza, Configuracion
+from .dominio import Configuracion, Escenario, Fuente, Perfil, Pieza
 from .unidades import identificador, milisegundos
 
 
 def configuraciones_factibles(
-    escenario: Escenario, pieza: Pieza, perfil_id: str, restante_cmm: int,
+    escenario: Escenario,
+    pieza: Pieza,
+    perfil_id: str,
+    restante_cmm: int,
 ) -> tuple[Configuracion, ...]:
     if perfil_id != pieza.perfil_id or pieza.longitud_cmm >= restante_cmm:
         return ()  # la igualdad se atiende sin una configuración ficticia
+    perfil = next((p for p in escenario.perfiles if p.id == perfil_id), None)
+    if perfil is None or not perfil.accesorios_requeridos <= escenario.accesorios:
+        return ()
     maquinas = {m.id for m in escenario.maquinas if m.habilitada}
-    return tuple(sorted((c for c in escenario.configuraciones
-                         if c.habilitada and c.maquina_id in maquinas
-                         and perfil_id in c.perfiles_compatibles
-                         and c.accesorios_requeridos <= escenario.accesorios
-                         and restante_cmm >= c.entrada_minima_cmm
-                         and pieza.longitud_cmm >= c.pieza_minima_cmm
-                         and pieza.longitud_cmm + c.kerf_cmm <= restante_cmm),
-                        key=lambda c: c.id))
+    return tuple(
+        sorted(
+            (
+                c
+                for c in escenario.configuraciones
+                if c.habilitada
+                and c.maquina_id in maquinas
+                and perfil_id in c.perfiles_compatibles
+                and c.accesorios_requeridos <= escenario.accesorios
+                and restante_cmm >= c.entrada_minima_cmm
+                and pieza.longitud_cmm >= c.pieza_minima_cmm
+                and pieza.longitud_cmm + c.kerf_cmm <= restante_cmm
+            ),
+            key=lambda c: c.id,
+        )
+    )
 
 
-def fuente_factible(escenario: Escenario, pieza: Pieza, fuente: Fuente,
-                    restante_cmm: int | None = None) -> bool:
+def fuente_factible(
+    escenario: Escenario, pieza: Pieza, fuente: Fuente, restante_cmm: int | None = None
+) -> bool:
     restante = fuente.longitud_cmm if restante_cmm is None else restante_cmm
     return fuente.perfil_id == pieza.perfil_id and (
         pieza.longitud_cmm == restante
-        or bool(configuraciones_factibles(escenario, pieza, fuente.perfil_id, restante)))
+        or bool(configuraciones_factibles(escenario, pieza, fuente.perfil_id, restante))
+    )
 
 
 def tiempo_corte_ms(perfil: Perfil, configuracion: Configuracion, escenario: Escenario) -> int:
     """Fórmula simulada, redondeada por evento con mitad hacia arriba."""
     parametros = escenario.parametros
-    segundos = (Decimal(parametros.aproximacion_ms) / 1000
-                + 60 * perfil.altura_mm / configuracion.avance_mm_min
-                * perfil.pared_mm / parametros.pared_referencia_mm)
+    segundos = (
+        Decimal(parametros.aproximacion_ms) / 1000
+        + 60
+        * perfil.altura_mm
+        / configuracion.avance_mm_min
+        * perfil.pared_mm
+        / parametros.pared_referencia_mm
+    )
     return milisegundos(segundos)
 
 

@@ -2,6 +2,25 @@
 
 Planificación de cortes de perfiles de aluminio con un algoritmo genético multiobjetivo. Proyecto de la Unidad 3 de Fundamentos de Inteligencia Artificial.
 
+## Modelo rectificado: primer incremento
+
+El constructor p/a/s/h y el evaluador por eventos están disponibles en
+`cortegen.planificacion`, separados del motor y de Streamlit. Incorporan barras
+completas de inventario, compras ilimitadas, remanentes generados durante el
+plan y configuraciones de corte compatibles. Documentación y arquitectura:
+[docs/PLANIFICACION.md](docs/PLANIFICACION.md).
+
+```bash
+python -m cortegen.planificacion datos/planificacion/ejemplo_estudio.json
+python -m cortegen.planificacion datos/planificacion/ejemplo_guia_v3.json
+```
+
+Estos comandos reproducen individuos conocidos; no ejecutan todavía el AG.
+La conexión con NSGA-II y la migración de la interfaz son el siguiente bloque.
+**La aplicación y la descripción que siguen corresponden al modelo anterior.**
+
+## Aplicación existente, pendiente de migración
+
 Un taller junta pedidos de varios clientes: piezas de distintos perfiles, medidas y calidades de aluminio. Las piezas salen de barras comerciales que hay que comprar o de retazos que el taller ya tiene guardados. CorteGen decide qué piezas van juntas en cada barra, de qué aleación y presentación sale cada barra, y compara los planes por costo de material, sobrantes que quedan y tiempo de corte.
 
 ## Cómo correrlo

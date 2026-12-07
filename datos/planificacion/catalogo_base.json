@@ -1,0 +1,1049 @@
+{
+  "schema_version": "1.0",
+  "descripcion": "Escenario académico: catálogo documental aprobado y precios/tiempos simulados. No es una simulación industrial certificada.",
+  "procedencia": {
+    "documento": "CorteGen_Datos_Referencia_AG_v3.json, 2026-12-06 (solo contrato del taller; no reglas evolutivas escalares antiguas)",
+    "perfiles_y_configuraciones": "Snapshot documental del proyecto; matriz de compatibilidad aprobada, no inferida del costo ni de la aptitud.",
+    "precios_y_tiempos": "Supuestos académicos intercambiables.",
+    "fuentes": [
+      {
+        "id": "S01",
+        "title": "Cuprum: American Standard Line, tubos",
+        "url": "https://cuprum.com/industrial/productos/asl"
+      },
+      {
+        "id": "S02",
+        "title": "Evolution R210SMS+",
+        "url": "https://shop.evolutionpowertools.com/products/r210sms"
+      },
+      {
+        "id": "S03",
+        "title": "Evolution R255SMS+",
+        "url": "https://shop.evolutionpowertools.com/products/r255sms"
+      },
+      {
+        "id": "S04",
+        "title": "Evolution R355CPS",
+        "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+      },
+      {
+        "id": "S05",
+        "title": "Evolution S355CPS",
+        "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+      },
+      {
+        "id": "S06",
+        "title": "Evolution S355MCS",
+        "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+      },
+      {
+        "id": "S07",
+        "title": "Disco R210TCT-24MS",
+        "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+      },
+      {
+        "id": "S08",
+        "title": "Disco R255TCT-28MS",
+        "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+      },
+      {
+        "id": "S09",
+        "title": "Disco R355TCT-36MS",
+        "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+      },
+      {
+        "id": "S10",
+        "title": "Disco A355TCT-80CS",
+        "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+      },
+      {
+        "id": "S11",
+        "title": "Disco A355TCT-100CSMAX",
+        "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+      },
+      {
+        "id": "S12",
+        "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+        "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+      },
+      {
+        "id": "S13",
+        "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+        "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+      },
+      {
+        "id": "S14",
+        "title": "Manual R355CPS, preparación del corte p. 13",
+        "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+      },
+      {
+        "id": "S15",
+        "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+        "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+      }
+    ]
+  },
+  "perfiles": [
+    {
+      "id": "P01",
+      "altura_mm": "19.05",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P02",
+      "altura_mm": "25.4",
+      "pared_mm": "2.54",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P03",
+      "altura_mm": "25.4",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P04",
+      "altura_mm": "31.75",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P05",
+      "altura_mm": "38.1",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P06",
+      "altura_mm": "50.8",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P07",
+      "altura_mm": "76.2",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P08",
+      "altura_mm": "101.6",
+      "pared_mm": "2.3622",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P09",
+      "altura_mm": "12.7",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P10",
+      "altura_mm": "25.4",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P11",
+      "altura_mm": "25.4",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P12",
+      "altura_mm": "25.4",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    },
+    {
+      "id": "P13",
+      "altura_mm": "12.7",
+      "pared_mm": "2.3622",
+      "accesorios_requeridos": [
+        "v_block"
+      ]
+    },
+    {
+      "id": "P14",
+      "altura_mm": "25.4",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": [
+        "v_block"
+      ]
+    },
+    {
+      "id": "P15",
+      "altura_mm": "50.8",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": [
+        "v_block"
+      ]
+    },
+    {
+      "id": "P16",
+      "altura_mm": "76.2",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": [
+        "v_block"
+      ]
+    }
+  ],
+  "piezas": [
+    {
+      "id": "PZA-001",
+      "pedido_id": "PED-A",
+      "cliente_id": "CLI-A",
+      "perfil_id": "P06",
+      "longitud_mm": 1200,
+      "precio_venta_centavos": 21523
+    },
+    {
+      "id": "PZA-002",
+      "pedido_id": "PED-A",
+      "cliente_id": "CLI-A",
+      "perfil_id": "P06",
+      "longitud_mm": 1800,
+      "precio_venta_centavos": 31684
+    },
+    {
+      "id": "PZA-003",
+      "pedido_id": "PED-B",
+      "cliente_id": "CLI-B",
+      "perfil_id": "P06",
+      "longitud_mm": 1000,
+      "precio_venta_centavos": 18135
+    },
+    {
+      "id": "PZA-004",
+      "pedido_id": "PED-B",
+      "cliente_id": "CLI-B",
+      "perfil_id": "P06",
+      "longitud_mm": 1500,
+      "precio_venta_centavos": 26603
+    }
+  ],
+  "inventario": [
+    {
+      "id": "I-P01-4000-1",
+      "perfil_id": "P01",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P01-4000-2",
+      "perfil_id": "P01",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P02-4000-1",
+      "perfil_id": "P02",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P02-4000-2",
+      "perfil_id": "P02",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P03-4000-1",
+      "perfil_id": "P03",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P03-4000-2",
+      "perfil_id": "P03",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P04-4000-1",
+      "perfil_id": "P04",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P04-4000-2",
+      "perfil_id": "P04",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P05-4000-1",
+      "perfil_id": "P05",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P05-4000-2",
+      "perfil_id": "P05",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P06-4000-1",
+      "perfil_id": "P06",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P06-4000-2",
+      "perfil_id": "P06",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P07-4000-1",
+      "perfil_id": "P07",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P07-4000-2",
+      "perfil_id": "P07",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P08-4000-1",
+      "perfil_id": "P08",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P08-4000-2",
+      "perfil_id": "P08",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P09-4000-1",
+      "perfil_id": "P09",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P09-4000-2",
+      "perfil_id": "P09",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P10-4000-1",
+      "perfil_id": "P10",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P10-4000-2",
+      "perfil_id": "P10",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P11-4000-1",
+      "perfil_id": "P11",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P11-4000-2",
+      "perfil_id": "P11",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P12-4000-1",
+      "perfil_id": "P12",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P12-4000-2",
+      "perfil_id": "P12",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P13-4000-1",
+      "perfil_id": "P13",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P13-4000-2",
+      "perfil_id": "P13",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P14-4000-1",
+      "perfil_id": "P14",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P14-4000-2",
+      "perfil_id": "P14",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P15-4000-1",
+      "perfil_id": "P15",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P15-4000-2",
+      "perfil_id": "P15",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P16-4000-1",
+      "perfil_id": "P16",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I-P16-4000-2",
+      "perfil_id": "P16",
+      "longitud_mm": 4000
+    }
+  ],
+  "ofertas": [
+    {
+      "id": "V-P01-3000",
+      "perfil_id": "P01",
+      "longitud_mm": 3000,
+      "precio_centavos": 12097
+    },
+    {
+      "id": "V-P01-4000",
+      "perfil_id": "P01",
+      "longitud_mm": 4000,
+      "precio_centavos": 15645
+    },
+    {
+      "id": "V-P01-6000",
+      "perfil_id": "P01",
+      "longitud_mm": 6000,
+      "precio_centavos": 22742
+    },
+    {
+      "id": "V-P02-3000",
+      "perfil_id": "P02",
+      "longitud_mm": 3000,
+      "precio_centavos": 13935
+    },
+    {
+      "id": "V-P02-4000",
+      "perfil_id": "P02",
+      "longitud_mm": 4000,
+      "precio_centavos": 18023
+    },
+    {
+      "id": "V-P02-6000",
+      "perfil_id": "P02",
+      "longitud_mm": 6000,
+      "precio_centavos": 26199
+    },
+    {
+      "id": "V-P03-3000",
+      "perfil_id": "P03",
+      "longitud_mm": 3000,
+      "precio_centavos": 16935
+    },
+    {
+      "id": "V-P03-4000",
+      "perfil_id": "P03",
+      "longitud_mm": 4000,
+      "precio_centavos": 21903
+    },
+    {
+      "id": "V-P03-6000",
+      "perfil_id": "P03",
+      "longitud_mm": 6000,
+      "precio_centavos": 31839
+    },
+    {
+      "id": "V-P04-3000",
+      "perfil_id": "P04",
+      "longitud_mm": 3000,
+      "precio_centavos": 21774
+    },
+    {
+      "id": "V-P04-4000",
+      "perfil_id": "P04",
+      "longitud_mm": 4000,
+      "precio_centavos": 28161
+    },
+    {
+      "id": "V-P04-6000",
+      "perfil_id": "P04",
+      "longitud_mm": 6000,
+      "precio_centavos": 40935
+    },
+    {
+      "id": "V-P05-3000",
+      "perfil_id": "P05",
+      "longitud_mm": 3000,
+      "precio_centavos": 26613
+    },
+    {
+      "id": "V-P05-4000",
+      "perfil_id": "P05",
+      "longitud_mm": 4000,
+      "precio_centavos": 34419
+    },
+    {
+      "id": "V-P05-6000",
+      "perfil_id": "P05",
+      "longitud_mm": 6000,
+      "precio_centavos": 50032
+    },
+    {
+      "id": "V-P06-3000",
+      "perfil_id": "P06",
+      "longitud_mm": 3000,
+      "precio_centavos": 36290
+    },
+    {
+      "id": "V-P06-4000",
+      "perfil_id": "P06",
+      "longitud_mm": 4000,
+      "precio_centavos": 46935
+    },
+    {
+      "id": "V-P06-6000",
+      "perfil_id": "P06",
+      "longitud_mm": 6000,
+      "precio_centavos": 68226
+    },
+    {
+      "id": "V-P07-3000",
+      "perfil_id": "P07",
+      "longitud_mm": 3000,
+      "precio_centavos": 55645
+    },
+    {
+      "id": "V-P07-4000",
+      "perfil_id": "P07",
+      "longitud_mm": 4000,
+      "precio_centavos": 71968
+    },
+    {
+      "id": "V-P07-6000",
+      "perfil_id": "P07",
+      "longitud_mm": 6000,
+      "precio_centavos": 104613
+    },
+    {
+      "id": "V-P08-3000",
+      "perfil_id": "P08",
+      "longitud_mm": 3000,
+      "precio_centavos": 56261
+    },
+    {
+      "id": "V-P08-4000",
+      "perfil_id": "P08",
+      "longitud_mm": 4000,
+      "precio_centavos": 72764
+    },
+    {
+      "id": "V-P08-6000",
+      "perfil_id": "P08",
+      "longitud_mm": 6000,
+      "precio_centavos": 105770
+    },
+    {
+      "id": "V-P09-3000",
+      "perfil_id": "P09",
+      "longitud_mm": 3000,
+      "precio_centavos": 12097
+    },
+    {
+      "id": "V-P09-4000",
+      "perfil_id": "P09",
+      "longitud_mm": 4000,
+      "precio_centavos": 15645
+    },
+    {
+      "id": "V-P09-6000",
+      "perfil_id": "P09",
+      "longitud_mm": 6000,
+      "precio_centavos": 22742
+    },
+    {
+      "id": "V-P10-3000",
+      "perfil_id": "P10",
+      "longitud_mm": 3000,
+      "precio_centavos": 26613
+    },
+    {
+      "id": "V-P10-4000",
+      "perfil_id": "P10",
+      "longitud_mm": 4000,
+      "precio_centavos": 34419
+    },
+    {
+      "id": "V-P10-6000",
+      "perfil_id": "P10",
+      "longitud_mm": 6000,
+      "precio_centavos": 50032
+    },
+    {
+      "id": "V-P11-3000",
+      "perfil_id": "P11",
+      "longitud_mm": 3000,
+      "precio_centavos": 36290
+    },
+    {
+      "id": "V-P11-4000",
+      "perfil_id": "P11",
+      "longitud_mm": 4000,
+      "precio_centavos": 46935
+    },
+    {
+      "id": "V-P11-6000",
+      "perfil_id": "P11",
+      "longitud_mm": 6000,
+      "precio_centavos": 68226
+    },
+    {
+      "id": "V-P12-3000",
+      "perfil_id": "P12",
+      "longitud_mm": 3000,
+      "precio_centavos": 45968
+    },
+    {
+      "id": "V-P12-4000",
+      "perfil_id": "P12",
+      "longitud_mm": 4000,
+      "precio_centavos": 59451
+    },
+    {
+      "id": "V-P12-6000",
+      "perfil_id": "P12",
+      "longitud_mm": 6000,
+      "precio_centavos": 86419
+    },
+    {
+      "id": "V-P13-3000",
+      "perfil_id": "P13",
+      "longitud_mm": 3000,
+      "precio_centavos": 4603
+    },
+    {
+      "id": "V-P13-4000",
+      "perfil_id": "P13",
+      "longitud_mm": 4000,
+      "precio_centavos": 5953
+    },
+    {
+      "id": "V-P13-6000",
+      "perfil_id": "P13",
+      "longitud_mm": 6000,
+      "precio_centavos": 8654
+    },
+    {
+      "id": "V-P14-3000",
+      "perfil_id": "P14",
+      "longitud_mm": 3000,
+      "precio_centavos": 13301
+    },
+    {
+      "id": "V-P14-4000",
+      "perfil_id": "P14",
+      "longitud_mm": 4000,
+      "precio_centavos": 17203
+    },
+    {
+      "id": "V-P14-6000",
+      "perfil_id": "P14",
+      "longitud_mm": 6000,
+      "precio_centavos": 25006
+    },
+    {
+      "id": "V-P15-3000",
+      "perfil_id": "P15",
+      "longitud_mm": 3000,
+      "precio_centavos": 28502
+    },
+    {
+      "id": "V-P15-4000",
+      "perfil_id": "P15",
+      "longitud_mm": 4000,
+      "precio_centavos": 36863
+    },
+    {
+      "id": "V-P15-6000",
+      "perfil_id": "P15",
+      "longitud_mm": 6000,
+      "precio_centavos": 53584
+    },
+    {
+      "id": "V-P16-3000",
+      "perfil_id": "P16",
+      "longitud_mm": 3000,
+      "precio_centavos": 43704
+    },
+    {
+      "id": "V-P16-4000",
+      "perfil_id": "P16",
+      "longitud_mm": 4000,
+      "precio_centavos": 56523
+    },
+    {
+      "id": "V-P16-6000",
+      "perfil_id": "P16",
+      "longitud_mm": 6000,
+      "precio_centavos": 82163
+    }
+  ],
+  "maquinas": [
+    {
+      "id": "M01",
+      "disco_inicial_id": "H01"
+    },
+    {
+      "id": "M02",
+      "disco_inicial_id": "H02"
+    },
+    {
+      "id": "M03",
+      "disco_inicial_id": "H03"
+    },
+    {
+      "id": "M04",
+      "disco_inicial_id": "H03"
+    },
+    {
+      "id": "M05",
+      "disco_inicial_id": "H03"
+    }
+  ],
+  "configuraciones": [
+    {
+      "id": "C01",
+      "maquina_id": "M01",
+      "disco_id": "H01",
+      "perfiles_compatibles": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "kerf_mm": "1.7",
+      "avance_mm_min": 180,
+      "entrada_minima_mm": 145,
+      "pieza_minima_mm": 0,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C02",
+      "maquina_id": "M02",
+      "disco_id": "H02",
+      "perfiles_compatibles": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "kerf_mm": "2",
+      "avance_mm_min": 240,
+      "entrada_minima_mm": 140,
+      "pieza_minima_mm": 0,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C03",
+      "maquina_id": "M03",
+      "disco_id": "H03",
+      "perfiles_compatibles": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "kerf_mm": "2.2",
+      "avance_mm_min": 300,
+      "entrada_minima_mm": 0,
+      "pieza_minima_mm": 8,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C04",
+      "maquina_id": "M03",
+      "disco_id": "H04",
+      "perfiles_compatibles": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "kerf_mm": "2.4",
+      "avance_mm_min": 360,
+      "entrada_minima_mm": 0,
+      "pieza_minima_mm": 8,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C05",
+      "maquina_id": "M03",
+      "disco_id": "H05",
+      "perfiles_compatibles": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "kerf_mm": "2.4",
+      "avance_mm_min": 360,
+      "entrada_minima_mm": 0,
+      "pieza_minima_mm": 8,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C06",
+      "maquina_id": "M04",
+      "disco_id": "H03",
+      "perfiles_compatibles": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "kerf_mm": "2.2",
+      "avance_mm_min": 300,
+      "entrada_minima_mm": 0,
+      "pieza_minima_mm": 8,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C07",
+      "maquina_id": "M04",
+      "disco_id": "H04",
+      "perfiles_compatibles": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "kerf_mm": "2.4",
+      "avance_mm_min": 360,
+      "entrada_minima_mm": 0,
+      "pieza_minima_mm": 8,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C08",
+      "maquina_id": "M04",
+      "disco_id": "H05",
+      "perfiles_compatibles": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "kerf_mm": "2.4",
+      "avance_mm_min": 360,
+      "entrada_minima_mm": 0,
+      "pieza_minima_mm": 8,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C09",
+      "maquina_id": "M05",
+      "disco_id": "H03",
+      "perfiles_compatibles": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "kerf_mm": "2.2",
+      "avance_mm_min": 300,
+      "entrada_minima_mm": 0,
+      "pieza_minima_mm": 8,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C10",
+      "maquina_id": "M05",
+      "disco_id": "H04",
+      "perfiles_compatibles": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "kerf_mm": "2.4",
+      "avance_mm_min": 360,
+      "entrada_minima_mm": 0,
+      "pieza_minima_mm": 8,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C11",
+      "maquina_id": "M05",
+      "disco_id": "H05",
+      "perfiles_compatibles": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "kerf_mm": "2.4",
+      "avance_mm_min": 360,
+      "entrada_minima_mm": 0,
+      "pieza_minima_mm": 8,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    }
+  ],
+  "accesorios": [
+    "apoyo_largo",
+    "v_block"
+  ],
+  "claves": [
+    [
+      0.6,
+      0.65,
+      0.4,
+      0.8
+    ],
+    [
+      0.1,
+      0.7,
+      0.1,
+      0.2
+    ],
+    [
+      0.35,
+      0.2,
+      0.9,
+      0.8
+    ],
+    [
+      0.85,
+      0.2,
+      0.3,
+      0.2
+    ]
+  ]
+}

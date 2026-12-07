@@ -1,4 +1,5 @@
 """Comprobación estructural y reproducción de la traza de un plan recibido."""
+
 from .dominio import BarraInventario, Escenario, Plan
 from .reglas import configuraciones_factibles, validar_escenario
 from .simulacion import EstadoBarra, atender, estaciones_iniciales
@@ -11,7 +12,9 @@ def verificar_plan(escenario: Escenario, plan: Plan) -> None:
     las reglas del simulador de forma independiente de esta reproducción.
     """
     validar_escenario(escenario)
-    if any(not isinstance(getattr(plan, campo), tuple) for campo in ("barras", "atenciones", "eventos")):
+    if any(
+        not isinstance(getattr(plan, campo), tuple) for campo in ("barras", "atenciones", "eventos")
+    ):
         raise ValueError("El plan debe conservar sus colecciones inmutables.")
     piezas = {p.id: p for p in escenario.piezas}
     ids = [a.pieza_id for a in plan.atenciones]
@@ -49,7 +52,9 @@ def verificar_plan(escenario: Escenario, plan: Plan) -> None:
             raise ValueError("El perfil de la pieza no coincide con la fuente.")
         configuracion = None
         if a.configuracion_id is not None:
-            candidatas = configuraciones_factibles(escenario, pieza, barra.fuente.perfil_id, barra.restante_cmm)
+            candidatas = configuraciones_factibles(
+                escenario, pieza, barra.fuente.perfil_id, barra.restante_cmm
+            )
             configuracion = next((c for c in candidatas if c.id == a.configuracion_id), None)
             if configuracion is None:
                 raise ValueError("Configuración de atención no factible.")

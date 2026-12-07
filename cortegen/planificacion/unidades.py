@@ -1,5 +1,6 @@
 """Conversiones explícitas: longitud en centésimas de mm y tiempo en ms."""
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 
 def decimal_finito(valor, nombre: str) -> Decimal:

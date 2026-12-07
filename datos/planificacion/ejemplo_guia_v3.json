@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "descripcion": "Escenario didáctico explícito; precios y existencias propios de este ejemplo, no los 48 precios del escenario base",
+  "procedencia": {
+    "documento": "CorteGen_Datos_Referencia_AG_v3.json, 2026-12-06 (solo contrato del taller; no reglas evolutivas escalares antiguas)",
+    "perfiles_y_configuraciones": "Snapshot documental del proyecto; matriz de compatibilidad aprobada, no inferida del costo ni de la aptitud.",
+    "precios_y_tiempos": "Supuestos académicos intercambiables.",
+    "fuentes": [
+      {
+        "id": "S01",
+        "title": "Cuprum: American Standard Line, tubos",
+        "url": "https://cuprum.com/industrial/productos/asl"
+      },
+      {
+        "id": "S02",
+        "title": "Evolution R210SMS+",
+        "url": "https://shop.evolutionpowertools.com/products/r210sms"
+      },
+      {
+        "id": "S03",
+        "title": "Evolution R255SMS+",
+        "url": "https://shop.evolutionpowertools.com/products/r255sms"
+      },
+      {
+        "id": "S04",
+        "title": "Evolution R355CPS",
+        "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+      },
+      {
+        "id": "S05",
+        "title": "Evolution S355CPS",
+        "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+      },
+      {
+        "id": "S06",
+        "title": "Evolution S355MCS",
+        "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+      },
+      {
+        "id": "S07",
+        "title": "Disco R210TCT-24MS",
+        "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+      },
+      {
+        "id": "S08",
+        "title": "Disco R255TCT-28MS",
+        "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+      },
+      {
+        "id": "S09",
+        "title": "Disco R355TCT-36MS",
+        "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+      },
+      {
+        "id": "S10",
+        "title": "Disco A355TCT-80CS",
+        "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+      },
+      {
+        "id": "S11",
+        "title": "Disco A355TCT-100CSMAX",
+        "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+      },
+      {
+        "id": "S12",
+        "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+        "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+      },
+      {
+        "id": "S13",
+        "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+        "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+      },
+      {
+        "id": "S14",
+        "title": "Manual R355CPS, preparación del corte p. 13",
+        "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+      },
+      {
+        "id": "S15",
+        "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+        "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+      }
+    ]
+  },
+  "perfiles": [
+    {
+      "id": "P06",
+      "altura_mm": "50.8",
+      "pared_mm": "3.175",
+      "accesorios_requeridos": []
+    }
+  ],
+  "piezas": [
+    {
+      "id": "P1",
+      "pedido_id": "A",
+      "cliente_id": "CLI-A",
+      "perfil_id": "P06",
+      "longitud_mm": 1200
+    },
+    {
+      "id": "P2",
+      "pedido_id": "A",
+      "cliente_id": "CLI-A",
+      "perfil_id": "P06",
+      "longitud_mm": 1800
+    },
+    {
+      "id": "P3",
+      "pedido_id": "B",
+      "cliente_id": "CLI-B",
+      "perfil_id": "P06",
+      "longitud_mm": 1000
+    },
+    {
+      "id": "P4",
+      "pedido_id": "B",
+      "cliente_id": "CLI-B",
+      "perfil_id": "P06",
+      "longitud_mm": 1500
+    }
+  ],
+  "inventario": [
+    {
+      "id": "I1",
+      "perfil_id": "P06",
+      "longitud_mm": 4000
+    },
+    {
+      "id": "I2",
+      "perfil_id": "P06",
+      "longitud_mm": 3000
+    }
+  ],
+  "ofertas": [
+    {
+      "id": "V1",
+      "perfil_id": "P06",
+      "longitud_mm": 3500,
+      "precio_centavos": 35000
+    },
+    {
+      "id": "V2",
+      "perfil_id": "P06",
+      "longitud_mm": 6000,
+      "precio_centavos": 54000
+    }
+  ],
+  "maquinas": [
+    {
+      "id": "M01",
+      "disco_inicial_id": "H01"
+    },
+    {
+      "id": "M02",
+      "disco_inicial_id": "H02"
+    }
+  ],
+  "configuraciones": [
+    {
+      "id": "C01",
+      "maquina_id": "M01",
+      "disco_id": "H01",
+      "perfiles_compatibles": [
+        "P06"
+      ],
+      "kerf_mm": "1.7",
+      "avance_mm_min": 180,
+      "entrada_minima_mm": 145,
+      "pieza_minima_mm": 0,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    },
+    {
+      "id": "C02",
+      "maquina_id": "M02",
+      "disco_id": "H02",
+      "perfiles_compatibles": [
+        "P06"
+      ],
+      "kerf_mm": "2",
+      "avance_mm_min": 240,
+      "entrada_minima_mm": 140,
+      "pieza_minima_mm": 0,
+      "accesorios_requeridos": [
+        "apoyo_largo"
+      ]
+    }
+  ],
+  "accesorios": [
+    "apoyo_largo",
+    "v_block"
+  ],
+  "claves": [
+    [
+      0.6,
+      0.65,
+      0.4,
+      0.8
+    ],
+    [
+      0.1,
+      0.7,
+      0.1,
+      0.2
+    ],
+    [
+      0.35,
+      0.2,
+      0.9,
+      0.8
+    ],
+    [
+      0.85,
+      0.2,
+      0.3,
+      0.2
+    ]
+  ],
+  "esperado": {
+    "C_centavos": 35000,
+    "T_ms": 257266,
+    "F": 2,
+    "J": "0.228010721924"
+  }
+}
