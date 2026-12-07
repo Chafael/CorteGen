@@ -1,3 +1,7 @@
+> Documento histórico del modelo anterior. Para la implementación vigente,
+> consulta [PLANIFICACION.md](PLANIFICACION.md) y [AG_INTERFAZ.md](AG_INTERFAZ.md).
+> Las cifras y decisiones siguientes no describen la app actual.
+
 # Modelo de CorteGen
 
 Ecuaciones, rangos de valores y estructuras de datos. La sección «Acerca del proyecto» de la interfaz muestra la versión corta.

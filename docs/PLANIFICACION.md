@@ -1,14 +1,12 @@
 # Modelo rectificado: constructor y evaluador
 
-Este primer incremento implementa el modelo de cortes que se acordó antes de
-adaptar NSGA-II. Se puede ejecutar y verificar sin Streamlit, sin generar una
+Este núcleo implementa el modelo de cortes acordado y alimenta el motor NSGA-II. Se puede ejecutar y verificar sin Streamlit, sin generar una
 población y sin depender del motor anterior.
 
-**Estado:** el constructor y el evaluador nuevos están disponibles en
-`cortegen.planificacion`. `app.py` y el motor de `cortegen.nsga2` todavía utilizan
-el modelo anterior. No se debe presentar una ejecución de esa interfaz como una
-ejecución del modelo nuevo. El siguiente bloque conectará el motor, eliminará su
-prioridad por A y conservará planes completos para recomendar mediante J.
+**Estado:** integrado con NSGA-II y la interfaz actual `app.py`. La búsqueda
+utiliza rango y distancia; J recomienda después sobre planes completos
+archivados. La interfaz previa se conserva en `app_anterior.py`, con pruebas de
+regresión separadas. Consulta [AG e interfaz](AG_INTERFAZ.md) para el flujo actual.
 
 ## Ejecutar los ejemplos
 
@@ -171,10 +169,9 @@ como stock comercial o tipo de remanente inicial. Cada elemento de `piezas` es
 una pieza física; la expansión de cantidad de una línea pertenece al adaptador
 de pedidos, que se conectará al migrar la aplicación.
 
-Este incremento **no** migra la interfaz, no modifica NSGA-II y no demuestra
-rendimiento evolutivo. Para el siguiente bloque quedan la conexión del motor,
-archivo de planes completos, regla de alternativas y presentación del lote.
-No se actualizan resultados experimentales anteriores con cifras de otro modelo.
+La interfaz actual y el motor nuevo usan este contrato. Los ejemplos resueltos
+comprueban el constructor; no demuestran rendimiento evolutivo. Las cifras del
+protocolo anterior no se reutilizan para atribuir ventajas al nuevo modelo.
 
 ## Verificación
 

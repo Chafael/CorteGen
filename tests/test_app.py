@@ -1,4 +1,4 @@
-"""La interfaz recorre el flujo del taller sin errores (se omite si falta streamlit)."""
+"""Regresión de la interfaz anterior conservada durante la migración. La interfaz recorre el flujo del taller sin errores (se omite si falta streamlit)."""
 from pathlib import Path
 
 import pytest
@@ -6,7 +6,7 @@ import pytest
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-APP = str(Path(__file__).resolve().parent.parent / "app.py")
+APP = str(Path(__file__).resolve().parent.parent / "app_anterior.py")
 
 
 def _presionar(app, etiqueta):

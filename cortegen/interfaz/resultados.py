@@ -1,0 +1,177 @@
+"""Resultados, cotización y descargas de una ejecución ya realizada."""
+
+from dataclasses import asdict
+
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+import streamlit.components.v1 as componentes
+
+from cortegen.planificacion.recomendacion import seleccionar_alternativas
+from cortegen.planificacion.salidas import (
+    cotizacion,
+    csv_filas,
+    exportar_excel,
+    exportar_json,
+    hoja_corte,
+    tabla_barras,
+    tabla_eventos,
+)
+
+from .graficas import figura_plan, html_plan_3d
+
+
+def mostrar_resultados(resultado, pesos, tarifa_centavos_h):
+    escenario = resultado.escenario
+    alternativas = seleccionar_alternativas(resultado, pesos)
+    st.header("Resultados de la última ejecución")
+    st.caption(
+        f"{len(escenario.piezas)} piezas · {len({p.pedido_id for p in escenario.piezas})} pedidos · "
+        f"{resultado.evaluaciones:,} evaluaciones · {resultado.tiempo_computo_s:.2f} s de cómputo"
+    )
+    if len(alternativas) < 3:
+        st.info(
+            f"Se encontraron {len(alternativas)} planes físicos distintos en el archivo no dominado; se muestran los disponibles."
+        )
+    st.dataframe(
+        pd.DataFrame(
+            [
+                dict(
+                    opcion=a.etiqueta,
+                    individuo=a.individuo.id,
+                    compra_MXN=a.individuo.evaluacion.costo_centavos / 100,
+                    tiempo_s=a.individuo.evaluacion.tiempo_ms / 1000,
+                    fragmentacion=a.individuo.evaluacion.fragmentacion,
+                    J=float(a.j),
+                )
+                for a in alternativas
+            ]
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+    etiqueta = st.selectbox(
+        "Plan a revisar", [a.etiqueta for a in alternativas], key="plan_seleccionado"
+    )
+    alternativa = next(a for a in alternativas if a.etiqueta == etiqueta)
+    ind = alternativa.individuo
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Compra adicional", f"${ind.evaluacion.costo_centavos / 100:,.2f}")
+    c2.metric("Tiempo operativo", f"{ind.evaluacion.tiempo_ms / 1000:,.3f} s")
+    c3.metric("Fragmentación", ind.evaluacion.fragmentacion)
+    c4.metric("Puntuación J", f"{alternativa.j:.12f}")
+    if alternativa.objetivos_equivalentes:
+        st.caption(
+            "Esta alternativa tiene decisiones físicas distintas y empata en C/T/F con otra mostrada."
+        )
+    plan = ind.plan
+    cortes, tiempos, economia, evolucion = st.tabs(
+        ["Plan de corte", "Operaciones y tiempos", "Cotización", "Evolución"]
+    )
+    with cortes:
+        st.plotly_chart(figura_plan(escenario, plan), width="stretch", key="diagrama_plan")
+        st.caption("Colores por pedido. Rojo: pérdida por corte. Gris: remanente final.")
+        st.dataframe(pd.DataFrame(hoja_corte(escenario, plan)), hide_index=True, width="stretch")
+        st.subheader("Barras y remanentes finales")
+        st.dataframe(pd.DataFrame(tabla_barras(escenario, plan)), hide_index=True, width="stretch")
+        if st.checkbox("Mostrar vista 3D", key="vista_3d"):
+            st.caption(
+                "La animación agrupa piezas por barra; la hoja de corte indica el orden real de trabajo. La animación no representa las duraciones de los eventos."
+            )
+            componentes.html(html_plan_3d(escenario, plan, etiqueta), height=640, scrolling=False)
+    with tiempos:
+        eventos = tabla_eventos(escenario, plan)
+        st.dataframe(pd.DataFrame(eventos), hide_index=True, width="stretch")
+        totales = pd.DataFrame(eventos).groupby("evento", sort=False)["duracion_s"].sum()
+        fig = go.Figure(
+            go.Bar(x=totales.values, y=totales.index, orientation="h", marker_color="#007E83")
+        )
+        fig.update_layout(xaxis_title="Segundos", height=330, template="plotly_white")
+        st.plotly_chart(fig, width="stretch", key="tiempo_eventos")
+        st.caption(
+            "Un operario, operaciones secuenciales. Las duraciones son supuestos del escenario; el tiempo de cómputo no se suma aquí."
+        )
+    with economia:
+        cuenta = cotizacion(escenario, plan, tarifa_centavos_h)
+        filas = []
+        for fila in cuenta["pedidos"]:
+            filas.append(
+                {
+                    k.replace("_centavos", "_MXN"): v / 100 if k.endswith("_centavos") else v
+                    for k, v in fila.items()
+                }
+            )
+        st.dataframe(pd.DataFrame(filas), hide_index=True, width="stretch")
+        st.metric("Resultado económico simplificado", f"${cuenta['resultado_centavos'] / 100:,.2f}")
+        st.caption(
+            "Ingreso fijo menos compras y cargo operativo. El inventario tiene valor previo que no se contabiliza aquí; no es utilidad contable completa. El reparto por pedido conserva los centavos del lote."
+        )
+    with evolucion:
+        historial = pd.DataFrame(resultado.historial)
+        for objetivo, escala, unidad in [("C", 100, "MXN"), ("T", 1000, "s"), ("F", 1, "puntos")]:
+            fig = go.Figure()
+            fig.add_scatter(
+                x=historial.generacion,
+                y=historial[f"{objetivo}_min"] / escala,
+                name="Mínimo de población",
+            )
+            fig.add_scatter(
+                x=historial.generacion,
+                y=historial[f"{objetivo}_promedio"] / escala,
+                name="Promedio de población",
+            )
+            fig.update_layout(
+                title=f"{objetivo} ({unidad})",
+                xaxis_title="Generación",
+                height=260,
+                template="plotly_white",
+            )
+            st.plotly_chart(fig, width="stretch", key=f"evolucion_{objetivo}")
+        st.caption(
+            "Los mínimos de C/T/F pueden pertenecer a individuos diferentes; no son un único plan."
+        )
+        st.line_chart(
+            historial.set_index("generacion")[
+                ["planes_archivados", "vectores_archivados", "firmas_poblacion"]
+            ]
+        )
+        st.line_chart(historial.set_index("generacion")[["J_archivo"]])
+        st.caption(
+            f"J archivado se registró con pesos {tuple(str(p) for p in resultado.pesos_historial)}. Es un indicador de recomendación, no el criterio de selección."
+        )
+        if tuple(pesos) != resultado.pesos_historial:
+            st.info(
+                "La recomendación se recalculó con los pesos actuales. La búsqueda y su historial no se han vuelto a ejecutar."
+            )
+        with st.expander("Parámetros y referencias de la ejecución"):
+            st.json(
+                dict(
+                    config=asdict(resultado.config),
+                    referencias=asdict(resultado.referencias),
+                    evaluaciones=resultado.evaluaciones,
+                    genes_mutados=resultado.genes_mutados,
+                    p_mutacion=resultado.p_mutacion_usada,
+                    planes_archivados=len(resultado.archivo),
+                    motivo_parada=resultado.motivo_parada,
+                )
+            )
+    st.subheader("Descargar resultados")
+    d1, d2, d3 = st.columns(3)
+    d1.download_button(
+        "Ejecución completa (JSON)",
+        exportar_json(resultado, pesos),
+        "cortegen_ejecucion.json",
+        "application/json",
+    )
+    d2.download_button(
+        "Hoja de corte (CSV)",
+        csv_filas(hoja_corte(escenario, plan)),
+        "cortegen_cortes.csv",
+        "text/csv",
+    )
+    d3.download_button(
+        "Reporte de alternativas (Excel)",
+        exportar_excel(resultado, pesos, tarifa_centavos_h),
+        "cortegen_resultados.xlsx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    )

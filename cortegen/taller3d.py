@@ -7,15 +7,13 @@ l + k <= r. Al final se ven todas las barras ya cortadas, una por fila.
 """
 from __future__ import annotations
 
-import json
-from pathlib import Path
 
 from .graficas import colores_por_cliente
+from .plantilla_3d import html_taller3d as html_taller3d
 from .modelo import Problema
 from .plan import Plan
 from .taller import linea_de_tiempo
 
-PLANTILLA = Path(__file__).resolve().parent / "web" / "taller3d.html"
 
 
 def datos_3d(problema: Problema, plan: Plan, titulo: str) -> dict:
@@ -36,8 +34,3 @@ def datos_3d(problema: Problema, plan: Plan, titulo: str) -> dict:
         "medidas": [{"medida": m, "color": colores[f"{m} mm"]} for m in medidas],
         "barras": barras,
     }
-
-
-def html_taller3d(datos: dict) -> str:
-    plantilla = PLANTILLA.read_text(encoding="utf-8")
-    return plantilla.replace("__DATOS__", json.dumps(datos, ensure_ascii=False))

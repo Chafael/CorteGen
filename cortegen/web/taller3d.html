@@ -294,8 +294,8 @@ async function iniciar(THREE, OrbitControls, RoomEnvironment) {
     for (let b = 0; b < BARRAS.length && sigue(); b++) {
       const datos = BARRAS[b];
       filaBase(b);
-      estado(`<b>Barra ${b + 1} de ${BARRAS.length}</b> · ${datos.inventario ? "retazo del almacén" : "barra nueva"} ${datos.fuente} · `
-        + `${datos.perfil}, ${datos.aleacion}, ${mm(datos.longitud)}`);
+      estado(`<b>Barra ${b + 1} de ${BARRAS.length}</b> · ${datos.inventario ? (DATOS.modelo_rectificado ? "barra del inventario" : "retazo del almacén") : "barra nueva"} ${datos.fuente} · `
+        + `${datos.perfil}${datos.aleacion ? ", " + datos.aleacion : ""}, ${mm(datos.longitud)}`);
       if (b > 0) moverCamara(vistaTrabajo(b), 1200);
       // La barra entra a la mesa desde la izquierda
       rehacerMesa(b, 0);
@@ -333,7 +333,7 @@ async function iniciar(THREE, OrbitControls, RoomEnvironment) {
         const pieza = tramo(datos.perfil, pz.longitud, datos.inventario ? RETAZO : ALUMINIO);
         pieza.position.set(X0 + pz.inicio * ESCALA, 0, 0);
         grupo.add(pieza);
-        rehacerMesa(b, pz.inicio + pz.longitud + (pz.corte ? K : 0));
+        rehacerMesa(b, pz.inicio + pz.longitud + (pz.corte ? (pz.perdida ?? K) : 0));
         if (pz.corte) { await animar(550, u => { sierra.position.y = BAJO + (ALTO - BAJO) * suave(u); }); girando = false; }
         if (!sigue()) return;
         // 4. toma el color de su medida y viaja a la fila de esa barra
@@ -350,7 +350,7 @@ async function iniciar(THREE, OrbitControls, RoomEnvironment) {
       if (datos.sobrante > 0 && enMesa) {
         const resto = enMesa; enMesa = null;
         resto.material.color.set(SOBRANTE);
-        estado(`<b>Barra ${b + 1} de ${BARRAS.length}</b> · sobran ${mm(datos.sobrante)}: se le entregan al cliente`);
+        estado(`<b>Barra ${b + 1} de ${BARRAS.length}</b> · sobran ${mm(datos.sobrante)}${DATOS.modelo_rectificado ? ": remanente del taller" : ": se le entregan al cliente"}`);
         const xs = X0 + datos.inicio_sobrante * ESCALA + datos.piezas.length * SEPARA;
         await moverA(resto, new THREE.Vector3(xs, filaY(b), ESTANTE_Z), 1000, 0.8);
         etiqueta(`sobra ${datos.sobrante}`, "pieza", new THREE.Vector3(xs + datos.sobrante * ESCALA / 2, filaY(b) + GROSOR + 0.05, ESTANTE_Z));

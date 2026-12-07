@@ -1,3 +1,7 @@
+> Documento histórico del modelo anterior. Para la implementación vigente,
+> consulta [PLANIFICACION.md](PLANIFICACION.md) y [AG_INTERFAZ.md](AG_INTERFAZ.md).
+> Las cifras y decisiones siguientes no describen la app actual.
+
 # Preguntas para la defensa
 
 Preguntas que puede hacer el profesor y la respuesta que daríamos, con el lugar del programa donde se puede demostrar. Las cifras salen de `resultados/protocolo_resumen.json` (10 semillas, población 50, 200 generaciones) y de las pruebas en `tests/`.
