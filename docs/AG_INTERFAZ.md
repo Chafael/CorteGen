@@ -68,6 +68,34 @@ de la ejecución original; la pantalla advierte si la recomendación actual usa
 otros. El mejor J de la población no está protegido. El mejor J del archivo no
 empeora con pesos no negativos fijos y el archivo sin recortes artificiales.
 
+## Navegación por pestañas
+
+La app mantiene cinco pestañas principales: Base de conocimiento (consulta y
+selección/importación del escenario), Inventario (existencias editables), Pedidos
+(captura/generación del lote), Configuración y ejecución (recursos activos,
+tiempos, AG, recomendación y ejecución) y Resultados (ejecución vigente).
+Los widgets tienen claves estables y permanecen montados en las pestañas:
+consultar otra vista no descarta las ediciones ni vuelve a lanzar el algoritmo.
+
+Base de conocimiento separa perfiles, catálogo comercial, herramientas/máquinas,
+matriz de compatibilidad y tiempos de referencia en subpestañas de consulta.
+La matriz del escenario no se altera al habilitar herramientas para una búsqueda.
+Los ajustes de tiempos pertenecen a Configuración y ejecución.
+
+El editor de inventario acepta ID/prefijo, perfil, longitud y cantidad. Una fila
+con cantidad 1 conserva su ID; cantidades mayores se expanden en unidades físicas
+con sufijos U0001, U0002… Se rechazan cantidades fraccionarias, longitudes no
+representables, perfiles desconocidos y colisiones de IDs, incluso con ofertas.
+Un inventario vacío es válido: las ofertas mantienen su disponibilidad ilimitada.
+Las ediciones se incluyen en el escenario exportado y la firma de la ejecución.
+Optimizar nunca descuenta existencias reales ni agrega remanentes iniciales.
+
+Resultados separa Resumen y alternativas, Plan de corte, Visualización 3D,
+Operaciones y tiempos, Cotización y Evolución del AG. El selector de alternativa
+es común a las seis vistas. La vista 3D se activa dentro de su propia subpestaña,
+sin quedar debajo de las tablas. Los indicadores y la comparación se concentran
+en Resumen y alternativas; las descargas siguen disponibles para el plan elegido.
+
 ## Pedidos y recursos en la interfaz
 
 El editor captura pedido, cliente, perfil, longitud, cantidad y precio de
@@ -82,7 +110,7 @@ a agregar como recursos completos. La selección de herramientas permite
 deshabilitar configuraciones, respetando la instalación inicial de cada máquina.
 Las compatibilidades y mínimos permanecen como datos del escenario.
 
-Los cambios de pedidos, herramientas o tiempos invalidan la visualización del
+Los cambios de pedidos, inventario, herramientas o tiempos invalidan la visualización del
 resultado previo; es necesario optimizar de nuevo. Cambiar pesos o tarifa no
 altera los planes y permite recalcular la recomendación o el informe económico.
 Modificar población/generaciones/semilla prepara la siguiente ejecución; los

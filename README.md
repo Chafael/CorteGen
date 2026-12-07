@@ -15,20 +15,30 @@ python -m streamlit run app.py
 
 Abre http://localhost:8501 si el navegador no se abre automáticamente.
 
-1. Elige el catálogo base o uno de los escenarios didácticos. También puedes
-   importar un JSON de escenario o recuperar pedidos/recursos de una ejecución.
-2. Edita las líneas del lote: pedido, cliente, perfil, longitud, cantidad y precio
-   unitario fijo. Puedes generar varios pedidos juntos con una semilla separada.
-3. Consulta inventario, ofertas, compatibilidad y tiempos; habilita las
-   configuraciones disponibles para la ejecución.
-4. Ajusta población, generaciones y semilla si quieres hacer una prueba corta.
-   La configuración base usa 100 individuos y 200 generaciones.
-5. Presiona **Optimizar lote**. El algoritmo construye y evalúa planes completos.
-6. Revisa el recomendado y hasta dos alternativas distintas: hoja de corte,
-   compras, remanentes, secuencia de eventos, cotización y evolución.
-7. Descarga la ejecución completa en JSON, una hoja de corte CSV o el reporte
-   de alternativas Excel. Cambiar los pesos recalcula la recomendación sin
-   volver a ejecutar la búsqueda.
+La navegación se divide en cinco pestañas:
+
+| Pestaña | Uso |
+| --- | --- |
+| **Base de conocimiento** | Consulta perfiles, compras ilimitadas, herramientas, máquinas, compatibilidad y tiempos de referencia. Aquí también se elige o importa el escenario. |
+| **Inventario** | Edita barras completas: ID/prefijo, perfil, longitud y cantidad. Cada unidad conserva una identidad física. |
+| **Pedidos** | Captura las líneas del lote o genera varios pedidos de ejemplo. |
+| **Configuración y ejecución** | Habilita herramientas, ajusta tiempos, parámetros del AG, pesos y tarifa. Revisa el resumen y pulsa **Optimizar lote**. |
+| **Resultados** | Elige una alternativa y consulta sus distintas representaciones y descargas. |
+
+El flujo habitual es **Pedidos → Configuración y ejecución → Resultados**;
+las dos primeras pestañas se pueden consultar en cualquier momento. Cambiar de
+pestaña conserva los datos de la sesión. Elegir otro escenario reemplaza las
+entradas por las de ese escenario.
+
+Resultados tiene seis subpestañas: **Resumen y alternativas**, **Plan de corte**,
+**Visualización 3D**, **Operaciones y tiempos**, **Cotización** y **Evolución del AG**.
+Para abrir el visor: **Resultados → Visualización 3D → Mostrar vista 3D**.
+
+Modificar pedidos, inventario, herramientas o tiempos requiere otra búsqueda;
+se ocultan los resultados anteriores con un aviso de entradas cambiadas.
+Cambiar pesos o tarifa recalcula la recomendación o cotización sin ejecutar
+el AG. Los parámetros iniciales son P=100, G=200, semilla=42; puedes reducirlos
+para probar la interfaz.
 
 La vista 3D descuenta el kerf de cada operación. Agrupa la representación por
 barra y no reproduce los traslados, estaciones ni duraciones reales; el orden

@@ -33,47 +33,57 @@ def mostrar_resultados(resultado, pesos, tarifa_centavos_h):
         st.info(
             f"Se encontraron {len(alternativas)} planes físicos distintos en el archivo no dominado; se muestran los disponibles."
         )
-    st.dataframe(
-        pd.DataFrame(
-            [
-                dict(
-                    opcion=a.etiqueta,
-                    individuo=a.individuo.id,
-                    compra_MXN=a.individuo.evaluacion.costo_centavos / 100,
-                    tiempo_s=a.individuo.evaluacion.tiempo_ms / 1000,
-                    fragmentacion=a.individuo.evaluacion.fragmentacion,
-                    J=float(a.j),
-                )
-                for a in alternativas
-            ]
-        ),
-        hide_index=True,
-        width="stretch",
-    )
     etiqueta = st.selectbox(
         "Plan a revisar", [a.etiqueta for a in alternativas], key="plan_seleccionado"
     )
     alternativa = next(a for a in alternativas if a.etiqueta == etiqueta)
     ind = alternativa.individuo
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Compra adicional", f"${ind.evaluacion.costo_centavos / 100:,.2f}")
-    c2.metric("Tiempo operativo", f"{ind.evaluacion.tiempo_ms / 1000:,.3f} s")
-    c3.metric("Fragmentación", ind.evaluacion.fragmentacion)
-    c4.metric("Puntuación J", f"{alternativa.j:.12f}")
-    if alternativa.objetivos_equivalentes:
-        st.caption(
-            "Esta alternativa tiene decisiones físicas distintas y empata en C/T/F con otra mostrada."
-        )
     plan = ind.plan
-    cortes, tiempos, economia, evolucion = st.tabs(
-        ["Plan de corte", "Operaciones y tiempos", "Cotización", "Evolución"]
+    resumen, cortes, vista_3d, tiempos, economia, evolucion = st.tabs(
+        [
+            "Resumen y alternativas",
+            "Plan de corte",
+            "Visualización 3D",
+            "Operaciones y tiempos",
+            "Cotización",
+            "Evolución del AG",
+        ]
     )
+    with resumen:
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    dict(
+                        opcion=a.etiqueta,
+                        individuo=a.individuo.id,
+                        compra_MXN=a.individuo.evaluacion.costo_centavos / 100,
+                        tiempo_s=a.individuo.evaluacion.tiempo_ms / 1000,
+                        fragmentacion=a.individuo.evaluacion.fragmentacion,
+                        J=float(a.j),
+                    )
+                    for a in alternativas
+                ]
+            ),
+            hide_index=True,
+            width="stretch",
+        )
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Compra adicional", f"${ind.evaluacion.costo_centavos / 100:,.2f}")
+        c2.metric("Tiempo operativo", f"{ind.evaluacion.tiempo_ms / 1000:,.3f} s")
+        c3.metric("Fragmentación", ind.evaluacion.fragmentacion)
+        c4.metric("Puntuación J", f"{alternativa.j:.12f}")
+        if alternativa.objetivos_equivalentes:
+            st.caption(
+                "Esta alternativa tiene decisiones físicas distintas y empata en C/T/F con otra mostrada."
+            )
     with cortes:
         st.plotly_chart(figura_plan(escenario, plan), width="stretch", key="diagrama_plan")
         st.caption("Colores por pedido. Rojo: pérdida por corte. Gris: remanente final.")
         st.dataframe(pd.DataFrame(hoja_corte(escenario, plan)), hide_index=True, width="stretch")
         st.subheader("Barras y remanentes finales")
         st.dataframe(pd.DataFrame(tabla_barras(escenario, plan)), hide_index=True, width="stretch")
+    with vista_3d:
+        st.subheader("Visualización 3D del plan seleccionado")
         if st.checkbox("Mostrar vista 3D", key="vista_3d"):
             st.caption(
                 "La animación agrupa piezas por barra; la hoja de corte indica el orden real de trabajo. La animación no representa las duraciones de los eventos."

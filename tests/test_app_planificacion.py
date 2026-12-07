@@ -80,7 +80,7 @@ def test_cambiar_pedidos_no_muestra_resultados_antiguos_como_nuevos():
     app.run()
     sin_errores(app)
     assert any("cambiaron" in x.value for x in app.warning)
-    assert not app.metric
+    assert not next(t for t in app.tabs if t.label == "Resultados").metric
 
 
 def test_porcentajes_invalidos_no_permiten_buscar():
@@ -88,3 +88,69 @@ def test_porcentajes_invalidos_no_permiten_buscar():
     app.number_input(key="peso_C").set_value(90).run()
     assert app.button(key="optimizar").disabled
     assert any("sumar 100" in x.value for x in app.error)
+
+
+def pestaña(app, nombre):
+    return next(t for t in app.tabs if t.label == nombre)
+
+
+def test_pestanas_separan_consulta_captura_ejecucion_y_resultados():
+    app = iniciar()
+    for nombre in (
+        "Base de conocimiento",
+        "Inventario",
+        "Pedidos",
+        "Configuración y ejecución",
+        "Resultados",
+    ):
+        assert pestaña(app, nombre)
+    assert not pestaña(app, "Base de conocimiento").button
+    assert "poblacion" not in [n.key for n in pestaña(app, "Pedidos").number_input]
+    assert [b.key for b in pestaña(app, "Configuración y ejecución").button] == ["optimizar"]
+    assert [b.key for b in pestaña(app, "Pedidos").button] == ["generar_pedidos"]
+    assert not pestaña(app, "Resultados").selectbox
+    app.button(key="optimizar").click().run()
+    sin_errores(app)
+    assert len(pestaña(app, "Resumen y alternativas").metric) == 4
+    assert pestaña(app, "Visualización 3D").checkbox(key="vista_3d")
+    assert not pestaña(app, "Plan de corte").checkbox
+    assert not pestaña(app, "Configuración y ejecución").metric
+
+
+def test_editar_inventario_invalida_resultado_y_nueva_ejecucion_usa_existencias():
+    app = iniciar()
+    app.button(key="optimizar").click().run()
+    anterior = app.session_state["ejecucion"]
+    key = f"inventario_{app.session_state['revision_fuente']}"
+    app.session_state[key] = {
+        "edited_rows": {0: {"cantidad": 2}},
+        "added_rows": [],
+        "deleted_rows": [],
+    }
+    app.run()
+    sin_errores(app)
+    assert any("cambiaron" in x.value for x in pestaña(app, "Resultados").warning)
+    assert not pestaña(app, "Resultados").metric
+    assert app.session_state["ejecucion"] == anterior
+    app.button(key="optimizar").click().run()
+    sin_errores(app)
+    nuevo = app.session_state["ejecucion"]
+    assert len(nuevo.escenario.inventario) == len(anterior.escenario.inventario) + 1
+    # Una interacción en otra pestaña no pierde la edición ni vuelve a buscar.
+    app.number_input(key="tarifa").set_value(400.0).run()
+    assert app.session_state["ejecucion"] == nuevo
+    assert not pestaña(app, "Resultados").warning
+
+
+def test_inventario_invalido_no_se_usa_como_existencias_validas():
+    app = iniciar()
+    key = f"inventario_{app.session_state['revision_fuente']}"
+    app.session_state[key] = {
+        "edited_rows": {0: {"cantidad": 0}},
+        "added_rows": [],
+        "deleted_rows": [],
+    }
+    app.run()
+    assert not app.exception
+    assert any("entero positivo" in x.value for x in pestaña(app, "Inventario").error)
+    assert app.button(key="optimizar").disabled
