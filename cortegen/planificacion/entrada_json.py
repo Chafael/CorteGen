@@ -24,15 +24,19 @@ def _rechazar_constante(valor):
     raise ValueError(f"JSON contiene un número no finito: {valor}.")
 
 
-def leer_documento(ruta: str | Path) -> dict:
+def documento_desde_json(texto: str | bytes) -> dict:
     datos = json.loads(
-        Path(ruta).read_text(encoding="utf-8"),
+        texto,
         parse_float=Decimal,
         parse_constant=_rechazar_constante,
     )
     if not isinstance(datos, dict):
         raise ValueError("El documento debe ser un objeto JSON.")
     return datos
+
+
+def leer_documento(ruta: str | Path) -> dict:
+    return documento_desde_json(Path(ruta).read_text(encoding="utf-8"))
 
 
 def _campos(datos, obligatorios, opcionales=()):
@@ -119,6 +123,18 @@ def escenario_desde_dict(datos: dict) -> Escenario:
 
 def cargar_escenario(ruta: str | Path) -> Escenario:
     return escenario_desde_dict(leer_documento(ruta))
+
+
+def configuracion_ag_desde_dict(datos: dict):
+    """Los decimales de JSON se convierten solo para las probabilidades del AG."""
+    from .evolucion import ConfigAG
+
+    _campos(datos, (), {f.name for f in fields(ConfigAG)})
+    valores = dict(datos)
+    for campo in ("p_cruce", "p_mutacion"):
+        if isinstance(valores.get(campo), Decimal):
+            valores[campo] = float(valores[campo])
+    return ConfigAG(**valores)
 
 
 def claves_desde_dict(datos: dict, n: int) -> tuple[tuple[float, ...], ...]:
