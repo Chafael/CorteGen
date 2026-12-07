@@ -233,7 +233,7 @@ def test_materiales_y_fuentes_estan_en_consulta_y_en_resultados():
 
 def test_la_app_abre_con_siete_materiales_y_optimiza_el_escenario_variado():
     app = AppTest.from_file(APP, default_timeout=120).run()
-    assert app.selectbox(key="escenario").value == "Catálogo variado"
+    app.selectbox(key="escenario").select("Catálogo variado").run()
     materiales = pestaña(app, "Materiales").dataframe[0].value
     assert len(materiales) == 7
     assert len({f["material"] for f in app.session_state["lineas"]}) == 7
@@ -244,3 +244,19 @@ def test_la_app_abre_con_siete_materiales_y_optimiza_el_escenario_variado():
     sin_errores(app)
     r = app.session_state["ejecucion"]
     assert len(r.escenario.materiales) == 7 and len(r.escenario.piezas) == 18
+
+
+def test_ejemplo_inicial_muestra_autorizaciones_academicas_por_pedido():
+    app = AppTest.from_file(APP, default_timeout=120).run()
+    assert app.selectbox(key="escenario").value == "Ejemplo con sustituciones autorizadas"
+    tabla = pestaña(app, "Material solicitado / disponible")
+    assert tabla.selectbox(key="pedido_matriz_material").value
+    assert any("clientes ficticios" in i.value for i in tabla.info)
+    matriz = tabla.dataframe[0].value
+    assert matriz.to_numpy().sum() == 12  # siete coincidencias y cinco permisos dirigidos
+    app.number_input(key="poblacion").set_value(8)
+    app.number_input(key="generaciones").set_value(3)
+    app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
+    sin_errores(app)
+    assert "autorizacion" in pestaña(app, "Plan de corte").dataframe[0].value.columns

@@ -32,6 +32,7 @@ from .trabajo import TrabajoAG
 
 DATOS = Path(__file__).resolve().parents[2] / "datos" / "planificacion"
 ESCENARIOS = {
+    "Ejemplo con sustituciones autorizadas": "ejemplo_sustituciones.json",
     "Catálogo variado": "catalogo_variado.json",
     "Catálogo base": "catalogo_base.json",
     "Ejemplo de estudio": "ejemplo_estudio.json",

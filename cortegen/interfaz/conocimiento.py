@@ -113,10 +113,21 @@ def mostrar_conocimiento(base):
             ]
         )
         with m_material:
+            pedidos = sorted({p.pedido_id for p in base.piezas})
+            pedido = st.selectbox(
+                "Pedido para consultar compatibilidad", pedidos, key="pedido_matriz_material"
+            )
+            if any(r.tipo == "supuesto_academico" for r in base.compatibilidad_materiales):
+                st.info(
+                    "Este ejemplo contiene alternativas aceptadas por clientes ficticios para piezas decorativas. Son supuestos académicos, delimitados por pedido; no equivalencias generales de manufactura."
+                )
             st.dataframe(
                 pd.DataFrame(
                     {
-                        d.id: [int(material_compatible(base, r.id, d.id)) for r in base.materiales]
+                        d.id: [
+                            int(material_compatible(base, r.id, d.id, pedido))
+                            for r in base.materiales
+                        ]
                         for d in base.materiales
                     },
                     index=[r.id for r in base.materiales],
@@ -128,7 +139,13 @@ def mostrar_conocimiento(base):
                 "Los materiales del escenario aparecen en filas y columnas. No se inventan equivalencias entre aleaciones o temples."
             )
             if base.compatibilidad_materiales:
-                _tabla([_ficha(r) for r in base.compatibilidad_materiales])
+                _tabla(
+                    [
+                        _ficha(r)
+                        for r in base.compatibilidad_materiales
+                        if not r.pedidos or pedido in r.pedidos
+                    ]
+                )
         with m_montaje:
             st.dataframe(
                 pd.DataFrame(
