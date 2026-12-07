@@ -1,0 +1,4512 @@
+{
+  "version_implementacion": "2.2.0",
+  "huella_archivos_implementacion": {
+    "cortegen/planificacion/__init__.py": "bd97e7adf8319ae50b32d28ac5e01200fb2ceaf2e1699c1c7356270d9fb44a3d",
+    "cortegen/planificacion/__main__.py": "2132ea73c828216ae3af999391afcca36cc07e07952ea20241174c9a49615a4b",
+    "cortegen/planificacion/catalogos.py": "328f45a3072304b0d4537e619e23fb5ce9a4c92828e08440d53c46b73d391bbb",
+    "cortegen/planificacion/comparacion.py": "412a434b05dbdc8ee9116beb9cb8dc5528c3e40879457d4f486e308e48335c56",
+    "cortegen/planificacion/compatibilidad.py": "401adff7dca4e243c902ec3bc8f5cfbaf4986c0d13d8e9da1eda6608aed1450d",
+    "cortegen/planificacion/constructor.py": "dbd907f95c00c52303dc4878173c06cc9bfba571d06d40a0dde67d39c57ff929",
+    "cortegen/planificacion/dominio.py": "915bc3a44e09cd7e6d948b780d8ad74d22dfd012b605a54eccec931e82614abc",
+    "cortegen/planificacion/entrada_json.py": "0939870a5652173b9561c3ff6374e47f371e719f34c52efce30c870e7117a4fc",
+    "cortegen/planificacion/evaluacion.py": "d13bb900ee56de4235237b287784f66f90deb3f3273c756bc54fb8463cc18f5f",
+    "cortegen/planificacion/evolucion.py": "583e5042ccc01badecb8436c41dd479c304349528cd5a181fc6776410850cb68",
+    "cortegen/planificacion/pedidos.py": "78e0a95c4492b2ad8e3bf28ad506ef4f9dacd6877c3494c2a93c1c20c92f265d",
+    "cortegen/planificacion/recomendacion.py": "d83c07e261e9c72519f229a1a68f64cc7100ce226fc4cb7ed943130ea4cf2407",
+    "cortegen/planificacion/reglas.py": "b001ca4a6ecdd1c91986b09e792ec27c33ad52562c5b57158ad0ced3ac0349fa",
+    "cortegen/planificacion/salidas.py": "d8867296e211f8f3406b8d0c45186f60568aa1fe8bc2e30e8aaa7fb052563a5f",
+    "cortegen/planificacion/simulacion.py": "8a43256f6574a5b3e2d0f0844014b59f0deea772c24eb181a36bd9cbcf829e66",
+    "cortegen/planificacion/unidades.py": "3e2b7b72733bd3a28aa3242eb012d36487faaf9c5890a0873534cbc7841e5f14",
+    "cortegen/planificacion/verificacion.py": "830f51fccc3afcc602ab36721fb1dc394c60d2ad33a6dc0d4610a2b9834effdd",
+    "experimentos/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experimentos/ejecutar_protocolo.py": "b94fe93212090f4f0d3014cf0bb4e583248c012696d63d3742b102880e12715e",
+    "experimentos/protocolo_rectificado.py": "66ed42e009585df6b15bcb7642010069cf5d31afa23e3a4c0b930cfe8b92ec7b"
+  },
+  "config": {
+    "poblacion": 12,
+    "generaciones": 8,
+    "p_cruce": 0.9,
+    "p_mutacion": null,
+    "semilla": 42
+  },
+  "semillas": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+  ],
+  "sensibilidad": false,
+  "resumen": [
+    {
+      "escenario": "perfil_unico",
+      "variante": "base",
+      "metodo": "Heurística",
+      "repeticiones": 1,
+      "J_media": 0.116252959539,
+      "J_mediana": 0.116252959539,
+      "J_desviacion": 0.0,
+      "J_min": 0.116252959539,
+      "J_max": 0.116252959539,
+      "computo_mediano_s": 0.0033253950000471377
+    },
+    {
+      "escenario": "perfil_unico",
+      "variante": "base",
+      "metodo": "NSGA-II",
+      "repeticiones": 30,
+      "J_media": 0.1393187524094,
+      "J_mediana": 0.140927598739,
+      "J_desviacion": 0.024578682956931275,
+      "J_min": 0.106038967894,
+      "J_max": 0.206458571962,
+      "computo_mediano_s": 0.23586564000004273
+    },
+    {
+      "escenario": "perfil_unico",
+      "variante": "base",
+      "metodo": "Aleatoria",
+      "repeticiones": 30,
+      "J_media": 0.1852215561057,
+      "J_mediana": 0.1860094856055,
+      "J_desviacion": 0.02346407695536584,
+      "J_min": 0.127473194493,
+      "J_max": 0.231729652697,
+      "computo_mediano_s": 0.2342751919999273
+    },
+    {
+      "escenario": "pedidos_combinados",
+      "variante": "base",
+      "metodo": "Heurística",
+      "repeticiones": 1,
+      "J_media": 0.116252959539,
+      "J_mediana": 0.116252959539,
+      "J_desviacion": 0.0,
+      "J_min": 0.116252959539,
+      "J_max": 0.116252959539,
+      "computo_mediano_s": 0.0034945889999562496
+    },
+    {
+      "escenario": "pedidos_combinados",
+      "variante": "base",
+      "metodo": "NSGA-II",
+      "repeticiones": 30,
+      "J_media": 0.14532859058666667,
+      "J_mediana": 0.140927598739,
+      "J_desviacion": 0.03000446381500333,
+      "J_min": 0.106038967894,
+      "J_max": 0.224196977069,
+      "computo_mediano_s": 0.23412863999999445
+    },
+    {
+      "escenario": "pedidos_combinados",
+      "variante": "base",
+      "metodo": "Aleatoria",
+      "repeticiones": 30,
+      "J_media": 0.19512277988106666,
+      "J_mediana": 0.19082467463949998,
+      "J_desviacion": 0.025483941590929007,
+      "J_min": 0.126515585649,
+      "J_max": 0.239203139228,
+      "computo_mediano_s": 0.22919846949992007
+    },
+    {
+      "escenario": "perfiles_con_cambio",
+      "variante": "base",
+      "metodo": "Heurística",
+      "repeticiones": 1,
+      "J_media": 0.107067887771,
+      "J_mediana": 0.107067887771,
+      "J_desviacion": 0.0,
+      "J_min": 0.107067887771,
+      "J_max": 0.107067887771,
+      "computo_mediano_s": 0.0008262060000561178
+    },
+    {
+      "escenario": "perfiles_con_cambio",
+      "variante": "base",
+      "metodo": "NSGA-II",
+      "repeticiones": 30,
+      "J_media": 0.107067887771,
+      "J_mediana": 0.107067887771,
+      "J_desviacion": 0.0,
+      "J_min": 0.107067887771,
+      "J_max": 0.107067887771,
+      "computo_mediano_s": 0.06298146500000712
+    },
+    {
+      "escenario": "perfiles_con_cambio",
+      "variante": "base",
+      "metodo": "Aleatoria",
+      "repeticiones": 30,
+      "J_media": 0.107067887771,
+      "J_mediana": 0.107067887771,
+      "J_desviacion": 0.0,
+      "J_min": 0.107067887771,
+      "J_max": 0.107067887771,
+      "computo_mediano_s": 0.06083205749996523
+    },
+    {
+      "escenario": "borde_kerf",
+      "variante": "base",
+      "metodo": "Heurística",
+      "repeticiones": 1,
+      "J_media": 0.066252959539,
+      "J_mediana": 0.066252959539,
+      "J_desviacion": 0.0,
+      "J_min": 0.066252959539,
+      "J_max": 0.066252959539,
+      "computo_mediano_s": 0.0017508779999388935
+    },
+    {
+      "escenario": "borde_kerf",
+      "variante": "base",
+      "metodo": "NSGA-II",
+      "repeticiones": 30,
+      "J_media": 0.16570533640713334,
+      "J_mediana": 0.066252959539,
+      "J_desviacion": 0.11643283768400164,
+      "J_min": 0.066252959539,
+      "J_max": 0.313659639803,
+      "computo_mediano_s": 0.11450638799999524
+    },
+    {
+      "escenario": "borde_kerf",
+      "variante": "base",
+      "metodo": "Aleatoria",
+      "repeticiones": 30,
+      "J_media": 0.1201190570442,
+      "J_mediana": 0.066252959539,
+      "J_desviacion": 0.07993508774503216,
+      "J_min": 0.066252959539,
+      "J_max": 0.311744422117,
+      "computo_mediano_s": 0.10823774650009454
+    },
+    {
+      "escenario": "inventario_escaso",
+      "variante": "base",
+      "metodo": "Heurística",
+      "repeticiones": 1,
+      "J_media": 0.182741541605,
+      "J_mediana": 0.182741541605,
+      "J_desviacion": 0.0,
+      "J_min": 0.182741541605,
+      "J_max": 0.182741541605,
+      "computo_mediano_s": 0.002810651999880065
+    },
+    {
+      "escenario": "inventario_escaso",
+      "variante": "base",
+      "metodo": "NSGA-II",
+      "repeticiones": 30,
+      "J_media": 0.20395827793293334,
+      "J_mediana": 0.2078949852265,
+      "J_desviacion": 0.019913902583281518,
+      "J_min": 0.172527549959,
+      "J_max": 0.259096143405,
+      "computo_mediano_s": 0.25264618049993715
+    },
+    {
+      "escenario": "inventario_escaso",
+      "variante": "base",
+      "metodo": "Aleatoria",
+      "repeticiones": 30,
+      "J_media": 0.24352476893246666,
+      "J_mediana": 0.250076161922,
+      "J_desviacion": 0.020927082266002497,
+      "J_min": 0.193961776558,
+      "J_max": 0.274075956424,
+      "computo_mediano_s": 0.2685680209998509
+    },
+    {
+      "escenario": "secuencia_medidas",
+      "variante": "base",
+      "metodo": "Heurística",
+      "repeticiones": 1,
+      "J_media": 0.111728823272,
+      "J_mediana": 0.111728823272,
+      "J_desviacion": 0.0,
+      "J_min": 0.111728823272,
+      "J_max": 0.111728823272,
+      "computo_mediano_s": 0.006521266999925501
+    },
+    {
+      "escenario": "secuencia_medidas",
+      "variante": "base",
+      "metodo": "NSGA-II",
+      "repeticiones": 30,
+      "J_media": 0.1343474558596,
+      "J_mediana": 0.1245866070485,
+      "J_desviacion": 0.02615421510052255,
+      "J_min": 0.101514831627,
+      "J_max": 0.194600056783,
+      "computo_mediano_s": 0.2552775724999492
+    },
+    {
+      "escenario": "secuencia_medidas",
+      "variante": "base",
+      "metodo": "Aleatoria",
+      "repeticiones": 30,
+      "J_media": 0.17440182063433332,
+      "J_mediana": 0.1737577475835,
+      "J_desviacion": 0.024720759525344194,
+      "J_min": 0.124253517516,
+      "J_max": 0.22723341527,
+      "computo_mediano_s": 0.24935755900003187
+    }
+  ],
+  "entradas": [
+    {
+      "nombre": "perfil_unico",
+      "variante": "base",
+      "pesos": [
+        "0.50",
+        "0.30",
+        "0.20"
+      ],
+      "referencias": {
+        "costo_centavos": 272904,
+        "tiempo_ms": 795732,
+        "fragmentacion": 8
+      },
+      "escenario": {
+        "schema_version": "1.1",
+        "perfiles": [
+          {
+            "id": "P06",
+            "altura_mm": "50.8",
+            "pared_mm": "3.175",
+            "accesorios_requeridos": [],
+            "seccion": "cuadrado",
+            "ancho_mm": "50.8",
+            "fabricante": "Cuprum",
+            "referencia": "22091",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "piezas": [
+          {
+            "id": "perfil_unico-P1",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "700",
+            "precio_venta_centavos": 21523,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "perfil_unico-P2",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "1100",
+            "precio_venta_centavos": 31684,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "perfil_unico-P3",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P06",
+            "longitud_mm": "1500",
+            "precio_venta_centavos": 18135,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "perfil_unico-P4",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P06",
+            "longitud_mm": "1900",
+            "precio_venta_centavos": 26603,
+            "material_id": "6061-T6"
+          }
+        ],
+        "inventario": [
+          {
+            "id": "I-P06-4000-1",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "I-P06-4000-2",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          }
+        ],
+        "ofertas": [
+          {
+            "id": "V-P06-3000",
+            "perfil_id": "P06",
+            "longitud_mm": "3000",
+            "precio_centavos": 36290,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-4000",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "precio_centavos": 46935,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-6000",
+            "perfil_id": "P06",
+            "longitud_mm": "6000",
+            "precio_centavos": 68226,
+            "material_id": "6061-T6"
+          }
+        ],
+        "maquinas": [
+          {
+            "id": "M01",
+            "disco_inicial_id": "H01",
+            "habilitada": true,
+            "modelo": "R210SMS+",
+            "rpm": 3750,
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "230",
+            "altura_max_mm": "65",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S02",
+              "S12"
+            ]
+          },
+          {
+            "id": "M02",
+            "disco_inicial_id": "H02",
+            "habilitada": true,
+            "modelo": "R255SMS+",
+            "rpm": 2500,
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "300",
+            "altura_max_mm": "80",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S03",
+              "S13"
+            ]
+          },
+          {
+            "id": "M03",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "R355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S04",
+              "S14"
+            ]
+          },
+          {
+            "id": "M04",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S05"
+            ]
+          },
+          {
+            "id": "M05",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355MCS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "165",
+            "altura_max_mm": "100",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "120",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S06",
+              "S15"
+            ]
+          }
+        ],
+        "configuraciones": [
+          {
+            "id": "C01",
+            "maquina_id": "M01",
+            "disco_id": "H01",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "1.7",
+            "avance_mm_min": "180",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 3750,
+            "fuentes": [
+              "S02",
+              "S07",
+              "S12"
+            ]
+          },
+          {
+            "id": "C02",
+            "maquina_id": "M02",
+            "disco_id": "H02",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2",
+            "avance_mm_min": "240",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 2500,
+            "fuentes": [
+              "S03",
+              "S08",
+              "S13"
+            ]
+          },
+          {
+            "id": "C03",
+            "maquina_id": "M03",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S09",
+              "S14"
+            ]
+          },
+          {
+            "id": "C04",
+            "maquina_id": "M03",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S10",
+              "S14"
+            ]
+          },
+          {
+            "id": "C05",
+            "maquina_id": "M03",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S11",
+              "S14"
+            ]
+          },
+          {
+            "id": "C06",
+            "maquina_id": "M04",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S09"
+            ]
+          },
+          {
+            "id": "C07",
+            "maquina_id": "M04",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S10"
+            ]
+          },
+          {
+            "id": "C08",
+            "maquina_id": "M04",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S11"
+            ]
+          },
+          {
+            "id": "C09",
+            "maquina_id": "M05",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S09",
+              "S15"
+            ]
+          },
+          {
+            "id": "C10",
+            "maquina_id": "M05",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S10",
+              "S15"
+            ]
+          },
+          {
+            "id": "C11",
+            "maquina_id": "M05",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S11",
+              "S15"
+            ]
+          }
+        ],
+        "accesorios": [
+          "apoyo_largo",
+          "v_block"
+        ],
+        "parametros": {
+          "carga_ms": 20000,
+          "recarga_ms": 20000,
+          "ajuste_ms": 6000,
+          "sujecion_ms": 8000,
+          "traslado_ms": 25000,
+          "cambio_disco_ms": 120000,
+          "aproximacion_ms": 3000,
+          "pared_referencia_mm": "3.175",
+          "umbral_remanente_mm": "300",
+          "penalizacion_largo": 1,
+          "penalizacion_pequeno": 2
+        },
+        "materiales": [
+          {
+            "id": "6061-T6",
+            "aleacion": "6061",
+            "temple": "T6",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "compatibilidad_materiales": [],
+        "discos": [
+          {
+            "id": "H01",
+            "sku": "R210TCT-24MS",
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "dientes": 24,
+            "kerf_mm": "1.7",
+            "rpm_maximas": 5000,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S07"
+            ]
+          },
+          {
+            "id": "H02",
+            "sku": "R255TCT-28MS",
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "dientes": 28,
+            "kerf_mm": "2",
+            "rpm_maximas": 4500,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S08"
+            ]
+          },
+          {
+            "id": "H03",
+            "sku": "R355TCT-36MS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 36,
+            "kerf_mm": "2.2",
+            "rpm_maximas": 1600,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S09"
+            ]
+          },
+          {
+            "id": "H04",
+            "sku": "A355TCT-80CS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 80,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S10"
+            ]
+          },
+          {
+            "id": "H05",
+            "sku": "A355TCT-100CSMAX",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 100,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S11"
+            ]
+          }
+        ],
+        "procedencia": {
+          "naturaleza": "Escenario académico, no validación industrial",
+          "documento": "Catálogo documental acordado v3; restauración de fichas 1.1",
+          "perfiles_y_configuraciones": "Dimensiones, montajes y matrices documentales. Capacidades como envolventes geométricas académicas; no homologación industrial.",
+          "precios_y_tiempos": "Precios, avances y tiempos auxiliares simulados.",
+          "fuentes": [
+            {
+              "id": "S01",
+              "title": "Cuprum: American Standard Line, tubos",
+              "url": "https://cuprum.com/industrial/productos/asl"
+            },
+            {
+              "id": "S02",
+              "title": "Evolution R210SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r210sms"
+            },
+            {
+              "id": "S03",
+              "title": "Evolution R255SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r255sms"
+            },
+            {
+              "id": "S04",
+              "title": "Evolution R355CPS",
+              "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+            },
+            {
+              "id": "S05",
+              "title": "Evolution S355CPS",
+              "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+            },
+            {
+              "id": "S06",
+              "title": "Evolution S355MCS",
+              "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+            },
+            {
+              "id": "S07",
+              "title": "Disco R210TCT-24MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+            },
+            {
+              "id": "S08",
+              "title": "Disco R255TCT-28MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+            },
+            {
+              "id": "S09",
+              "title": "Disco R355TCT-36MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+            },
+            {
+              "id": "S10",
+              "title": "Disco A355TCT-80CS",
+              "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+            },
+            {
+              "id": "S11",
+              "title": "Disco A355TCT-100CSMAX",
+              "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+            },
+            {
+              "id": "S12",
+              "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+            },
+            {
+              "id": "S13",
+              "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+              "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+            },
+            {
+              "id": "S14",
+              "title": "Manual R355CPS, preparación del corte p. 13",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+            },
+            {
+              "id": "S15",
+              "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+              "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+            },
+            {
+              "id": "S16",
+              "title": "Disco A210TCT-60MS: discrepancia de velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/aluminium-blades/products/210mm-aluminium-blade-60t"
+            },
+            {
+              "id": "S17",
+              "title": "Disco A255TCT-80MS: discrepancia de kerf y velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/all-products/products/evolution-255mm-aluminium-cutting-80t-blade"
+            },
+            {
+              "id": "S18",
+              "title": "Kinkelder, calculadora de tiempo: avance y dimensión; no calibra nuestros valores supuestos",
+              "url": "https://www.kinkelder.com/en/solutions/cutting-time-calculator"
+            }
+          ],
+          "supuestos": [
+            "Solo coincidencia exacta aleación/temple; no sustituciones cruzadas acreditadas.",
+            "UK/EU 220–240 V, 50 Hz; velocidades publicadas para estas variantes, sin extrapolar a otras regiones.",
+            "Orientación rectangular fija: lado mayor sobre mesa.",
+            "Matrices conservadas y contrastadas con las capacidades dimensionales y montaje.",
+            "Las RPM no determinan por sí solas el tiempo simulado."
+          ]
+        },
+        "descripcion": "perfil_unico"
+      }
+    },
+    {
+      "nombre": "pedidos_combinados",
+      "variante": "base",
+      "pesos": [
+        "0.50",
+        "0.30",
+        "0.20"
+      ],
+      "referencias": {
+        "costo_centavos": 272904,
+        "tiempo_ms": 795732,
+        "fragmentacion": 8
+      },
+      "escenario": {
+        "schema_version": "1.1",
+        "perfiles": [
+          {
+            "id": "P06",
+            "altura_mm": "50.8",
+            "pared_mm": "3.175",
+            "accesorios_requeridos": [],
+            "seccion": "cuadrado",
+            "ancho_mm": "50.8",
+            "fabricante": "Cuprum",
+            "referencia": "22091",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "piezas": [
+          {
+            "id": "pedidos_combinados-P1",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "1200",
+            "precio_venta_centavos": 21523,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "pedidos_combinados-P2",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "1800",
+            "precio_venta_centavos": 31684,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "pedidos_combinados-P3",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P06",
+            "longitud_mm": "1000",
+            "precio_venta_centavos": 18135,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "pedidos_combinados-P4",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P06",
+            "longitud_mm": "1500",
+            "precio_venta_centavos": 26603,
+            "material_id": "6061-T6"
+          }
+        ],
+        "inventario": [
+          {
+            "id": "I-P06-4000-1",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "I-P06-4000-2",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          }
+        ],
+        "ofertas": [
+          {
+            "id": "V-P06-3000",
+            "perfil_id": "P06",
+            "longitud_mm": "3000",
+            "precio_centavos": 36290,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-4000",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "precio_centavos": 46935,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-6000",
+            "perfil_id": "P06",
+            "longitud_mm": "6000",
+            "precio_centavos": 68226,
+            "material_id": "6061-T6"
+          }
+        ],
+        "maquinas": [
+          {
+            "id": "M01",
+            "disco_inicial_id": "H01",
+            "habilitada": true,
+            "modelo": "R210SMS+",
+            "rpm": 3750,
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "230",
+            "altura_max_mm": "65",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S02",
+              "S12"
+            ]
+          },
+          {
+            "id": "M02",
+            "disco_inicial_id": "H02",
+            "habilitada": true,
+            "modelo": "R255SMS+",
+            "rpm": 2500,
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "300",
+            "altura_max_mm": "80",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S03",
+              "S13"
+            ]
+          },
+          {
+            "id": "M03",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "R355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S04",
+              "S14"
+            ]
+          },
+          {
+            "id": "M04",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S05"
+            ]
+          },
+          {
+            "id": "M05",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355MCS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "165",
+            "altura_max_mm": "100",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "120",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S06",
+              "S15"
+            ]
+          }
+        ],
+        "configuraciones": [
+          {
+            "id": "C01",
+            "maquina_id": "M01",
+            "disco_id": "H01",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "1.7",
+            "avance_mm_min": "180",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 3750,
+            "fuentes": [
+              "S02",
+              "S07",
+              "S12"
+            ]
+          },
+          {
+            "id": "C02",
+            "maquina_id": "M02",
+            "disco_id": "H02",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2",
+            "avance_mm_min": "240",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 2500,
+            "fuentes": [
+              "S03",
+              "S08",
+              "S13"
+            ]
+          },
+          {
+            "id": "C03",
+            "maquina_id": "M03",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S09",
+              "S14"
+            ]
+          },
+          {
+            "id": "C04",
+            "maquina_id": "M03",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S10",
+              "S14"
+            ]
+          },
+          {
+            "id": "C05",
+            "maquina_id": "M03",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S11",
+              "S14"
+            ]
+          },
+          {
+            "id": "C06",
+            "maquina_id": "M04",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S09"
+            ]
+          },
+          {
+            "id": "C07",
+            "maquina_id": "M04",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S10"
+            ]
+          },
+          {
+            "id": "C08",
+            "maquina_id": "M04",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S11"
+            ]
+          },
+          {
+            "id": "C09",
+            "maquina_id": "M05",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S09",
+              "S15"
+            ]
+          },
+          {
+            "id": "C10",
+            "maquina_id": "M05",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S10",
+              "S15"
+            ]
+          },
+          {
+            "id": "C11",
+            "maquina_id": "M05",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S11",
+              "S15"
+            ]
+          }
+        ],
+        "accesorios": [
+          "apoyo_largo",
+          "v_block"
+        ],
+        "parametros": {
+          "carga_ms": 20000,
+          "recarga_ms": 20000,
+          "ajuste_ms": 6000,
+          "sujecion_ms": 8000,
+          "traslado_ms": 25000,
+          "cambio_disco_ms": 120000,
+          "aproximacion_ms": 3000,
+          "pared_referencia_mm": "3.175",
+          "umbral_remanente_mm": "300",
+          "penalizacion_largo": 1,
+          "penalizacion_pequeno": 2
+        },
+        "materiales": [
+          {
+            "id": "6061-T6",
+            "aleacion": "6061",
+            "temple": "T6",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "compatibilidad_materiales": [],
+        "discos": [
+          {
+            "id": "H01",
+            "sku": "R210TCT-24MS",
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "dientes": 24,
+            "kerf_mm": "1.7",
+            "rpm_maximas": 5000,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S07"
+            ]
+          },
+          {
+            "id": "H02",
+            "sku": "R255TCT-28MS",
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "dientes": 28,
+            "kerf_mm": "2",
+            "rpm_maximas": 4500,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S08"
+            ]
+          },
+          {
+            "id": "H03",
+            "sku": "R355TCT-36MS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 36,
+            "kerf_mm": "2.2",
+            "rpm_maximas": 1600,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S09"
+            ]
+          },
+          {
+            "id": "H04",
+            "sku": "A355TCT-80CS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 80,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S10"
+            ]
+          },
+          {
+            "id": "H05",
+            "sku": "A355TCT-100CSMAX",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 100,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S11"
+            ]
+          }
+        ],
+        "procedencia": {
+          "naturaleza": "Escenario académico, no validación industrial",
+          "documento": "Catálogo documental acordado v3; restauración de fichas 1.1",
+          "perfiles_y_configuraciones": "Dimensiones, montajes y matrices documentales. Capacidades como envolventes geométricas académicas; no homologación industrial.",
+          "precios_y_tiempos": "Precios, avances y tiempos auxiliares simulados.",
+          "fuentes": [
+            {
+              "id": "S01",
+              "title": "Cuprum: American Standard Line, tubos",
+              "url": "https://cuprum.com/industrial/productos/asl"
+            },
+            {
+              "id": "S02",
+              "title": "Evolution R210SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r210sms"
+            },
+            {
+              "id": "S03",
+              "title": "Evolution R255SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r255sms"
+            },
+            {
+              "id": "S04",
+              "title": "Evolution R355CPS",
+              "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+            },
+            {
+              "id": "S05",
+              "title": "Evolution S355CPS",
+              "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+            },
+            {
+              "id": "S06",
+              "title": "Evolution S355MCS",
+              "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+            },
+            {
+              "id": "S07",
+              "title": "Disco R210TCT-24MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+            },
+            {
+              "id": "S08",
+              "title": "Disco R255TCT-28MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+            },
+            {
+              "id": "S09",
+              "title": "Disco R355TCT-36MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+            },
+            {
+              "id": "S10",
+              "title": "Disco A355TCT-80CS",
+              "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+            },
+            {
+              "id": "S11",
+              "title": "Disco A355TCT-100CSMAX",
+              "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+            },
+            {
+              "id": "S12",
+              "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+            },
+            {
+              "id": "S13",
+              "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+              "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+            },
+            {
+              "id": "S14",
+              "title": "Manual R355CPS, preparación del corte p. 13",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+            },
+            {
+              "id": "S15",
+              "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+              "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+            },
+            {
+              "id": "S16",
+              "title": "Disco A210TCT-60MS: discrepancia de velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/aluminium-blades/products/210mm-aluminium-blade-60t"
+            },
+            {
+              "id": "S17",
+              "title": "Disco A255TCT-80MS: discrepancia de kerf y velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/all-products/products/evolution-255mm-aluminium-cutting-80t-blade"
+            },
+            {
+              "id": "S18",
+              "title": "Kinkelder, calculadora de tiempo: avance y dimensión; no calibra nuestros valores supuestos",
+              "url": "https://www.kinkelder.com/en/solutions/cutting-time-calculator"
+            }
+          ],
+          "supuestos": [
+            "Solo coincidencia exacta aleación/temple; no sustituciones cruzadas acreditadas.",
+            "UK/EU 220–240 V, 50 Hz; velocidades publicadas para estas variantes, sin extrapolar a otras regiones.",
+            "Orientación rectangular fija: lado mayor sobre mesa.",
+            "Matrices conservadas y contrastadas con las capacidades dimensionales y montaje.",
+            "Las RPM no determinan por sí solas el tiempo simulado."
+          ]
+        },
+        "descripcion": "pedidos_combinados"
+      }
+    },
+    {
+      "nombre": "perfiles_con_cambio",
+      "variante": "base",
+      "pesos": [
+        "0.50",
+        "0.30",
+        "0.20"
+      ],
+      "referencias": {
+        "costo_centavos": 153760,
+        "tiempo_ms": 765646,
+        "fragmentacion": 8
+      },
+      "escenario": {
+        "schema_version": "1.1",
+        "perfiles": [
+          {
+            "id": "P06",
+            "altura_mm": "50.8",
+            "pared_mm": "3.175",
+            "accesorios_requeridos": [],
+            "seccion": "cuadrado",
+            "ancho_mm": "50.8",
+            "fabricante": "Cuprum",
+            "referencia": "22091",
+            "fuentes": [
+              "S01"
+            ]
+          },
+          {
+            "id": "P13",
+            "altura_mm": "12.7",
+            "pared_mm": "2.3622",
+            "accesorios_requeridos": [
+              "v_block"
+            ],
+            "seccion": "redondo",
+            "ancho_mm": "12.7",
+            "fabricante": "Cuprum",
+            "referencia": "2161",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "piezas": [
+          {
+            "id": "perfiles_con_cambio-P1",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "1200",
+            "precio_venta_centavos": 21523,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "perfiles_con_cambio-P2",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P13",
+            "longitud_mm": "1000",
+            "precio_venta_centavos": 31684,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "perfiles_con_cambio-P3",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P06",
+            "longitud_mm": "1300",
+            "precio_venta_centavos": 18135,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "perfiles_con_cambio-P4",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P13",
+            "longitud_mm": "1100",
+            "precio_venta_centavos": 26603,
+            "material_id": "6061-T6"
+          }
+        ],
+        "inventario": [
+          {
+            "id": "I-P06-4000-1",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "I-P06-4000-2",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "I-P13-4000-1",
+            "perfil_id": "P13",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "I-P13-4000-2",
+            "perfil_id": "P13",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          }
+        ],
+        "ofertas": [
+          {
+            "id": "V-P06-3000",
+            "perfil_id": "P06",
+            "longitud_mm": "3000",
+            "precio_centavos": 36290,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-4000",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "precio_centavos": 46935,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-6000",
+            "perfil_id": "P06",
+            "longitud_mm": "6000",
+            "precio_centavos": 68226,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P13-3000",
+            "perfil_id": "P13",
+            "longitud_mm": "3000",
+            "precio_centavos": 4603,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P13-4000",
+            "perfil_id": "P13",
+            "longitud_mm": "4000",
+            "precio_centavos": 5953,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P13-6000",
+            "perfil_id": "P13",
+            "longitud_mm": "6000",
+            "precio_centavos": 8654,
+            "material_id": "6061-T6"
+          }
+        ],
+        "maquinas": [
+          {
+            "id": "M01",
+            "disco_inicial_id": "H01",
+            "habilitada": true,
+            "modelo": "R210SMS+",
+            "rpm": 3750,
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "230",
+            "altura_max_mm": "65",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S02",
+              "S12"
+            ]
+          },
+          {
+            "id": "M03",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "R355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S04",
+              "S14"
+            ]
+          }
+        ],
+        "configuraciones": [
+          {
+            "id": "C01",
+            "maquina_id": "M01",
+            "disco_id": "H01",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "1.7",
+            "avance_mm_min": "180",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 3750,
+            "fuentes": [
+              "S02",
+              "S07",
+              "S12"
+            ]
+          },
+          {
+            "id": "C03",
+            "maquina_id": "M03",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P13"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S09",
+              "S14"
+            ]
+          }
+        ],
+        "accesorios": [
+          "apoyo_largo",
+          "v_block"
+        ],
+        "parametros": {
+          "carga_ms": 20000,
+          "recarga_ms": 20000,
+          "ajuste_ms": 6000,
+          "sujecion_ms": 8000,
+          "traslado_ms": 25000,
+          "cambio_disco_ms": 120000,
+          "aproximacion_ms": 3000,
+          "pared_referencia_mm": "3.175",
+          "umbral_remanente_mm": "300",
+          "penalizacion_largo": 1,
+          "penalizacion_pequeno": 2
+        },
+        "materiales": [
+          {
+            "id": "6061-T6",
+            "aleacion": "6061",
+            "temple": "T6",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "compatibilidad_materiales": [],
+        "discos": [
+          {
+            "id": "H01",
+            "sku": "R210TCT-24MS",
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "dientes": 24,
+            "kerf_mm": "1.7",
+            "rpm_maximas": 5000,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S07"
+            ]
+          },
+          {
+            "id": "H03",
+            "sku": "R355TCT-36MS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 36,
+            "kerf_mm": "2.2",
+            "rpm_maximas": 1600,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S09"
+            ]
+          }
+        ],
+        "procedencia": {
+          "naturaleza": "Escenario académico, no validación industrial",
+          "documento": "Catálogo documental acordado v3; restauración de fichas 1.1",
+          "perfiles_y_configuraciones": "Dimensiones, montajes y matrices documentales. Capacidades como envolventes geométricas académicas; no homologación industrial.",
+          "precios_y_tiempos": "Precios, avances y tiempos auxiliares simulados.",
+          "fuentes": [
+            {
+              "id": "S01",
+              "title": "Cuprum: American Standard Line, tubos",
+              "url": "https://cuprum.com/industrial/productos/asl"
+            },
+            {
+              "id": "S02",
+              "title": "Evolution R210SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r210sms"
+            },
+            {
+              "id": "S03",
+              "title": "Evolution R255SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r255sms"
+            },
+            {
+              "id": "S04",
+              "title": "Evolution R355CPS",
+              "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+            },
+            {
+              "id": "S05",
+              "title": "Evolution S355CPS",
+              "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+            },
+            {
+              "id": "S06",
+              "title": "Evolution S355MCS",
+              "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+            },
+            {
+              "id": "S07",
+              "title": "Disco R210TCT-24MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+            },
+            {
+              "id": "S08",
+              "title": "Disco R255TCT-28MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+            },
+            {
+              "id": "S09",
+              "title": "Disco R355TCT-36MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+            },
+            {
+              "id": "S10",
+              "title": "Disco A355TCT-80CS",
+              "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+            },
+            {
+              "id": "S11",
+              "title": "Disco A355TCT-100CSMAX",
+              "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+            },
+            {
+              "id": "S12",
+              "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+            },
+            {
+              "id": "S13",
+              "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+              "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+            },
+            {
+              "id": "S14",
+              "title": "Manual R355CPS, preparación del corte p. 13",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+            },
+            {
+              "id": "S15",
+              "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+              "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+            },
+            {
+              "id": "S16",
+              "title": "Disco A210TCT-60MS: discrepancia de velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/aluminium-blades/products/210mm-aluminium-blade-60t"
+            },
+            {
+              "id": "S17",
+              "title": "Disco A255TCT-80MS: discrepancia de kerf y velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/all-products/products/evolution-255mm-aluminium-cutting-80t-blade"
+            },
+            {
+              "id": "S18",
+              "title": "Kinkelder, calculadora de tiempo: avance y dimensión; no calibra nuestros valores supuestos",
+              "url": "https://www.kinkelder.com/en/solutions/cutting-time-calculator"
+            }
+          ],
+          "supuestos": [
+            "Solo coincidencia exacta aleación/temple; no sustituciones cruzadas acreditadas.",
+            "UK/EU 220–240 V, 50 Hz; velocidades publicadas para estas variantes, sin extrapolar a otras regiones.",
+            "Orientación rectangular fija: lado mayor sobre mesa.",
+            "Matrices conservadas y contrastadas con las capacidades dimensionales y montaje.",
+            "Las RPM no determinan por sí solas el tiempo simulado."
+          ]
+        },
+        "descripcion": "perfiles_con_cambio"
+      }
+    },
+    {
+      "nombre": "borde_kerf",
+      "variante": "base",
+      "pesos": [
+        "0.50",
+        "0.30",
+        "0.20"
+      ],
+      "referencias": {
+        "costo_centavos": 64000,
+        "tiempo_ms": 397866,
+        "fragmentacion": 4
+      },
+      "escenario": {
+        "schema_version": "1.1",
+        "perfiles": [
+          {
+            "id": "P06",
+            "altura_mm": "50.8",
+            "pared_mm": "3.175",
+            "accesorios_requeridos": [],
+            "seccion": "cuadrado",
+            "ancho_mm": "50.8",
+            "fabricante": "Cuprum",
+            "referencia": "22091",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "piezas": [
+          {
+            "id": "borde_kerf-P1",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "1000",
+            "precio_venta_centavos": 21523,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "borde_kerf-P2",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "996.6",
+            "precio_venta_centavos": 31684,
+            "material_id": "6061-T6"
+          }
+        ],
+        "inventario": [
+          {
+            "id": "I-BORDE",
+            "perfil_id": "P06",
+            "longitud_mm": "2000",
+            "material_id": "6061-T6"
+          }
+        ],
+        "ofertas": [
+          {
+            "id": "V-BORDE",
+            "perfil_id": "P06",
+            "longitud_mm": "2000",
+            "precio_centavos": 18000,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-LARGA",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "precio_centavos": 32000,
+            "material_id": "6061-T6"
+          }
+        ],
+        "maquinas": [
+          {
+            "id": "M01",
+            "disco_inicial_id": "H01",
+            "habilitada": true,
+            "modelo": "R210SMS+",
+            "rpm": 3750,
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "230",
+            "altura_max_mm": "65",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S02",
+              "S12"
+            ]
+          },
+          {
+            "id": "M02",
+            "disco_inicial_id": "H02",
+            "habilitada": true,
+            "modelo": "R255SMS+",
+            "rpm": 2500,
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "300",
+            "altura_max_mm": "80",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S03",
+              "S13"
+            ]
+          },
+          {
+            "id": "M03",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "R355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S04",
+              "S14"
+            ]
+          },
+          {
+            "id": "M04",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S05"
+            ]
+          },
+          {
+            "id": "M05",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355MCS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "165",
+            "altura_max_mm": "100",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "120",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S06",
+              "S15"
+            ]
+          }
+        ],
+        "configuraciones": [
+          {
+            "id": "C01",
+            "maquina_id": "M01",
+            "disco_id": "H01",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "1.7",
+            "avance_mm_min": "180",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 3750,
+            "fuentes": [
+              "S02",
+              "S07",
+              "S12"
+            ]
+          },
+          {
+            "id": "C02",
+            "maquina_id": "M02",
+            "disco_id": "H02",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2",
+            "avance_mm_min": "240",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 2500,
+            "fuentes": [
+              "S03",
+              "S08",
+              "S13"
+            ]
+          },
+          {
+            "id": "C03",
+            "maquina_id": "M03",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S09",
+              "S14"
+            ]
+          },
+          {
+            "id": "C04",
+            "maquina_id": "M03",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S10",
+              "S14"
+            ]
+          },
+          {
+            "id": "C05",
+            "maquina_id": "M03",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S11",
+              "S14"
+            ]
+          },
+          {
+            "id": "C06",
+            "maquina_id": "M04",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S09"
+            ]
+          },
+          {
+            "id": "C07",
+            "maquina_id": "M04",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S10"
+            ]
+          },
+          {
+            "id": "C08",
+            "maquina_id": "M04",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S11"
+            ]
+          },
+          {
+            "id": "C09",
+            "maquina_id": "M05",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S09",
+              "S15"
+            ]
+          },
+          {
+            "id": "C10",
+            "maquina_id": "M05",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S10",
+              "S15"
+            ]
+          },
+          {
+            "id": "C11",
+            "maquina_id": "M05",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S11",
+              "S15"
+            ]
+          }
+        ],
+        "accesorios": [
+          "apoyo_largo",
+          "v_block"
+        ],
+        "parametros": {
+          "carga_ms": 20000,
+          "recarga_ms": 20000,
+          "ajuste_ms": 6000,
+          "sujecion_ms": 8000,
+          "traslado_ms": 25000,
+          "cambio_disco_ms": 120000,
+          "aproximacion_ms": 3000,
+          "pared_referencia_mm": "3.175",
+          "umbral_remanente_mm": "300",
+          "penalizacion_largo": 1,
+          "penalizacion_pequeno": 2
+        },
+        "materiales": [
+          {
+            "id": "6061-T6",
+            "aleacion": "6061",
+            "temple": "T6",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "compatibilidad_materiales": [],
+        "discos": [
+          {
+            "id": "H01",
+            "sku": "R210TCT-24MS",
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "dientes": 24,
+            "kerf_mm": "1.7",
+            "rpm_maximas": 5000,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S07"
+            ]
+          },
+          {
+            "id": "H02",
+            "sku": "R255TCT-28MS",
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "dientes": 28,
+            "kerf_mm": "2",
+            "rpm_maximas": 4500,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S08"
+            ]
+          },
+          {
+            "id": "H03",
+            "sku": "R355TCT-36MS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 36,
+            "kerf_mm": "2.2",
+            "rpm_maximas": 1600,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S09"
+            ]
+          },
+          {
+            "id": "H04",
+            "sku": "A355TCT-80CS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 80,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S10"
+            ]
+          },
+          {
+            "id": "H05",
+            "sku": "A355TCT-100CSMAX",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 100,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S11"
+            ]
+          }
+        ],
+        "procedencia": {
+          "naturaleza": "Escenario académico, no validación industrial",
+          "documento": "Catálogo documental acordado v3; restauración de fichas 1.1",
+          "perfiles_y_configuraciones": "Dimensiones, montajes y matrices documentales. Capacidades como envolventes geométricas académicas; no homologación industrial.",
+          "precios_y_tiempos": "Precios, avances y tiempos auxiliares simulados.",
+          "fuentes": [
+            {
+              "id": "S01",
+              "title": "Cuprum: American Standard Line, tubos",
+              "url": "https://cuprum.com/industrial/productos/asl"
+            },
+            {
+              "id": "S02",
+              "title": "Evolution R210SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r210sms"
+            },
+            {
+              "id": "S03",
+              "title": "Evolution R255SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r255sms"
+            },
+            {
+              "id": "S04",
+              "title": "Evolution R355CPS",
+              "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+            },
+            {
+              "id": "S05",
+              "title": "Evolution S355CPS",
+              "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+            },
+            {
+              "id": "S06",
+              "title": "Evolution S355MCS",
+              "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+            },
+            {
+              "id": "S07",
+              "title": "Disco R210TCT-24MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+            },
+            {
+              "id": "S08",
+              "title": "Disco R255TCT-28MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+            },
+            {
+              "id": "S09",
+              "title": "Disco R355TCT-36MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+            },
+            {
+              "id": "S10",
+              "title": "Disco A355TCT-80CS",
+              "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+            },
+            {
+              "id": "S11",
+              "title": "Disco A355TCT-100CSMAX",
+              "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+            },
+            {
+              "id": "S12",
+              "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+            },
+            {
+              "id": "S13",
+              "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+              "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+            },
+            {
+              "id": "S14",
+              "title": "Manual R355CPS, preparación del corte p. 13",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+            },
+            {
+              "id": "S15",
+              "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+              "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+            },
+            {
+              "id": "S16",
+              "title": "Disco A210TCT-60MS: discrepancia de velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/aluminium-blades/products/210mm-aluminium-blade-60t"
+            },
+            {
+              "id": "S17",
+              "title": "Disco A255TCT-80MS: discrepancia de kerf y velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/all-products/products/evolution-255mm-aluminium-cutting-80t-blade"
+            },
+            {
+              "id": "S18",
+              "title": "Kinkelder, calculadora de tiempo: avance y dimensión; no calibra nuestros valores supuestos",
+              "url": "https://www.kinkelder.com/en/solutions/cutting-time-calculator"
+            }
+          ],
+          "supuestos": [
+            "Solo coincidencia exacta aleación/temple; no sustituciones cruzadas acreditadas.",
+            "UK/EU 220–240 V, 50 Hz; velocidades publicadas para estas variantes, sin extrapolar a otras regiones.",
+            "Orientación rectangular fija: lado mayor sobre mesa.",
+            "Matrices conservadas y contrastadas con las capacidades dimensionales y montaje.",
+            "Las RPM no determinan por sí solas el tiempo simulado."
+          ]
+        },
+        "descripcion": "borde_kerf"
+      }
+    },
+    {
+      "nombre": "inventario_escaso",
+      "variante": "base",
+      "pesos": [
+        "0.50",
+        "0.30",
+        "0.20"
+      ],
+      "referencias": {
+        "costo_centavos": 272904,
+        "tiempo_ms": 795732,
+        "fragmentacion": 8
+      },
+      "escenario": {
+        "schema_version": "1.1",
+        "perfiles": [
+          {
+            "id": "P06",
+            "altura_mm": "50.8",
+            "pared_mm": "3.175",
+            "accesorios_requeridos": [],
+            "seccion": "cuadrado",
+            "ancho_mm": "50.8",
+            "fabricante": "Cuprum",
+            "referencia": "22091",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "piezas": [
+          {
+            "id": "pedidos_combinados-P1",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "1200",
+            "precio_venta_centavos": 21523,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "pedidos_combinados-P2",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "1800",
+            "precio_venta_centavos": 31684,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "pedidos_combinados-P3",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P06",
+            "longitud_mm": "1000",
+            "precio_venta_centavos": 18135,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "pedidos_combinados-P4",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P06",
+            "longitud_mm": "1500",
+            "precio_venta_centavos": 26603,
+            "material_id": "6061-T6"
+          }
+        ],
+        "inventario": [
+          {
+            "id": "I-P06-4000-1",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          }
+        ],
+        "ofertas": [
+          {
+            "id": "V-P06-3000",
+            "perfil_id": "P06",
+            "longitud_mm": "3000",
+            "precio_centavos": 36290,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-4000",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "precio_centavos": 46935,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-6000",
+            "perfil_id": "P06",
+            "longitud_mm": "6000",
+            "precio_centavos": 68226,
+            "material_id": "6061-T6"
+          }
+        ],
+        "maquinas": [
+          {
+            "id": "M01",
+            "disco_inicial_id": "H01",
+            "habilitada": true,
+            "modelo": "R210SMS+",
+            "rpm": 3750,
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "230",
+            "altura_max_mm": "65",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S02",
+              "S12"
+            ]
+          },
+          {
+            "id": "M02",
+            "disco_inicial_id": "H02",
+            "habilitada": true,
+            "modelo": "R255SMS+",
+            "rpm": 2500,
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "300",
+            "altura_max_mm": "80",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S03",
+              "S13"
+            ]
+          },
+          {
+            "id": "M03",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "R355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S04",
+              "S14"
+            ]
+          },
+          {
+            "id": "M04",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S05"
+            ]
+          },
+          {
+            "id": "M05",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355MCS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "165",
+            "altura_max_mm": "100",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "120",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S06",
+              "S15"
+            ]
+          }
+        ],
+        "configuraciones": [
+          {
+            "id": "C01",
+            "maquina_id": "M01",
+            "disco_id": "H01",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "1.7",
+            "avance_mm_min": "180",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 3750,
+            "fuentes": [
+              "S02",
+              "S07",
+              "S12"
+            ]
+          },
+          {
+            "id": "C02",
+            "maquina_id": "M02",
+            "disco_id": "H02",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2",
+            "avance_mm_min": "240",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 2500,
+            "fuentes": [
+              "S03",
+              "S08",
+              "S13"
+            ]
+          },
+          {
+            "id": "C03",
+            "maquina_id": "M03",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S09",
+              "S14"
+            ]
+          },
+          {
+            "id": "C04",
+            "maquina_id": "M03",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S10",
+              "S14"
+            ]
+          },
+          {
+            "id": "C05",
+            "maquina_id": "M03",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S11",
+              "S14"
+            ]
+          },
+          {
+            "id": "C06",
+            "maquina_id": "M04",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S09"
+            ]
+          },
+          {
+            "id": "C07",
+            "maquina_id": "M04",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S10"
+            ]
+          },
+          {
+            "id": "C08",
+            "maquina_id": "M04",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S11"
+            ]
+          },
+          {
+            "id": "C09",
+            "maquina_id": "M05",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S09",
+              "S15"
+            ]
+          },
+          {
+            "id": "C10",
+            "maquina_id": "M05",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S10",
+              "S15"
+            ]
+          },
+          {
+            "id": "C11",
+            "maquina_id": "M05",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S11",
+              "S15"
+            ]
+          }
+        ],
+        "accesorios": [
+          "apoyo_largo",
+          "v_block"
+        ],
+        "parametros": {
+          "carga_ms": 20000,
+          "recarga_ms": 20000,
+          "ajuste_ms": 6000,
+          "sujecion_ms": 8000,
+          "traslado_ms": 25000,
+          "cambio_disco_ms": 120000,
+          "aproximacion_ms": 3000,
+          "pared_referencia_mm": "3.175",
+          "umbral_remanente_mm": "300",
+          "penalizacion_largo": 1,
+          "penalizacion_pequeno": 2
+        },
+        "materiales": [
+          {
+            "id": "6061-T6",
+            "aleacion": "6061",
+            "temple": "T6",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "compatibilidad_materiales": [],
+        "discos": [
+          {
+            "id": "H01",
+            "sku": "R210TCT-24MS",
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "dientes": 24,
+            "kerf_mm": "1.7",
+            "rpm_maximas": 5000,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S07"
+            ]
+          },
+          {
+            "id": "H02",
+            "sku": "R255TCT-28MS",
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "dientes": 28,
+            "kerf_mm": "2",
+            "rpm_maximas": 4500,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S08"
+            ]
+          },
+          {
+            "id": "H03",
+            "sku": "R355TCT-36MS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 36,
+            "kerf_mm": "2.2",
+            "rpm_maximas": 1600,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S09"
+            ]
+          },
+          {
+            "id": "H04",
+            "sku": "A355TCT-80CS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 80,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S10"
+            ]
+          },
+          {
+            "id": "H05",
+            "sku": "A355TCT-100CSMAX",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 100,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S11"
+            ]
+          }
+        ],
+        "procedencia": {
+          "naturaleza": "Escenario académico, no validación industrial",
+          "documento": "Catálogo documental acordado v3; restauración de fichas 1.1",
+          "perfiles_y_configuraciones": "Dimensiones, montajes y matrices documentales. Capacidades como envolventes geométricas académicas; no homologación industrial.",
+          "precios_y_tiempos": "Precios, avances y tiempos auxiliares simulados.",
+          "fuentes": [
+            {
+              "id": "S01",
+              "title": "Cuprum: American Standard Line, tubos",
+              "url": "https://cuprum.com/industrial/productos/asl"
+            },
+            {
+              "id": "S02",
+              "title": "Evolution R210SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r210sms"
+            },
+            {
+              "id": "S03",
+              "title": "Evolution R255SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r255sms"
+            },
+            {
+              "id": "S04",
+              "title": "Evolution R355CPS",
+              "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+            },
+            {
+              "id": "S05",
+              "title": "Evolution S355CPS",
+              "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+            },
+            {
+              "id": "S06",
+              "title": "Evolution S355MCS",
+              "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+            },
+            {
+              "id": "S07",
+              "title": "Disco R210TCT-24MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+            },
+            {
+              "id": "S08",
+              "title": "Disco R255TCT-28MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+            },
+            {
+              "id": "S09",
+              "title": "Disco R355TCT-36MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+            },
+            {
+              "id": "S10",
+              "title": "Disco A355TCT-80CS",
+              "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+            },
+            {
+              "id": "S11",
+              "title": "Disco A355TCT-100CSMAX",
+              "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+            },
+            {
+              "id": "S12",
+              "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+            },
+            {
+              "id": "S13",
+              "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+              "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+            },
+            {
+              "id": "S14",
+              "title": "Manual R355CPS, preparación del corte p. 13",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+            },
+            {
+              "id": "S15",
+              "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+              "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+            },
+            {
+              "id": "S16",
+              "title": "Disco A210TCT-60MS: discrepancia de velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/aluminium-blades/products/210mm-aluminium-blade-60t"
+            },
+            {
+              "id": "S17",
+              "title": "Disco A255TCT-80MS: discrepancia de kerf y velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/all-products/products/evolution-255mm-aluminium-cutting-80t-blade"
+            },
+            {
+              "id": "S18",
+              "title": "Kinkelder, calculadora de tiempo: avance y dimensión; no calibra nuestros valores supuestos",
+              "url": "https://www.kinkelder.com/en/solutions/cutting-time-calculator"
+            }
+          ],
+          "supuestos": [
+            "Solo coincidencia exacta aleación/temple; no sustituciones cruzadas acreditadas.",
+            "UK/EU 220–240 V, 50 Hz; velocidades publicadas para estas variantes, sin extrapolar a otras regiones.",
+            "Orientación rectangular fija: lado mayor sobre mesa.",
+            "Matrices conservadas y contrastadas con las capacidades dimensionales y montaje.",
+            "Las RPM no determinan por sí solas el tiempo simulado."
+          ]
+        },
+        "descripcion": "inventario_escaso"
+      }
+    },
+    {
+      "nombre": "secuencia_medidas",
+      "variante": "base",
+      "pesos": [
+        "0.50",
+        "0.30",
+        "0.20"
+      ],
+      "referencias": {
+        "costo_centavos": 272904,
+        "tiempo_ms": 795732,
+        "fragmentacion": 8
+      },
+      "escenario": {
+        "schema_version": "1.1",
+        "perfiles": [
+          {
+            "id": "P06",
+            "altura_mm": "50.8",
+            "pared_mm": "3.175",
+            "accesorios_requeridos": [],
+            "seccion": "cuadrado",
+            "ancho_mm": "50.8",
+            "fabricante": "Cuprum",
+            "referencia": "22091",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "piezas": [
+          {
+            "id": "secuencia_medidas-P1",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "1000",
+            "precio_venta_centavos": 21523,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "secuencia_medidas-P2",
+            "pedido_id": "PED-A",
+            "cliente_id": "CLI-A",
+            "perfil_id": "P06",
+            "longitud_mm": "1300",
+            "precio_venta_centavos": 31684,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "secuencia_medidas-P3",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P06",
+            "longitud_mm": "1000",
+            "precio_venta_centavos": 18135,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "secuencia_medidas-P4",
+            "pedido_id": "PED-B",
+            "cliente_id": "CLI-B",
+            "perfil_id": "P06",
+            "longitud_mm": "1300",
+            "precio_venta_centavos": 26603,
+            "material_id": "6061-T6"
+          }
+        ],
+        "inventario": [
+          {
+            "id": "I-P06-4000-1",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "I-P06-4000-2",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "material_id": "6061-T6"
+          }
+        ],
+        "ofertas": [
+          {
+            "id": "V-P06-3000",
+            "perfil_id": "P06",
+            "longitud_mm": "3000",
+            "precio_centavos": 36290,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-4000",
+            "perfil_id": "P06",
+            "longitud_mm": "4000",
+            "precio_centavos": 46935,
+            "material_id": "6061-T6"
+          },
+          {
+            "id": "V-P06-6000",
+            "perfil_id": "P06",
+            "longitud_mm": "6000",
+            "precio_centavos": 68226,
+            "material_id": "6061-T6"
+          }
+        ],
+        "maquinas": [
+          {
+            "id": "M01",
+            "disco_inicial_id": "H01",
+            "habilitada": true,
+            "modelo": "R210SMS+",
+            "rpm": 3750,
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "230",
+            "altura_max_mm": "65",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S02",
+              "S12"
+            ]
+          },
+          {
+            "id": "M02",
+            "disco_inicial_id": "H02",
+            "habilitada": true,
+            "modelo": "R255SMS+",
+            "rpm": 2500,
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "300",
+            "altura_max_mm": "80",
+            "cuadrado_max_mm": "0",
+            "redondo_max_mm": "0",
+            "ancho_min_mm": "20",
+            "altura_min_mm": "3",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "admite_redondos": false,
+            "fuentes": [
+              "S03",
+              "S13"
+            ]
+          },
+          {
+            "id": "M03",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "R355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S04",
+              "S14"
+            ]
+          },
+          {
+            "id": "M04",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355CPS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "180",
+            "altura_max_mm": "95",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "130",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S05"
+            ]
+          },
+          {
+            "id": "M05",
+            "disco_inicial_id": "H03",
+            "habilitada": true,
+            "modelo": "S355MCS",
+            "rpm": 1550,
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "ancho_max_mm": "165",
+            "altura_max_mm": "100",
+            "cuadrado_max_mm": "120",
+            "redondo_max_mm": "120",
+            "ancho_min_mm": "0",
+            "altura_min_mm": "0",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "admite_redondos": true,
+            "fuentes": [
+              "S06",
+              "S15"
+            ]
+          }
+        ],
+        "configuraciones": [
+          {
+            "id": "C01",
+            "maquina_id": "M01",
+            "disco_id": "H01",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "1.7",
+            "avance_mm_min": "180",
+            "entrada_minima_mm": "145",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 3750,
+            "fuentes": [
+              "S02",
+              "S07",
+              "S12"
+            ]
+          },
+          {
+            "id": "C02",
+            "maquina_id": "M02",
+            "disco_id": "H02",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2",
+            "avance_mm_min": "240",
+            "entrada_minima_mm": "140",
+            "pieza_minima_mm": "0",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 2500,
+            "fuentes": [
+              "S03",
+              "S08",
+              "S13"
+            ]
+          },
+          {
+            "id": "C03",
+            "maquina_id": "M03",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S09",
+              "S14"
+            ]
+          },
+          {
+            "id": "C04",
+            "maquina_id": "M03",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S10",
+              "S14"
+            ]
+          },
+          {
+            "id": "C05",
+            "maquina_id": "M03",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S04",
+              "S11",
+              "S14"
+            ]
+          },
+          {
+            "id": "C06",
+            "maquina_id": "M04",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S09"
+            ]
+          },
+          {
+            "id": "C07",
+            "maquina_id": "M04",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S10"
+            ]
+          },
+          {
+            "id": "C08",
+            "maquina_id": "M04",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S05",
+              "S11"
+            ]
+          },
+          {
+            "id": "C09",
+            "maquina_id": "M05",
+            "disco_id": "H03",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.2",
+            "avance_mm_min": "300",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S09",
+              "S15"
+            ]
+          },
+          {
+            "id": "C10",
+            "maquina_id": "M05",
+            "disco_id": "H04",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S10",
+              "S15"
+            ]
+          },
+          {
+            "id": "C11",
+            "maquina_id": "M05",
+            "disco_id": "H05",
+            "perfiles_compatibles": [
+              "P06"
+            ],
+            "kerf_mm": "2.4",
+            "avance_mm_min": "360",
+            "entrada_minima_mm": "0",
+            "pieza_minima_mm": "8",
+            "accesorios_requeridos": [
+              "apoyo_largo"
+            ],
+            "habilitada": true,
+            "materiales_compatibles": [
+              "6061-T6"
+            ],
+            "rpm": 1550,
+            "fuentes": [
+              "S06",
+              "S11",
+              "S15"
+            ]
+          }
+        ],
+        "accesorios": [
+          "apoyo_largo",
+          "v_block"
+        ],
+        "parametros": {
+          "carga_ms": 20000,
+          "recarga_ms": 20000,
+          "ajuste_ms": 6000,
+          "sujecion_ms": 8000,
+          "traslado_ms": 25000,
+          "cambio_disco_ms": 120000,
+          "aproximacion_ms": 3000,
+          "pared_referencia_mm": "3.175",
+          "umbral_remanente_mm": "300",
+          "penalizacion_largo": 1,
+          "penalizacion_pequeno": 2
+        },
+        "materiales": [
+          {
+            "id": "6061-T6",
+            "aleacion": "6061",
+            "temple": "T6",
+            "fuentes": [
+              "S01"
+            ]
+          }
+        ],
+        "compatibilidad_materiales": [],
+        "discos": [
+          {
+            "id": "H01",
+            "sku": "R210TCT-24MS",
+            "diametro_mm": "210",
+            "eje_mm": "25.4",
+            "dientes": 24,
+            "kerf_mm": "1.7",
+            "rpm_maximas": 5000,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S07"
+            ]
+          },
+          {
+            "id": "H02",
+            "sku": "R255TCT-28MS",
+            "diametro_mm": "255",
+            "eje_mm": "25.4",
+            "dientes": 28,
+            "kerf_mm": "2",
+            "rpm_maximas": 4500,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S08"
+            ]
+          },
+          {
+            "id": "H03",
+            "sku": "R355TCT-36MS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 36,
+            "kerf_mm": "2.2",
+            "rpm_maximas": 1600,
+            "uso_material": "multimaterial, incluido aluminio",
+            "fuentes": [
+              "S09"
+            ]
+          },
+          {
+            "id": "H04",
+            "sku": "A355TCT-80CS",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 80,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S10"
+            ]
+          },
+          {
+            "id": "H05",
+            "sku": "A355TCT-100CSMAX",
+            "diametro_mm": "355",
+            "eje_mm": "25.4",
+            "dientes": 100,
+            "kerf_mm": "2.4",
+            "rpm_maximas": 1600,
+            "uso_material": "aluminio",
+            "fuentes": [
+              "S11"
+            ]
+          }
+        ],
+        "procedencia": {
+          "naturaleza": "Escenario académico, no validación industrial",
+          "documento": "Catálogo documental acordado v3; restauración de fichas 1.1",
+          "perfiles_y_configuraciones": "Dimensiones, montajes y matrices documentales. Capacidades como envolventes geométricas académicas; no homologación industrial.",
+          "precios_y_tiempos": "Precios, avances y tiempos auxiliares simulados.",
+          "fuentes": [
+            {
+              "id": "S01",
+              "title": "Cuprum: American Standard Line, tubos",
+              "url": "https://cuprum.com/industrial/productos/asl"
+            },
+            {
+              "id": "S02",
+              "title": "Evolution R210SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r210sms"
+            },
+            {
+              "id": "S03",
+              "title": "Evolution R255SMS+",
+              "url": "https://shop.evolutionpowertools.com/products/r255sms"
+            },
+            {
+              "id": "S04",
+              "title": "Evolution R355CPS",
+              "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+            },
+            {
+              "id": "S05",
+              "title": "Evolution S355CPS",
+              "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+            },
+            {
+              "id": "S06",
+              "title": "Evolution S355MCS",
+              "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+            },
+            {
+              "id": "S07",
+              "title": "Disco R210TCT-24MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+            },
+            {
+              "id": "S08",
+              "title": "Disco R255TCT-28MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+            },
+            {
+              "id": "S09",
+              "title": "Disco R355TCT-36MS",
+              "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+            },
+            {
+              "id": "S10",
+              "title": "Disco A355TCT-80CS",
+              "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+            },
+            {
+              "id": "S11",
+              "title": "Disco A355TCT-100CSMAX",
+              "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+            },
+            {
+              "id": "S12",
+              "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+            },
+            {
+              "id": "S13",
+              "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+              "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+            },
+            {
+              "id": "S14",
+              "title": "Manual R355CPS, preparación del corte p. 13",
+              "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+            },
+            {
+              "id": "S15",
+              "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+              "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+            },
+            {
+              "id": "S16",
+              "title": "Disco A210TCT-60MS: discrepancia de velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/aluminium-blades/products/210mm-aluminium-blade-60t"
+            },
+            {
+              "id": "S17",
+              "title": "Disco A255TCT-80MS: discrepancia de kerf y velocidad",
+              "url": "https://shop.evolutionpowertools.com/collections/all-products/products/evolution-255mm-aluminium-cutting-80t-blade"
+            },
+            {
+              "id": "S18",
+              "title": "Kinkelder, calculadora de tiempo: avance y dimensión; no calibra nuestros valores supuestos",
+              "url": "https://www.kinkelder.com/en/solutions/cutting-time-calculator"
+            }
+          ],
+          "supuestos": [
+            "Solo coincidencia exacta aleación/temple; no sustituciones cruzadas acreditadas.",
+            "UK/EU 220–240 V, 50 Hz; velocidades publicadas para estas variantes, sin extrapolar a otras regiones.",
+            "Orientación rectangular fija: lado mayor sobre mesa.",
+            "Matrices conservadas y contrastadas con las capacidades dimensionales y montaje.",
+            "Las RPM no determinan por sí solas el tiempo simulado."
+          ]
+        },
+        "descripcion": "secuencia_medidas"
+      }
+    }
+  ],
+  "exacto": {
+    "escenario": {
+      "schema_version": "1.1",
+      "perfiles": [
+        {
+          "id": "P06",
+          "altura_mm": "50.8",
+          "pared_mm": "3.175",
+          "accesorios_requeridos": [],
+          "seccion": "cuadrado",
+          "ancho_mm": "50.8",
+          "fabricante": "Cuprum",
+          "referencia": "22091",
+          "fuentes": [
+            "S01"
+          ]
+        }
+      ],
+      "piezas": [
+        {
+          "id": "borde_kerf-P1",
+          "pedido_id": "PED-A",
+          "cliente_id": "CLI-A",
+          "perfil_id": "P06",
+          "longitud_mm": "1000",
+          "precio_venta_centavos": 21523,
+          "material_id": "6061-T6"
+        },
+        {
+          "id": "borde_kerf-P2",
+          "pedido_id": "PED-A",
+          "cliente_id": "CLI-A",
+          "perfil_id": "P06",
+          "longitud_mm": "996.6",
+          "precio_venta_centavos": 31684,
+          "material_id": "6061-T6"
+        }
+      ],
+      "inventario": [
+        {
+          "id": "I-BORDE",
+          "perfil_id": "P06",
+          "longitud_mm": "2000",
+          "material_id": "6061-T6"
+        }
+      ],
+      "ofertas": [
+        {
+          "id": "V-BORDE",
+          "perfil_id": "P06",
+          "longitud_mm": "2000",
+          "precio_centavos": 18000,
+          "material_id": "6061-T6"
+        },
+        {
+          "id": "V-LARGA",
+          "perfil_id": "P06",
+          "longitud_mm": "4000",
+          "precio_centavos": 32000,
+          "material_id": "6061-T6"
+        }
+      ],
+      "maquinas": [
+        {
+          "id": "M01",
+          "disco_inicial_id": "H01",
+          "habilitada": true,
+          "modelo": "R210SMS+",
+          "rpm": 3750,
+          "diametro_mm": "210",
+          "eje_mm": "25.4",
+          "ancho_max_mm": "230",
+          "altura_max_mm": "65",
+          "cuadrado_max_mm": "0",
+          "redondo_max_mm": "0",
+          "ancho_min_mm": "20",
+          "altura_min_mm": "3",
+          "entrada_minima_mm": "145",
+          "pieza_minima_mm": "0",
+          "admite_redondos": false,
+          "fuentes": [
+            "S02",
+            "S12"
+          ]
+        },
+        {
+          "id": "M05",
+          "disco_inicial_id": "H03",
+          "habilitada": true,
+          "modelo": "S355MCS",
+          "rpm": 1550,
+          "diametro_mm": "355",
+          "eje_mm": "25.4",
+          "ancho_max_mm": "165",
+          "altura_max_mm": "100",
+          "cuadrado_max_mm": "120",
+          "redondo_max_mm": "120",
+          "ancho_min_mm": "0",
+          "altura_min_mm": "0",
+          "entrada_minima_mm": "0",
+          "pieza_minima_mm": "8",
+          "admite_redondos": true,
+          "fuentes": [
+            "S06",
+            "S15"
+          ]
+        }
+      ],
+      "configuraciones": [
+        {
+          "id": "C01",
+          "maquina_id": "M01",
+          "disco_id": "H01",
+          "perfiles_compatibles": [
+            "P06"
+          ],
+          "kerf_mm": "1.7",
+          "avance_mm_min": "180",
+          "entrada_minima_mm": "145",
+          "pieza_minima_mm": "0",
+          "accesorios_requeridos": [
+            "apoyo_largo"
+          ],
+          "habilitada": true,
+          "materiales_compatibles": [
+            "6061-T6"
+          ],
+          "rpm": 3750,
+          "fuentes": [
+            "S02",
+            "S07",
+            "S12"
+          ]
+        },
+        {
+          "id": "C09",
+          "maquina_id": "M05",
+          "disco_id": "H03",
+          "perfiles_compatibles": [
+            "P06"
+          ],
+          "kerf_mm": "2.2",
+          "avance_mm_min": "300",
+          "entrada_minima_mm": "0",
+          "pieza_minima_mm": "8",
+          "accesorios_requeridos": [
+            "apoyo_largo"
+          ],
+          "habilitada": true,
+          "materiales_compatibles": [
+            "6061-T6"
+          ],
+          "rpm": 1550,
+          "fuentes": [
+            "S06",
+            "S09",
+            "S15"
+          ]
+        }
+      ],
+      "accesorios": [
+        "apoyo_largo",
+        "v_block"
+      ],
+      "parametros": {
+        "carga_ms": 20000,
+        "recarga_ms": 20000,
+        "ajuste_ms": 6000,
+        "sujecion_ms": 8000,
+        "traslado_ms": 25000,
+        "cambio_disco_ms": 120000,
+        "aproximacion_ms": 3000,
+        "pared_referencia_mm": "3.175",
+        "umbral_remanente_mm": "300",
+        "penalizacion_largo": 1,
+        "penalizacion_pequeno": 2
+      },
+      "materiales": [
+        {
+          "id": "6061-T6",
+          "aleacion": "6061",
+          "temple": "T6",
+          "fuentes": [
+            "S01"
+          ]
+        }
+      ],
+      "compatibilidad_materiales": [],
+      "discos": [
+        {
+          "id": "H01",
+          "sku": "R210TCT-24MS",
+          "diametro_mm": "210",
+          "eje_mm": "25.4",
+          "dientes": 24,
+          "kerf_mm": "1.7",
+          "rpm_maximas": 5000,
+          "uso_material": "multimaterial, incluido aluminio",
+          "fuentes": [
+            "S07"
+          ]
+        },
+        {
+          "id": "H02",
+          "sku": "R255TCT-28MS",
+          "diametro_mm": "255",
+          "eje_mm": "25.4",
+          "dientes": 28,
+          "kerf_mm": "2",
+          "rpm_maximas": 4500,
+          "uso_material": "multimaterial, incluido aluminio",
+          "fuentes": [
+            "S08"
+          ]
+        },
+        {
+          "id": "H03",
+          "sku": "R355TCT-36MS",
+          "diametro_mm": "355",
+          "eje_mm": "25.4",
+          "dientes": 36,
+          "kerf_mm": "2.2",
+          "rpm_maximas": 1600,
+          "uso_material": "multimaterial, incluido aluminio",
+          "fuentes": [
+            "S09"
+          ]
+        },
+        {
+          "id": "H04",
+          "sku": "A355TCT-80CS",
+          "diametro_mm": "355",
+          "eje_mm": "25.4",
+          "dientes": 80,
+          "kerf_mm": "2.4",
+          "rpm_maximas": 1600,
+          "uso_material": "aluminio",
+          "fuentes": [
+            "S10"
+          ]
+        },
+        {
+          "id": "H05",
+          "sku": "A355TCT-100CSMAX",
+          "diametro_mm": "355",
+          "eje_mm": "25.4",
+          "dientes": 100,
+          "kerf_mm": "2.4",
+          "rpm_maximas": 1600,
+          "uso_material": "aluminio",
+          "fuentes": [
+            "S11"
+          ]
+        }
+      ],
+      "procedencia": {
+        "naturaleza": "Escenario académico, no validación industrial",
+        "documento": "Catálogo documental acordado v3; restauración de fichas 1.1",
+        "perfiles_y_configuraciones": "Dimensiones, montajes y matrices documentales. Capacidades como envolventes geométricas académicas; no homologación industrial.",
+        "precios_y_tiempos": "Precios, avances y tiempos auxiliares simulados.",
+        "fuentes": [
+          {
+            "id": "S01",
+            "title": "Cuprum: American Standard Line, tubos",
+            "url": "https://cuprum.com/industrial/productos/asl"
+          },
+          {
+            "id": "S02",
+            "title": "Evolution R210SMS+",
+            "url": "https://shop.evolutionpowertools.com/products/r210sms"
+          },
+          {
+            "id": "S03",
+            "title": "Evolution R255SMS+",
+            "url": "https://shop.evolutionpowertools.com/products/r255sms"
+          },
+          {
+            "id": "S04",
+            "title": "Evolution R355CPS",
+            "url": "https://shop.evolutionpowertools.com/products/r355cps-355mm-tct-multi-material-cutting-chop-saw"
+          },
+          {
+            "id": "S05",
+            "title": "Evolution S355CPS",
+            "url": "https://shop.evolutionpowertools.com/collections/metal-working-range/products/s355cps-355mm-chop-saw-with-mild-steel-cutting-tct-blade"
+          },
+          {
+            "id": "S06",
+            "title": "Evolution S355MCS",
+            "url": "https://shop.evolutionpowertools.com/products/evolution-s355mcs-mitre-cutting-chop-saw"
+          },
+          {
+            "id": "S07",
+            "title": "Disco R210TCT-24MS",
+            "url": "https://shop.evolutionpowertools.com/products/rageblade210multi"
+          },
+          {
+            "id": "S08",
+            "title": "Disco R255TCT-28MS",
+            "url": "https://shop.evolutionpowertools.com/products/rageblade255multi"
+          },
+          {
+            "id": "S09",
+            "title": "Disco R355TCT-36MS",
+            "url": "https://shop.evolutionpowertools.com/products/rageblade355multi"
+          },
+          {
+            "id": "S10",
+            "title": "Disco A355TCT-80CS",
+            "url": "https://shop.evolutionpowertools.com/products/80tblade14"
+          },
+          {
+            "id": "S11",
+            "title": "Disco A355TCT-100CSMAX",
+            "url": "https://shop.evolutionpowertools.com/products/evomax-aluminium-cutting-355mm-100t-cermet-blade-from-evolution"
+          },
+          {
+            "id": "S12",
+            "title": "Manual R210SMS/R210SMS+, especificaciones p. 3",
+            "url": "https://evolutionpowertools.com/downloads/manuals/build/r210sms/book3.pdf"
+          },
+          {
+            "id": "S13",
+            "title": "Manual R255SMS/R255SMS+, especificaciones p. 69 en español",
+            "url": "https://www.evolutionpowertools.com/downloads/manuals/2025/052.pdf"
+          },
+          {
+            "id": "S14",
+            "title": "Manual R355CPS, preparación del corte p. 13",
+            "url": "https://evolutionpowertools.com/downloads/manuals/build/r355cps/book1.pdf"
+          },
+          {
+            "id": "S15",
+            "title": "Manual S355MCS, uso previsto p. 7 y discos de repuesto p. 72",
+            "url": "https://evolutionpowertools.com/downloads/manuals/steel/s355mcs/book3.pdf"
+          },
+          {
+            "id": "S16",
+            "title": "Disco A210TCT-60MS: discrepancia de velocidad",
+            "url": "https://shop.evolutionpowertools.com/collections/aluminium-blades/products/210mm-aluminium-blade-60t"
+          },
+          {
+            "id": "S17",
+            "title": "Disco A255TCT-80MS: discrepancia de kerf y velocidad",
+            "url": "https://shop.evolutionpowertools.com/collections/all-products/products/evolution-255mm-aluminium-cutting-80t-blade"
+          },
+          {
+            "id": "S18",
+            "title": "Kinkelder, calculadora de tiempo: avance y dimensión; no calibra nuestros valores supuestos",
+            "url": "https://www.kinkelder.com/en/solutions/cutting-time-calculator"
+          }
+        ],
+        "supuestos": [
+          "Solo coincidencia exacta aleación/temple; no sustituciones cruzadas acreditadas.",
+          "UK/EU 220–240 V, 50 Hz; velocidades publicadas para estas variantes, sin extrapolar a otras regiones.",
+          "Orientación rectangular fija: lado mayor sobre mesa.",
+          "Matrices conservadas y contrastadas con las capacidades dimensionales y montaje.",
+          "Las RPM no determinan por sí solas el tiempo simulado."
+        ]
+      },
+      "descripcion": "borde_kerf"
+    },
+    "nodos": 89,
+    "evaluaciones": 76,
+    "exhaustivo": true,
+    "frente": [
+      [
+        0,
+        87866,
+        0
+      ],
+      [
+        32000,
+        74320,
+        1
+      ]
+    ]
+  },
+  "limites": [
+    "La heurística evalúa un plan: no equivale al presupuesto evolutivo.",
+    "J compara recomendaciones; no mide por sí solo la cobertura del frente.",
+    "No se compara contra el AG escalar histórico: su constructor es distinto.",
+    "Solo la instancia marcada exhaustiva tiene un frente exacto certificado."
+  ]
+}

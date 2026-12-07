@@ -5,6 +5,9 @@
 constructor anteriores. `app_anterior.py` conserva el flujo previo como
 referencia, con sus pruebas en `tests/test_app.py`.
 
+La restauración de materiales, fichas, trazabilidad, cancelación y protocolo
+vigente se detalla en [RESTAURACION_MODELO.md](RESTAURACION_MODELO.md).
+
 ## Recorrido de una ejecución
 
 1. Se cargan perfiles, inventario, ofertas, configuraciones y estados iniciales.
@@ -98,7 +101,7 @@ en Resumen y alternativas; las descargas siguen disponibles para el plan elegido
 
 ## Pedidos y recursos en la interfaz
 
-El editor captura pedido, cliente, perfil, longitud, cantidad y precio de
+El editor captura pedido, cliente, perfil, material (aleación–temple), longitud, cantidad y precio de
 venta unitario. Una fila puede expandirse en varias piezas; dos pedidos pueden
 compartir una barra. El generador de pedidos usa su propio RNG, independiente
 del AG. Al reutilizar sin cambios un escenario importado, la app conserva sus

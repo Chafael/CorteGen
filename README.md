@@ -44,6 +44,23 @@ La vista 3D descuenta el kerf de cada operación. Agrupa la representación por
 barra y no reproduce los traslados, estaciones ni duraciones reales; el orden
 operativo correcto aparece en la hoja de corte y la tabla de eventos.
 
+## Materiales, fichas y cancelación
+
+Pedidos e Inventario incluyen **material (aleación–temple)**. Las barras,
+compras y remanentes conservan esa identidad; perfil y material se comprueban
+por separado. La base restaurada documenta 6061-T6 y no inventa sustituciones.
+Base de conocimiento muestra las fichas completas, matrices y fuentes.
+
+La búsqueda deja disponible la navegación y el botón **Cancelar búsqueda**.
+La cancelación conserva los planes completos de la última generación terminada.
+Los resultados distinguen presupuesto solicitado y generaciones completadas.
+
+Los JSON de ejecución y el Excel conservan material, fichas, supuestos y
+fuentes; los eventos muestran el estado de disco y medida antes/después.
+Importaciones antiguas sin material explícito deben completarlo antes de usarse.
+
+Detalle y límites: [restauración del modelo](docs/RESTAURACION_MODELO.md).
+
 ## Qué decide y qué compara
 
 - **p:** orden de incorporación y ejecución de las piezas.
@@ -134,3 +151,15 @@ comparación experimental de rendimiento.
 `tests/test_app.py` verifica esa versión. La aplicación vigente se abre con
 `app.py`. Los módulos anteriores del taller, el protocolo y sus cifras quedan
 como referencia histórica; no certifican el comportamiento del modelo nuevo.
+
+## Protocolo del modelo vigente
+
+```bash
+python -m experimentos.protocolo_rectificado --piloto
+python -m experimentos.protocolo_rectificado --sensibilidad
+```
+
+El piloto usa P=12/G=8 y 30 semillas en seis familias; el comando sin `--piloto`
+usa P=100/G=200. NSGA-II y azar tienen el mismo presupuesto. La heurística y la
+enumeración exacta pequeña utilizan también el modelo nuevo. No confundir este
+protocolo con `experimentos.ejecutar_protocolo`, que conserva el modelo histórico.

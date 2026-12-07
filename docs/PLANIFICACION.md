@@ -1,3 +1,7 @@
+> Actualización: el esquema 1.1 restaura materiales y fichas técnicas. Ver
+> [restauración y límites](RESTAURACION_MODELO.md) para compatibilidad,
+> trazabilidad, cancelación y protocolo del modelo vigente.
+
 # Modelo rectificado: constructor y evaluador
 
 Este núcleo implementa el modelo de cortes acordado y alimenta el motor NSGA-II. Se puede ejecutar y verificar sin Streamlit, sin generar una
