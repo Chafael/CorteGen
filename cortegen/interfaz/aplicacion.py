@@ -13,17 +13,22 @@ from cortegen.planificacion.entrada_json import (
     documento_desde_json,
     escenario_desde_dict,
 )
-from cortegen.planificacion.evolucion import ConfigAG, ejecutar_ag
+from cortegen.planificacion.evolucion import ConfigAG
 from cortegen.planificacion.pedidos import (
     construir_lote,
     expandir_lineas,
     generar_pedidos,
     lineas_del_escenario,
 )
+from cortegen.planificacion.reglas import validar_escenario
 from cortegen.planificacion.unidades import milisegundos
 
+from .columnas import columna_material, columna_perfil
+from .conocimiento import mostrar_conocimiento
+from .ejecucion import mostrar_progreso
 from .inventario import barras_desde_filas, filas_inventario
 from .resultados import mostrar_resultados
+from .trabajo import TrabajoAG
 
 DATOS = Path(__file__).resolve().parents[2] / "datos" / "planificacion"
 ESCENARIOS = {
@@ -137,125 +142,6 @@ def _herramientas_y_tiempos(base, identidad):
     )
 
 
-def _conocimiento(base):
-    st.header("Base de conocimiento")
-    st.caption(
-        "Consulta independiente. Los precios y tiempos son supuestos académicos; "
-        "los catálogos y matrices son datos de entrada, no decisiones del AG."
-    )
-    perfiles, compras, herramientas, compatibilidad, tiempos = st.tabs(
-        [
-            "Perfiles",
-            "Catálogo de compras",
-            "Herramientas y máquinas",
-            "Compatibilidad",
-            "Tiempos de referencia",
-        ]
-    )
-    with perfiles:
-        st.dataframe(
-            pd.DataFrame(
-                [
-                    dict(
-                        perfil=p.id,
-                        altura_mm=float(p.altura_mm),
-                        pared_mm=float(p.pared_mm),
-                        accesorios=", ".join(sorted(p.accesorios_requeridos)),
-                    )
-                    for p in base.perfiles
-                ]
-            ),
-            hide_index=True,
-            width="stretch",
-        )
-    with compras:
-        st.info(
-            "Disponibilidad comercial ilimitada. El inventario del taller se administra por separado."
-        )
-        st.dataframe(
-            pd.DataFrame(
-                [
-                    dict(
-                        id=f.id,
-                        perfil=f.perfil_id,
-                        longitud_mm=f.longitud_cmm / 100,
-                        precio_MXN=f.precio_centavos / 100,
-                    )
-                    for f in base.ofertas
-                ]
-            ),
-            hide_index=True,
-            width="stretch",
-        )
-    with herramientas:
-        st.dataframe(
-            pd.DataFrame(
-                [
-                    dict(maquina=m.id, disco_inicial=m.disco_inicial_id, habilitada=m.habilitada)
-                    for m in base.maquinas
-                ]
-            ),
-            hide_index=True,
-            width="stretch",
-        )
-        st.dataframe(
-            pd.DataFrame(
-                [
-                    dict(
-                        configuracion=c.id,
-                        maquina=c.maquina_id,
-                        disco=c.disco_id,
-                        kerf_mm=c.kerf_cmm / 100,
-                        avance_simulado_mm_min=float(c.avance_mm_min),
-                        entrada_minima_mm=c.entrada_minima_cmm / 100,
-                        pieza_minima_mm=c.pieza_minima_cmm / 100,
-                    )
-                    for c in base.configuraciones
-                ]
-            ),
-            hide_index=True,
-            width="stretch",
-        )
-    with compatibilidad:
-        matriz = pd.DataFrame(
-            {
-                c.id: [int(p.id in c.perfiles_compatibles) for p in base.perfiles]
-                for c in base.configuraciones
-            },
-            index=[p.id for p in base.perfiles],
-        )
-        st.subheader("Compatibilidad perfil / configuración")
-        st.dataframe(matriz, width="stretch")
-        st.caption(
-            "La matriz es parte del escenario aprobado; además se aplican mínimos, habilitación de máquinas y accesorios disponibles. Precios y tiempos son supuestos académicos."
-        )
-    with tiempos:
-        st.dataframe(
-            pd.DataFrame(
-                [
-                    dict(operacion=nombre, segundos=getattr(base.parametros, nombre) / 1000)
-                    for nombre in (
-                        "carga_ms",
-                        "recarga_ms",
-                        "ajuste_ms",
-                        "sujecion_ms",
-                        "traslado_ms",
-                        "cambio_disco_ms",
-                        "aproximacion_ms",
-                    )
-                ]
-            ),
-            hide_index=True,
-            width="stretch",
-        )
-        st.caption(
-            "Valores de referencia del escenario. Los ajustes de esta ejecución están en Configuración y ejecución."
-        )
-        st.write(
-            "Corte simulado: aproximación + 60 × altura / avance × pared / pared de referencia."
-        )
-
-
 def _inventario(base):
     st.header("Inventario")
     st.caption(
@@ -264,7 +150,8 @@ def _inventario(base):
     )
     frame = st.data_editor(
         pd.DataFrame(
-            st.session_state.existencias, columns=["id", "perfil", "longitud_mm", "cantidad"]
+            st.session_state.existencias,
+            columns=["id", "perfil", "material", "longitud_mm", "cantidad"],
         ),
         num_rows="dynamic",
         hide_index=True,
@@ -272,9 +159,8 @@ def _inventario(base):
         key=f"inventario_{st.session_state.revision_fuente}",
         column_config={
             "id": st.column_config.TextColumn("ID o prefijo", required=True),
-            "perfil": st.column_config.SelectboxColumn(
-                "Perfil", options=[p.id for p in base.perfiles], required=True
-            ),
+            "perfil": columna_perfil(base),
+            "material": columna_material(base),
             "longitud_mm": st.column_config.NumberColumn(
                 "Longitud (mm)", min_value=0.01, step=0.01, required=True
             ),
@@ -314,7 +200,15 @@ def _pedidos(base):
     frame = st.data_editor(
         pd.DataFrame(
             st.session_state.lineas,
-            columns=["pedido", "cliente", "perfil", "longitud_mm", "cantidad", "precio_venta_mxn"],
+            columns=[
+                "pedido",
+                "cliente",
+                "perfil",
+                "material",
+                "longitud_mm",
+                "cantidad",
+                "precio_venta_mxn",
+            ],
         ),
         num_rows="dynamic",
         hide_index=True,
@@ -323,9 +217,8 @@ def _pedidos(base):
         column_config={
             "pedido": st.column_config.TextColumn("Pedido", required=True),
             "cliente": st.column_config.TextColumn("Cliente", required=True),
-            "perfil": st.column_config.SelectboxColumn(
-                "Perfil", options=[p.id for p in base.perfiles], required=True
-            ),
+            "perfil": columna_perfil(base),
+            "material": columna_material(base),
             "longitud_mm": st.column_config.NumberColumn(
                 "Longitud (mm)", min_value=0.01, step=0.01, required=True
             ),
@@ -371,7 +264,7 @@ def mostrar_aplicacion():
         except (ValueError, OSError) as exc:
             st.error(f"No se pudo cargar el escenario: {exc}")
             return
-        _conocimiento(base)
+        mostrar_conocimiento(base)
     if st.session_state.get("fuente_actual") != identidad:
         st.session_state.fuente_actual = identidad
         st.session_state.lineas = lineas_del_escenario(base)
@@ -413,36 +306,35 @@ def mostrar_aplicacion():
             "Optimizar lote",
             type="primary",
             key="optimizar",
-            disabled=pesos is None or not inventario_valido or not pedidos_validos,
+            disabled=pesos is None
+            or not inventario_valido
+            or not pedidos_validos
+            or st.session_state.get("trabajo_ag") is not None,
         ):
             try:
                 escenario = (
                     base if filas == lineas_del_escenario(base) else construir_lote(base, filas)
                 )
-                avance = st.progress(0, text="Preparando población inicial…")
-
-                def progreso(g, total):
-                    avance.progress(g / total if total else 1.0, text=f"Generación {g} de {total}")
-
-                with st.spinner("Buscando planes con NSGA-II…"):
-                    resultado = ejecutar_ag(
-                        escenario, config, al_avanzar=progreso, pesos_historial=pesos
-                    )
-                st.session_state.ejecucion = resultado
-                st.session_state.firma_ejecucion = firma
-                st.session_state.pop("plan_seleccionado", None)
-                st.success(
-                    "Búsqueda terminada. Todos los planes mostrados atienden el lote completo."
-                )
+                validar_escenario(escenario)
+                st.session_state.error_busqueda = None
+                st.session_state.trabajo_ag = TrabajoAG(escenario, config, pesos, firma).iniciar()
+                st.rerun()
             except ValueError as exc:
                 st.error(str(exc))
+        if st.session_state.get("error_busqueda"):
+            st.error(st.session_state.error_busqueda)
+        mostrar_progreso()
         with st.expander("Cómo funciona la búsqueda"):
             st.write(
                 "p decide el orden; a reutiliza una barra abierta o abre otra; s selecciona la fuente completa; h elige una configuración compatible. NSGA-II compara C/T/F por rango y diversidad. J recomienda al terminar."
             )
     with resultados:
         resultado = st.session_state.get("ejecucion")
-        if resultado is None:
+        if st.session_state.get("trabajo_ag") is not None:
+            st.info(
+                "Hay una búsqueda en curso. Consulta su progreso o cancélala en Configuración y ejecución."
+            )
+        elif resultado is None:
             st.info("Completa Pedidos y Configuración y ejecución; después pulsa Optimizar lote.")
         elif (
             not inventario_valido

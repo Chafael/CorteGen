@@ -39,6 +39,8 @@ def main(argv=None) -> int:
             if not isinstance(original, dict):
                 raise ValueError("config debe ser un objeto JSON.")
             configuracion = dict(original)
+            if str(datos.get("motivo_parada", "")).startswith("cancelado"):
+                configuracion["generaciones"] = datos["generaciones_completadas"]
             for campo in ("poblacion", "generaciones", "semilla"):
                 valor = getattr(args, campo)
                 if valor is not None:

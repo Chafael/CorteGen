@@ -29,6 +29,13 @@ def mostrar_resultados(resultado, pesos, tarifa_centavos_h):
         f"{len(escenario.piezas)} piezas · {len({p.pedido_id for p in escenario.piezas})} pedidos · "
         f"{resultado.evaluaciones:,} evaluaciones · {resultado.tiempo_computo_s:.2f} s de cómputo"
     )
+    if resultado.motivo_parada.startswith("cancelado"):
+        st.warning(
+            "Búsqueda cancelada. Estos planes atienden todo el lote; la exploración terminó antes de agotar su presupuesto."
+        )
+    st.caption(
+        f"Generaciones completadas: {len(resultado.historial) - 1} de {resultado.config.generaciones}. Motivo: {resultado.motivo_parada}."
+    )
     if len(alternativas) < 3:
         st.info(
             f"Se encontraron {len(alternativas)} planes físicos distintos en el archivo no dominado; se muestran los disponibles."

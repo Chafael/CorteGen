@@ -17,6 +17,17 @@ def iniciar():
     return app
 
 
+def esperar_busqueda(app):
+    try:
+        trabajo = app.session_state["trabajo_ag"]
+    except KeyError:
+        trabajo = None
+    if trabajo is not None:
+        assert trabajo.esperar(30)
+        app.run()
+    return app
+
+
 def sin_errores(app):
     assert not app.exception, [x.value for x in app.exception]
     assert not app.error, [x.value for x in app.error]
@@ -25,6 +36,7 @@ def sin_errores(app):
 def test_capturar_lote_optimizar_y_revisar_alternativas():
     app = iniciar()
     app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
     sin_errores(app)
     r = app.session_state["ejecucion"]
     assert r.evaluaciones == 48 and len({p.pedido_id for p in r.escenario.piezas}) == 2
@@ -44,6 +56,7 @@ def test_generar_varios_pedidos_y_optimizarlos_juntos():
     app.button(key="generar_pedidos").click().run()
     assert len({f["pedido"] for f in app.session_state["lineas"]}) == 3
     app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
     sin_errores(app)
     assert len({p.pedido_id for p in app.session_state["ejecucion"].escenario.piezas}) == 3
 
@@ -51,6 +64,7 @@ def test_generar_varios_pedidos_y_optimizarlos_juntos():
 def test_cambiar_pesos_recomienda_sin_ejecutar_el_ag():
     app = iniciar()
     app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
     r = app.session_state["ejecucion"]
     app.number_input(key="peso_C").set_value(10)
     app.number_input(key="peso_T").set_value(70)
@@ -65,6 +79,7 @@ def test_herramientas_no_disponibles_rechazan_el_lote():
     app = iniciar()
     app.multiselect(key="herramientas_catalogo_base.json").set_value([]).run()
     app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
     assert not app.exception
     assert any("cobertura comercial" in x.value for x in app.error)
     assert app.session_state["ejecucion"] is None
@@ -73,6 +88,7 @@ def test_herramientas_no_disponibles_rechazan_el_lote():
 def test_cambiar_pedidos_no_muestra_resultados_antiguos_como_nuevos():
     app = iniciar()
     app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
     filas = [dict(f) for f in app.session_state["lineas"]]
     filas[0]["cantidad"] += 1
     app.session_state["lineas"] = filas
@@ -110,6 +126,7 @@ def test_pestanas_separan_consulta_captura_ejecucion_y_resultados():
     assert [b.key for b in pestaña(app, "Pedidos").button] == ["generar_pedidos"]
     assert not pestaña(app, "Resultados").selectbox
     app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
     sin_errores(app)
     assert len(pestaña(app, "Resumen y alternativas").metric) == 4
     assert pestaña(app, "Visualización 3D").checkbox(key="vista_3d")
@@ -120,6 +137,7 @@ def test_pestanas_separan_consulta_captura_ejecucion_y_resultados():
 def test_editar_inventario_invalida_resultado_y_nueva_ejecucion_usa_existencias():
     app = iniciar()
     app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
     anterior = app.session_state["ejecucion"]
     key = f"inventario_{app.session_state['revision_fuente']}"
     app.session_state[key] = {
@@ -133,6 +151,7 @@ def test_editar_inventario_invalida_resultado_y_nueva_ejecucion_usa_existencias(
     assert not pestaña(app, "Resultados").metric
     assert app.session_state["ejecucion"] == anterior
     app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
     sin_errores(app)
     nuevo = app.session_state["ejecucion"]
     assert len(nuevo.escenario.inventario) == len(anterior.escenario.inventario) + 1
@@ -154,3 +173,58 @@ def test_inventario_invalido_no_se_usa_como_existencias_validas():
     assert not app.exception
     assert any("entero positivo" in x.value for x in pestaña(app, "Inventario").error)
     assert app.button(key="optimizar").disabled
+
+
+def test_cancelar_desde_la_interfaz_entrega_planes_completos(monkeypatch):
+    from threading import Event
+
+    from cortegen.interfaz import trabajo as modulo
+    from cortegen.planificacion.verificacion import verificar_plan
+
+    llegado, liberar = Event(), Event()
+    ejecutar_original = modulo.ejecutar_ag
+
+    def ejecutar_controlado(escenario, config, **kwargs):
+        avanzar_original = kwargs["al_avanzar"]
+
+        def avanzar(g, total):
+            avanzar_original(g, total)
+            if g == 0:
+                llegado.set()
+                assert liberar.wait(10)
+
+        kwargs["al_avanzar"] = avanzar
+        return ejecutar_original(escenario, config, **kwargs)
+
+    monkeypatch.setattr(modulo, "ejecutar_ag", ejecutar_controlado)
+    app = iniciar()
+    app.number_input(key="generaciones").set_value(200)
+    app.button(key="optimizar").click().run()
+    try:
+        assert llegado.wait(10)
+        assert app.button(key="optimizar").disabled
+        app.button(key="cancelar_busqueda").click().run()
+        sin_errores(app)
+    finally:
+        liberar.set()
+    esperar_busqueda(app)
+    sin_errores(app)
+    resultado = app.session_state["ejecucion"]
+    assert resultado.motivo_parada.startswith("cancelado")
+    assert resultado.evaluaciones == 12
+    assert any("cancelada" in w.value for w in pestaña(app, "Resultados").warning)
+    for ind in resultado.archivo:
+        verificar_plan(resultado.escenario, ind.plan)
+
+
+def test_materiales_y_fuentes_estan_en_consulta_y_en_resultados():
+    app = iniciar()
+    assert pestaña(app, "Materiales") and pestaña(app, "Fuentes documentales")
+    assert "material" in app.session_state["lineas"][0]
+    assert "material" in app.session_state["existencias"][0]
+    app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
+    sin_errores(app)
+    tablas = pestaña(app, "Plan de corte").dataframe
+    assert "material_requerido" in tablas[0].value.columns
+    assert "aleacion" in tablas[0].value.columns and "temple" in tablas[0].value.columns

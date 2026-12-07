@@ -170,7 +170,11 @@ def _registro(g, poblacion, archivo, atributos, evaluaciones, referencias, pesos
 
 
 def ejecutar_ag(
-    escenario: Escenario, config: ConfigAG = ConfigAG(), al_avanzar=None, pesos_historial=PESOS_BASE
+    escenario: Escenario,
+    config: ConfigAG = ConfigAG(),
+    al_avanzar=None,
+    pesos_historial=PESOS_BASE,
+    debe_cancelar=None,
 ) -> ResultadoAG:
     """P iniciales + P hijos por generación; archivo observa todos, no alimenta torneos.
 
@@ -204,7 +208,11 @@ def ejecutar_ag(
     ]
     if al_avanzar:
         al_avanzar(0, config.generaciones)
+    cancelado = False
     for g in range(1, config.generaciones + 1):
+        if debe_cancelar is not None and debe_cancelar():
+            cancelado = True
+            break
         hijos = []
         while len(hijos) < config.poblacion:
             a = torneo(poblacion, atributos, rng)
@@ -237,4 +245,7 @@ def ejecutar_ag(
         p_mutacion,
         time.perf_counter() - inicio,
         pesos_historial,
+        "cancelado por el usuario; resultados completos hasta la última generación terminada"
+        if cancelado
+        else "presupuesto de generaciones completado",
     )
