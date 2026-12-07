@@ -48,7 +48,12 @@ operativo correcto aparece en la hoja de corte y la tabla de eventos.
 
 Pedidos e Inventario incluyen **material (aleación–temple)**. Las barras,
 compras y remanentes conservan esa identidad; perfil y material se comprueban
-por separado. La base restaurada documenta 6061-T6 y no inventa sustituciones.
+por separado. **Catálogo variado** es el escenario inicial: 6061-T6,
+6063-T5, 6063-T6, 6060-T5, 6060-T6, 6005A-T6 y 6082-T6. Conserva los 16 perfiles
+anteriores y añade cuatro geometrías académicas, con 132 ofertas ilimitadas,
+46 barras completas y un lote de 18 piezas que utiliza los siete materiales.
+La base documental original de 6061-T6 sigue disponible como Catálogo base.
+No se autorizan sustituciones cruzadas sin fundamento específico.
 Base de conocimiento muestra las fichas completas, matrices y fuentes.
 
 La búsqueda deja disponible la navegación y el botón **Cancelar búsqueda**.
@@ -59,7 +64,8 @@ Los JSON de ejecución y el Excel conservan material, fichas, supuestos y
 fuentes; los eventos muestran el estado de disco y medida antes/después.
 Importaciones antiguas sin material explícito deben completarlo antes de usarse.
 
-Detalle y límites: [restauración del modelo](docs/RESTAURACION_MODELO.md).
+Detalle y límites: [restauración del modelo](docs/RESTAURACION_MODELO.md) y
+[base variada y fuentes](docs/BASE_VARIADA.md).
 
 ## Qué decide y qué compara
 

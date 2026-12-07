@@ -32,6 +32,7 @@ from .trabajo import TrabajoAG
 
 DATOS = Path(__file__).resolve().parents[2] / "datos" / "planificacion"
 ESCENARIOS = {
+    "Catálogo variado": "catalogo_variado.json",
     "Catálogo base": "catalogo_base.json",
     "Ejemplo de estudio": "ejemplo_estudio.json",
     "Ejemplo guía técnica": "ejemplo_guia_v3.json",
@@ -186,6 +187,23 @@ def _pedidos(base):
     st.caption(
         "Cada fila es una medida solicitada. Usa el mismo pedido y cliente en sus líneas; distintos pedidos pueden compartir una barra."
     )
+    with st.expander("Perfiles y materiales disponibles"):
+        combinaciones = {}
+        for oferta in base.ofertas:
+            combinaciones.setdefault(oferta.perfil_id, set()).add(oferta.material_id)
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    dict(perfil=perfil, materiales=", ".join(sorted(materiales)))
+                    for perfil, materiales in sorted(combinaciones.items())
+                ]
+            ),
+            hide_index=True,
+            width="stretch",
+        )
+        st.caption(
+            "El pedido debe tener cobertura comercial para su combinación de perfil y material."
+        )
     with st.expander("Generar varios pedidos de ejemplo"):
         n = st.number_input(
             "Número de pedidos", min_value=1, max_value=20, value=2, key="numero_pedidos"

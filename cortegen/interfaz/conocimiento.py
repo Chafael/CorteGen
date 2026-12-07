@@ -125,7 +125,7 @@ def mostrar_conocimiento(base):
             )
             st.caption(
                 "Filas: material solicitado. Columnas: material disponible. Diagonal: coincidencia exacta. "
-                "La base documental restaurada contiene 6061-T6; no se inventan equivalencias entre aleaciones o temples."
+                "Los materiales del escenario aparecen en filas y columnas. No se inventan equivalencias entre aleaciones o temples."
             )
             if base.compatibilidad_materiales:
                 _tabla([_ficha(r) for r in base.compatibilidad_materiales])

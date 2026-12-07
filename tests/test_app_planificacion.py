@@ -12,6 +12,7 @@ APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
 def iniciar():
     app = AppTest.from_file(APP, default_timeout=120).run()
+    app.selectbox(key="escenario").select("Catálogo base").run()
     app.number_input(key="poblacion").set_value(12)
     app.number_input(key="generaciones").set_value(3)
     return app
@@ -228,3 +229,18 @@ def test_materiales_y_fuentes_estan_en_consulta_y_en_resultados():
     tablas = pestaña(app, "Plan de corte").dataframe
     assert "material_requerido" in tablas[0].value.columns
     assert "aleacion" in tablas[0].value.columns and "temple" in tablas[0].value.columns
+
+
+def test_la_app_abre_con_siete_materiales_y_optimiza_el_escenario_variado():
+    app = AppTest.from_file(APP, default_timeout=120).run()
+    assert app.selectbox(key="escenario").value == "Catálogo variado"
+    materiales = pestaña(app, "Materiales").dataframe[0].value
+    assert len(materiales) == 7
+    assert len({f["material"] for f in app.session_state["lineas"]}) == 7
+    app.number_input(key="poblacion").set_value(8)
+    app.number_input(key="generaciones").set_value(2)
+    app.button(key="optimizar").click().run()
+    esperar_busqueda(app)
+    sin_errores(app)
+    r = app.session_state["ejecucion"]
+    assert len(r.escenario.materiales) == 7 and len(r.escenario.piezas) == 18

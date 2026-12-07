@@ -1,3 +1,7 @@
+> La versión 2.2.1 incorpora **Catálogo variado** como escenario inicial, con
+> siete materiales. El snapshot original aquí descrito sigue disponible para
+> regresión. Ver [base variada](BASE_VARIADA.md).
+
 # Restauración del modelo y cierre de la revisión
 
 Esta versión conserva las cuatro claves p/a/s/h y NSGA-II con J posterior.
