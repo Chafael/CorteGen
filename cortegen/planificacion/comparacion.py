@@ -6,11 +6,13 @@ from dataclasses import dataclass
 
 from .constructor import decodificar, filas_desde_vector
 from .dominio import BarraInventario, BarraPlan, Plan
-from .evaluacion import evaluar
+from .evaluacion import _evaluar_construido, evaluar
 from .evolucion import ArchivoPlanes, Individuo
+from .preparacion import preparar_escenario
 from .reglas import configuraciones_factibles, fuente_factible, validar_escenario
 from .simulacion import EstadoBarra, atender, estaciones_iniciales
 from .unidades import entero
+from .verificacion import verificar_plan
 
 
 @dataclass(frozen=True)
@@ -22,14 +24,20 @@ class ResultadoComparador:
 
 
 def busqueda_aleatoria(escenario, presupuesto, semilla):
-    validar_escenario(escenario)
+    contexto = preparar_escenario(escenario)
     entero(presupuesto, "presupuesto", 1)
     rng = random.Random(semilla)
     archivo = ArchivoPlanes()
     for i in range(presupuesto):
         claves = tuple(rng.random() for _ in range(4 * len(escenario.piezas)))
-        plan = decodificar(escenario, filas_desde_vector(claves, len(escenario.piezas)))
-        archivo.agregar(Individuo(i, claves, plan, evaluar(escenario, plan), 0))
+        plan = decodificar(
+            escenario, filas_desde_vector(claves, len(escenario.piezas)), contexto=contexto
+        )
+        archivo.agregar(
+            Individuo(i, claves, plan, _evaluar_construido(escenario, plan, contexto), 0)
+        )
+    for ind in archivo.planes():
+        verificar_plan(escenario, ind.plan, contexto=contexto)
     return ResultadoComparador(archivo.planes(), presupuesto)
 
 

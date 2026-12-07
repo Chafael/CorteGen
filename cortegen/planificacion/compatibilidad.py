@@ -1,10 +1,23 @@
 """Compatibilidad declarada más comprobaciones de material, geometría y montaje."""
 
 
-def material_compatible(escenario, requerido_id, disponible_id):
-    return requerido_id == disponible_id or any(
-        r.requerido_id == requerido_id and r.disponible_id == disponible_id
-        for r in escenario.compatibilidad_materiales
+def regla_material_aplicable(escenario, requerido_id, disponible_id, pedido_id=None):
+    return next(
+        (
+            r
+            for r in escenario.compatibilidad_materiales
+            if r.requerido_id == requerido_id
+            and r.disponible_id == disponible_id
+            and (not r.pedidos or pedido_id in r.pedidos)
+        ),
+        None,
+    )
+
+
+def material_compatible(escenario, requerido_id, disponible_id, pedido_id=None):
+    return (
+        requerido_id == disponible_id
+        or regla_material_aplicable(escenario, requerido_id, disponible_id, pedido_id) is not None
     )
 
 

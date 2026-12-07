@@ -3,19 +3,20 @@
 from decimal import ROUND_HALF_UP, Decimal
 
 from .dominio import Escenario, Evaluacion, Plan, Referencias
-from .reglas import (
-    configuraciones_factibles,
-    fuente_factible,
-    tiempo_corte_ms,
-    validar_escenario,
-)
+from .preparacion import preparar_escenario
 from .unidades import decimal_finito
 from .verificacion import verificar_plan
 
 
-def evaluar(escenario: Escenario, plan: Plan) -> Evaluacion:
-    verificar_plan(escenario, plan)
-    precios = {f.id: f.precio_centavos for f in escenario.ofertas}
+def evaluar(escenario: Escenario, plan: Plan, *, contexto=None) -> Evaluacion:
+    contexto = preparar_escenario(escenario, contexto)
+    verificar_plan(escenario, plan, contexto=contexto)
+    return _evaluar_construido(escenario, plan, contexto)
+
+
+def _evaluar_construido(escenario, plan, contexto):
+    """Solo para planes recién construidos; las entradas externas siempre se verifican."""
+    precios = contexto.precios
     parametros = escenario.parametros
     fragmentacion = sum(
         parametros.penalizacion_pequeno
@@ -32,8 +33,8 @@ def evaluar(escenario: Escenario, plan: Plan) -> Evaluacion:
     )
 
 
-def calcular_referencias(escenario: Escenario) -> Referencias:
-    validar_escenario(escenario)
+def calcular_referencias(escenario: Escenario, *, contexto=None) -> Referencias:
+    contexto = preparar_escenario(escenario, contexto)
     parametros = escenario.parametros
     envolvente_ms = (
         max(parametros.carga_ms, parametros.recarga_ms)
@@ -42,19 +43,15 @@ def calcular_referencias(escenario: Escenario) -> Referencias:
         + parametros.traslado_ms
         + parametros.cambio_disco_ms
     )
-    perfiles = {p.id: p for p in escenario.perfiles}
     costo = tiempo = 0
     for pieza in escenario.piezas:
         costo += max(
-            f.precio_centavos for f in escenario.ofertas if fuente_factible(escenario, pieza, f)
+            f.precio_centavos for f in contexto.completas[pieza.id] if f.id in contexto.precios
         )
         tiempos = [
-            tiempo_corte_ms(perfiles[pieza.perfil_id], c, escenario)
-            for f in escenario.inventario + escenario.ofertas
-            if fuente_factible(escenario, pieza, f)
-            for c in configuraciones_factibles(
-                escenario, pieza, f.perfil_id, f.longitud_cmm, f.material_id
-            )
+            contexto.tiempos[pieza.perfil_id, c.id]
+            for f in contexto.completas[pieza.id]
+            for c in contexto.configuraciones(pieza.id, f.material_id, f.longitud_cmm)
         ]
         tiempo += envolvente_ms + max(tiempos, default=0)
     return Referencias(

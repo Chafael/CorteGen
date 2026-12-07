@@ -11,8 +11,10 @@ from cortegen.operadores import cruce_uniforme, mutar
 
 from .constructor import decodificar, filas_desde_vector
 from .dominio import Escenario, Evaluacion, Plan, Referencias
-from .evaluacion import calcular_referencias, evaluar, puntuar
+from .evaluacion import _evaluar_construido, calcular_referencias, puntuar
+from .preparacion import preparar_escenario
 from .unidades import entero
+from .verificacion import verificar_plan
 
 PESOS_BASE = (Decimal("0.50"), Decimal("0.30"), Decimal("0.20"))
 
@@ -113,6 +115,10 @@ class ArchivoPlanes:
     def vectores(self) -> int:
         return len(self._grupos)
 
+    @property
+    def objetivos(self):
+        return tuple(self._grupos)
+
 
 def clasificar(poblacion) -> tuple[Clasificacion, ...]:
     objetivos = [i.objetivos for i in poblacion]
@@ -160,7 +166,9 @@ def _registro(g, poblacion, archivo, atributos, evaluaciones, referencias, pesos
         "planes_archivados": len(planes),
         "vectores_archivados": archivo.vectores,
         "firmas_poblacion": len({firma_fisica(i.plan) for i in poblacion}),
-        "J_archivo": float(min(puntuar(i.evaluacion, referencias, pesos) for i in planes)),
+        "J_archivo": float(
+            min(puntuar(Evaluacion(*v), referencias, pesos) for v in archivo.objetivos)
+        ),
     }
     for m, nombre in enumerate(("C", "T", "F")):
         valores = [i.objetivos[m] for i in poblacion]
@@ -182,7 +190,8 @@ def ejecutar_ag(
     torneos, supervivencia ni la parada fija. No se ocultan errores del constructor.
     """
     inicio = time.perf_counter()
-    referencias = calcular_referencias(escenario)
+    contexto = preparar_escenario(escenario)
+    referencias = calcular_referencias(escenario, contexto=contexto)
     puntuar(Evaluacion(0, 0, 0), referencias, pesos_historial)  # validar antes de buscar
     pesos_historial = tuple(Decimal(str(p)) for p in pesos_historial)
     rng = random.Random(config.semilla)
@@ -193,8 +202,16 @@ def ejecutar_ag(
 
     def nuevo(claves, generacion):
         nonlocal evaluaciones
-        plan = decodificar(escenario, filas_desde_vector(claves, len(escenario.piezas)))
-        ind = Individuo(evaluaciones, tuple(claves), plan, evaluar(escenario, plan), generacion)
+        plan = decodificar(
+            escenario, filas_desde_vector(claves, len(escenario.piezas)), contexto=contexto
+        )
+        ind = Individuo(
+            evaluaciones,
+            tuple(claves),
+            plan,
+            _evaluar_construido(escenario, plan, contexto),
+            generacion,
+        )
         evaluaciones += 1
         archivo.agregar(ind)
         return ind
@@ -233,6 +250,9 @@ def ejecutar_ag(
         )
         if al_avanzar:
             al_avanzar(g, config.generaciones)
+    # Verificar todo lo entregado: población final y archivo, sin repetir IDs.
+    for ind in {i.id: i for i in (*poblacion, *archivo.planes())}.values():
+        verificar_plan(escenario, ind.plan, contexto=contexto)
     return ResultadoAG(
         escenario,
         config,

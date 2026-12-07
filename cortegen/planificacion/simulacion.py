@@ -39,6 +39,8 @@ def atender(
     barra: EstadoBarra,
     configuracion: Configuracion | None,
     estaciones: dict[str, EstadoEstacion],
+    *,
+    contexto=None,
 ) -> tuple[Atencion, tuple[Evento, ...]]:
     """Actualiza barra/estaciones locales y devuelve eventos en orden de ejecución.
 
@@ -120,11 +122,17 @@ def atender(
                 TipoEvento.AJUSTE, parametros.ajuste_ms, maquina_id, medida=pieza.longitud_cmm
             )
             estacion.medida_cmm = pieza.longitud_cmm
-        perfil = next(p for p in escenario.perfiles if p.id == pieza.perfil_id)
+        perfil = (
+            contexto.perfiles[pieza.perfil_id]
+            if contexto
+            else next(p for p in escenario.perfiles if p.id == pieza.perfil_id)
+        )
         registrar(TipoEvento.SUJECION, parametros.sujecion_ms, maquina_id)
         registrar(
             TipoEvento.CORTE,
-            tiempo_corte_ms(perfil, configuracion, escenario),
+            contexto.tiempos[perfil.id, configuracion.id]
+            if contexto
+            else tiempo_corte_ms(perfil, configuracion, escenario),
             maquina_id,
             barra=None if antes == pieza.longitud_cmm + configuracion.kerf_cmm else barra.id,
         )

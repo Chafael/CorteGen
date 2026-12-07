@@ -1,28 +1,28 @@
 """Comprobación estructural y reproducción de la traza de un plan recibido."""
 
 from .dominio import BarraInventario, Escenario, Plan
-from .reglas import configuraciones_factibles, fuente_factible, validar_escenario
+from .preparacion import preparar_escenario
 from .simulacion import EstadoBarra, atender, estaciones_iniciales
 
 
-def verificar_plan(escenario: Escenario, plan: Plan) -> None:
+def verificar_plan(escenario: Escenario, plan: Plan, *, contexto=None) -> None:
     """Rechaza planes parciales, recursos duplicados, kerfs o eventos alterados.
 
     Reproduce los eventos con el mismo simulador. Las pruebas manuales verifican
     las reglas del simulador de forma independiente de esta reproducción.
     """
-    validar_escenario(escenario)
+    contexto = preparar_escenario(escenario, contexto)
     if any(
         not isinstance(getattr(plan, campo), tuple) for campo in ("barras", "atenciones", "eventos")
     ):
         raise ValueError("El plan debe conservar sus colecciones inmutables.")
-    piezas = {p.id: p for p in escenario.piezas}
+    piezas = contexto.piezas
     ids = [a.pieza_id for a in plan.atenciones]
     if len(ids) != len(piezas) or set(ids) != set(piezas):
         raise ValueError("El plan debe entregar cada pieza exactamente una vez.")
     if [b.id for b in plan.barras] != list(range(1, len(plan.barras) + 1)):
         raise ValueError("Las barras deben identificarse por su orden de apertura.")
-    fuentes = {f.id: f for f in escenario.inventario + escenario.ofertas}
+    fuentes = contexto.fuentes
     estados = {}
     usadas = set()
     for b in plan.barras:
@@ -48,21 +48,19 @@ def verificar_plan(escenario: Escenario, plan: Plan) -> None:
             abiertas.add(a.barra_id)
         barra = estados[a.barra_id]
         pieza = piezas[a.pieza_id]
-        if not fuente_factible(escenario, pieza, barra.fuente, barra.restante_cmm):
+        if not contexto.fuente_factible(pieza, barra.fuente, barra.restante_cmm):
             raise ValueError("La fuente no cumple perfil, material o capacidad de la pieza.")
         configuracion = None
         if a.configuracion_id is not None:
-            candidatas = configuraciones_factibles(
-                escenario,
-                pieza,
-                barra.fuente.perfil_id,
-                barra.restante_cmm,
-                barra.fuente.material_id,
+            candidatas = contexto.configuraciones(
+                pieza.id, barra.fuente.material_id, barra.restante_cmm
             )
             configuracion = next((c for c in candidatas if c.id == a.configuracion_id), None)
             if configuracion is None:
                 raise ValueError("Configuración de atención no factible.")
-        esperada, nuevos_eventos = atender(escenario, pieza, barra, configuracion, estaciones)
+        esperada, nuevos_eventos = atender(
+            escenario, pieza, barra, configuracion, estaciones, contexto=contexto
+        )
         if a != esperada:
             raise ValueError("El balance de longitud de una atención no coincide.")
         eventos.extend(nuevos_eventos)

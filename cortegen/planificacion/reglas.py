@@ -55,7 +55,7 @@ def fuente_factible(
     restante = fuente.longitud_cmm if restante_cmm is None else restante_cmm
     return (
         fuente.perfil_id == pieza.perfil_id
-        and material_compatible(escenario, pieza.material_id, fuente.material_id)
+        and material_compatible(escenario, pieza.material_id, fuente.material_id, pieza.pedido_id)
         and (
             pieza.longitud_cmm == restante
             or bool(
@@ -117,7 +117,7 @@ def validar_escenario(escenario: Escenario) -> None:
             raise ValueError("Regla de material con identificadores desconocidos.")
         if not r.fuentes <= fuentes_doc:
             raise ValueError("Sustitución de material sin fuentes documentales registradas.")
-        par = (r.requerido_id, r.disponible_id)
+        par = (r.requerido_id, r.disponible_id, r.tipo, tuple(sorted(r.pedidos)))
         if par in reglas:
             raise ValueError("Regla de material repetida.")
         reglas.add(par)

@@ -83,6 +83,7 @@ def _entidad(tipo, fila):
             "perfiles_compatibles",
             "accesorios_requeridos",
             "materiales_compatibles",
+            "pedidos",
             "fuentes",
         ):
             valores[clave] = _conjunto(valor, clave)

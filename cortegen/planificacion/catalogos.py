@@ -59,13 +59,26 @@ class CompatibilidadMaterial:
     disponible_id: str
     fundamento: str
     fuentes: frozenset[str]
+    tipo: str = "documentada"
+    pedidos: frozenset[str] = frozenset()
+    autorizacion: str = ""
 
     def __post_init__(self):
         for nombre in ("requerido_id", "disponible_id", "fundamento"):
             identificador(getattr(self, nombre), nombre)
         validar_fuentes(self.fuentes)
-        if not self.fuentes:
+        if self.tipo not in {"documentada", "supuesto_academico"}:
+            raise ValueError("Tipo de autorización de material desconocido.")
+        if not isinstance(self.pedidos, frozenset):
+            raise ValueError("Los pedidos autorizados deben ser frozenset.")
+        for pedido in self.pedidos:
+            identificador(pedido, "pedido autorizado")
+        if self.tipo == "documentada" and not self.fuentes:
             raise ValueError("Una sustitución requiere fuentes y fundamento explícitos.")
+        if self.tipo == "supuesto_academico":
+            if not self.pedidos:
+                raise ValueError("El supuesto académico exige delimitar pedidos autorizados.")
+            identificador(self.autorizacion, "autorización académica explícita")
 
 
 @dataclass(frozen=True)

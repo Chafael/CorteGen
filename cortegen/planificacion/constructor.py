@@ -5,7 +5,7 @@ from math import floor, isfinite
 from numbers import Real
 
 from .dominio import BarraInventario, BarraPlan, Escenario, Plan
-from .reglas import configuraciones_factibles, fuente_factible, validar_escenario
+from .preparacion import preparar_escenario
 from .simulacion import EstadoBarra, atender, estaciones_iniciales
 
 
@@ -41,14 +41,13 @@ def _validar_claves(filas, n):
             elegir(clave, 1)  # también valida genes condicionalmente inactivos
 
 
-def decodificar(escenario: Escenario, claves: Sequence[Sequence[float]]) -> Plan:
-    validar_escenario(escenario)
+def decodificar(escenario: Escenario, claves: Sequence[Sequence[float]], *, contexto=None) -> Plan:
+    contexto = preparar_escenario(escenario, contexto)
     _validar_claves(claves, len(escenario.piezas))
     estaciones = estaciones_iniciales(escenario)
     disponibles = {f.id for f in escenario.inventario}
     abiertas: list[EstadoBarra] = []
     atenciones, eventos = [], []
-    fuentes = sorted(escenario.inventario + escenario.ofertas, key=lambda f: f.id)
     orden = sorted(
         range(len(escenario.piezas)), key=lambda i: (claves[i][0], escenario.piezas[i].id)
     )
@@ -56,13 +55,12 @@ def decodificar(escenario: Escenario, claves: Sequence[Sequence[float]]) -> Plan
         pieza = escenario.piezas[i]
         _, a, s, h = claves[i]
         reutilizables = [
-            b for b in abiertas if fuente_factible(escenario, pieza, b.fuente, b.restante_cmm)
+            b for b in abiertas if contexto.fuente_factible(pieza, b.fuente, b.restante_cmm)
         ]
         completas = [
             f
-            for f in fuentes
-            if (not isinstance(f, BarraInventario) or f.id in disponibles)
-            and fuente_factible(escenario, pieza, f)
+            for f in contexto.completas[pieza.id]
+            if not isinstance(f, BarraInventario) or f.id in disponibles
         ]
         # La cobertura comercial y las compras ilimitadas garantizan NEW.
         if not completas:
@@ -78,15 +76,13 @@ def decodificar(escenario: Escenario, claves: Sequence[Sequence[float]]) -> Plan
             barra = reutilizables[indice]
         configuracion = None
         if pieza.longitud_cmm != barra.restante_cmm:
-            candidatas = configuraciones_factibles(
-                escenario,
-                pieza,
-                barra.fuente.perfil_id,
-                barra.restante_cmm,
-                barra.fuente.material_id,
+            candidatas = contexto.configuraciones(
+                pieza.id, barra.fuente.material_id, barra.restante_cmm
             )
             configuracion = candidatas[elegir(h, len(candidatas))]
-        atencion, nuevos_eventos = atender(escenario, pieza, barra, configuracion, estaciones)
+        atencion, nuevos_eventos = atender(
+            escenario, pieza, barra, configuracion, estaciones, contexto=contexto
+        )
         atenciones.append(atencion)
         eventos.extend(nuevos_eventos)
     barras = tuple(

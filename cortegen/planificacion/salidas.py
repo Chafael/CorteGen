@@ -9,7 +9,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from cortegen import __version__
 
-from .compatibilidad import ficha_perfil
+from .compatibilidad import ficha_perfil, regla_material_aplicable
 from .dominio import BarraInventario, Escenario, Plan
 from .recomendacion import seleccionar_alternativas
 from .unidades import entero
@@ -30,6 +30,11 @@ def hoja_corte(escenario: Escenario, plan: Plan) -> list[dict]:
         c = configs.get(a.configuracion_id)
         fuente = fuentes_catalogo[fuentes[a.barra_id].fuente_id]
         material = materiales[fuente.material_id]
+        regla = (
+            regla_material_aplicable(escenario, p.material_id, fuente.material_id, p.pedido_id)
+            if p.material_id != fuente.material_id
+            else None
+        )
         filas.append(
             dict(
                 paso=paso,
@@ -42,6 +47,11 @@ def hoja_corte(escenario: Escenario, plan: Plan) -> list[dict]:
                 descripcion_perfil=ficha_perfil(perfiles[p.perfil_id]),
                 material_requerido=p.material_id,
                 material_utilizado=fuente.material_id,
+                sustitucion=p.material_id != fuente.material_id,
+                tipo_autorizacion=regla.tipo if regla else "",
+                autorizacion=regla.autorizacion if regla else "",
+                fundamento_sustitucion=regla.fundamento if regla else "",
+                fuentes_sustitucion=", ".join(sorted(regla.fuentes)) if regla else "",
                 aleacion=material.aleacion,
                 temple=material.temple,
                 longitud_mm=p.longitud_cmm / 100,
