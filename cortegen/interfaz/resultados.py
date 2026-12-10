@@ -152,9 +152,27 @@ def mostrar_resultados(resultado, tarifa_centavos_h):
                 ["planes_archivados", "vectores_archivados", "firmas_poblacion"]
             ]
         )
-        st.line_chart(historial.set_index("generacion")[["A_archivo"]])
+        fig_aptitud = go.Figure()
+        for columna, etiqueta in (
+            ("A_mejor_pre_poda", "Mejor"),
+            ("A_promedio_pre_poda", "Promedio"),
+            ("A_peor_pre_poda", "Peor"),
+        ):
+            fig_aptitud.add_scatter(
+                x=historial.generacion,
+                y=historial[columna],
+                mode="lines+markers",
+                name=etiqueta,
+            )
+        fig_aptitud.update_layout(
+            title="Evolución de la aptitud A antes de la poda",
+            xaxis_title="Generación",
+            yaxis_title="Aptitud A (mayor es mejor)",
+            template="plotly_white",
+        )
+        st.plotly_chart(fig_aptitud, width="stretch", key="evolucion_aptitud_pre_poda")
         st.caption(
-            "La mayor A del archivo resume el plan recomendado de cada generación; NSGA-II sigue seleccionando por rango y diversidad."
+            "Cada punto resume padres e hijos ya mutados antes de la poda; en la generación 0 solo existe la población inicial. La mayor A del archivo también queda en el historial exportado. NSGA-II sigue seleccionando por rango y diversidad."
         )
         with st.expander("Parámetros y referencias de la ejecución"):
             st.json(

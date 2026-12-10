@@ -37,6 +37,8 @@ entradas por las de ese escenario.
 
 Resultados tiene seis subpestañas: **Resumen y alternativas**, **Plan de corte**,
 **Visualización 3D**, **Operaciones y tiempos**, **Cotización** y **Evolución del AG**.
+La última muestra la mejor, promedio y peor aptitud A de los candidatos
+después de la mutación y antes de la poda de cada generación.
 Para abrir el visor: **Resultados → Visualización 3D → Mostrar vista 3D**.
 
 Modificar pedidos, inventario, herramientas o tiempos requiere otra búsqueda;

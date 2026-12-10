@@ -4,6 +4,7 @@ from dataclasses import replace
 import pytest
 
 from cortegen.planificacion.dominio import Atencion, Evaluacion, OfertaCompra, Plan
+from cortegen.planificacion.evaluacion import aptitud
 from cortegen.planificacion.evolucion import (
     ArchivoPlanes,
     Clasificacion,
@@ -72,6 +73,28 @@ def test_aptitud_no_modifica_la_busqueda(ejemplo_pdf):
     b = ejecutar_ag(ejemplo_pdf, config)
     assert a.poblacion == b.poblacion and a.archivo == b.archivo
     assert seleccionar_alternativas(a)[0].aptitud == max(x.aptitud for x in seleccionar_alternativas(a))
+
+
+def test_evolucion_de_aptitud_mide_candidatos_antes_de_poda(ejemplo_pdf, monkeypatch):
+    from cortegen.planificacion import evolucion
+
+    supervivencia_original = evolucion.supervivencia
+    candidatos_vistos = []
+
+    def registrar_candidatos(candidatos, cantidad, rng):
+        candidatos_vistos.append(tuple(candidatos))
+        return supervivencia_original(candidatos, cantidad, rng)
+
+    monkeypatch.setattr(evolucion, "supervivencia", registrar_candidatos)
+    r = ejecutar_ag(ejemplo_pdf, ConfigAG(poblacion=8, generaciones=2, semilla=7))
+    assert len(candidatos_vistos) == 2
+    conjuntos = (candidatos_vistos[0][:8], *candidatos_vistos)
+    for fila, candidatos in zip(r.historial, conjuntos):
+        valores = [aptitud(i.evaluacion, r.referencias) for i in candidatos]
+        assert fila["A_mejor_pre_poda"] == float(max(valores))
+        assert fila["A_promedio_pre_poda"] == float(sum(valores) / len(valores))
+        assert fila["A_peor_pre_poda"] == float(min(valores))
+        assert fila["A_mejor_pre_poda"] >= fila["A_promedio_pre_poda"] >= fila["A_peor_pre_poda"]
 
 
 def test_una_sola_solucion_no_rellena_con_repetidos(ejemplo_pdf):

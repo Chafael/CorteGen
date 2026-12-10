@@ -72,7 +72,9 @@ Si se encuentran menos de tres firmas, se informa la cantidad disponible. Si
 hay firmas diferentes con igual C/T/F, se indica el empate. No se inventan
 alternativas ni se etiqueta como óptimo global a lo mejor encontrado.
 
-El historial registra la mayor A del archivo. El archivo no se usa para
+El historial registra la mayor A del archivo y la mejor, promedio y peor A
+de los candidatos tras mutación y antes de poda (padres e hijos juntos). En
+generación 0 solo se mide la población inicial. El archivo no se usa para
 seleccionar padres o supervivientes; A tampoco modifica la búsqueda.
 
 ## Navegación por pestañas
@@ -137,8 +139,9 @@ parámetros de la última se conservan y pueden consultarse con los resultados.
 - Cotización con precio de venta fijo. Las compras se reparten por longitud
   entregada de cada pedido en cada barra; el cargo operativo se reparte por
   tiempo atribuido y los centavos restantes por mayor resto, con empate por ID.
-- Evolución de mínimos/promedios de C/T/F, diversidad, tamaño del archivo y A
-  archivado. No se juntan mínimos de distintos planes en un individuo ficticio.
+- Evolución de mínimos/promedios de C/T/F, diversidad, tamaño del archivo y
+  mejor/promedio/peor A antes de poda. La mayor A archivada queda en el historial.
+  No se juntan mínimos de distintos planes en un individuo ficticio.
 - JSON con escenario, configuración, referencias, historial y todos los
   planes completos del archivo; CSV de la hoja elegida y Excel de alternativas.
 

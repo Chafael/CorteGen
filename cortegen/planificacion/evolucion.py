@@ -153,7 +153,17 @@ def supervivencia(candidatos, cantidad: int, rng: random.Random) -> tuple[Indivi
     return tuple(nueva)
 
 
-def _registro(g, poblacion, archivo, atributos, evaluaciones, referencias):
+def _aptitudes_candidatos(candidatos, referencias):
+    """Resumen del conjunto que entrará a supervivencia, sin alterar sus planes."""
+    valores = [aptitud(i.evaluacion, referencias) for i in candidatos]
+    return {
+        "A_mejor_pre_poda": float(max(valores)),
+        "A_promedio_pre_poda": float(sum(valores) / len(valores)),
+        "A_peor_pre_poda": float(min(valores)),
+    }
+
+
+def _registro(g, poblacion, archivo, atributos, evaluaciones, referencias, aptitudes_candidatos):
     planes = archivo.planes()
     fila = {
         "generacion": g,
@@ -165,6 +175,7 @@ def _registro(g, poblacion, archivo, atributos, evaluaciones, referencias):
         "A_archivo": float(
             max(aptitud(Evaluacion(*v), referencias) for v in archivo.objetivos)
         ),
+        **aptitudes_candidatos,
     }
     for m, nombre in enumerate(("C", "T", "F")):
         valores = [i.objetivos[m] for i in poblacion]
@@ -181,7 +192,7 @@ def ejecutar_ag(
 ) -> ResultadoAG:
     """P iniciales + P hijos por generación; archivo observa todos, no alimenta torneos.
 
-    A solo se usa para registrar el mejor plan del archivo. No altera el RNG,
+    A solo se usa para registrar el archivo y los candidatos antes de poda. No altera el RNG,
     torneos, supervivencia ni la parada fija. No se ocultan errores del constructor.
     """
     inicio = time.perf_counter()
@@ -214,7 +225,10 @@ def ejecutar_ag(
     )
     atributos = clasificar(poblacion)
     historial = [
-        _registro(0, poblacion, archivo, atributos, evaluaciones, referencias)
+        _registro(
+            0, poblacion, archivo, atributos, evaluaciones, referencias,
+            _aptitudes_candidatos(poblacion, referencias),
+        )
     ]
     if al_avanzar:
         al_avanzar(0, config.generaciones)
@@ -236,10 +250,12 @@ def ejecutar_ag(
             for claves in par:
                 genes_mutados += mutar(claves, p_mutacion, rng)
                 hijos.append(nuevo(claves, g))
-        poblacion = supervivencia((*poblacion, *hijos), config.poblacion, rng)
+        candidatos = (*poblacion, *hijos)
+        aptitudes_candidatos = _aptitudes_candidatos(candidatos, referencias)
+        poblacion = supervivencia(candidatos, config.poblacion, rng)
         atributos = clasificar(poblacion)  # recalcular dentro de los supervivientes
         historial.append(
-            _registro(g, poblacion, archivo, atributos, evaluaciones, referencias)
+            _registro(g, poblacion, archivo, atributos, evaluaciones, referencias, aptitudes_candidatos)
         )
         if al_avanzar:
             al_avanzar(g, config.generaciones)
