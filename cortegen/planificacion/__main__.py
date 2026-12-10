@@ -12,8 +12,8 @@ from .entrada_json import (
     escenario_desde_dict,
     leer_documento,
 )
-from .evaluacion import calcular_referencias, evaluar, puntuar
-from .evolucion import PESOS_BASE, ejecutar_ag
+from .evaluacion import aptitud, calcular_referencias, evaluar
+from .evolucion import ejecutar_ag
 from .salidas import exportar_json
 
 
@@ -45,13 +45,8 @@ def main(argv=None) -> int:
                 valor = getattr(args, campo)
                 if valor is not None:
                     configuracion[campo] = valor
-            pesos = datos.get("pesos_historial", PESOS_BASE)
-            if not isinstance(pesos, (tuple, list)):
-                raise ValueError("pesos_historial debe ser una lista.")
-            resultado = ejecutar_ag(
-                escenario, configuracion_ag_desde_dict(configuracion), pesos_historial=pesos
-            )
-            print(exportar_json(resultado, resultado.pesos_historial).decode("utf-8"))
+            resultado = ejecutar_ag(escenario, configuracion_ag_desde_dict(configuracion))
+            print(exportar_json(resultado).decode("utf-8"))
             return 0
         claves = claves_desde_dict(datos, len(escenario.piezas))
         plan = decodificar(escenario, claves)
@@ -66,7 +61,7 @@ def main(argv=None) -> int:
         "piezas": [asdict(p) for p in escenario.piezas],
         "evaluacion": asdict(evaluacion),
         "referencias": asdict(referencias),
-        "J_recomendacion": str(puntuar(evaluacion, referencias)),
+        "A_aptitud": str(aptitud(evaluacion, referencias)),
         "plan": asdict(plan),
     }
     print(json.dumps(salida, ensure_ascii=False, indent=2))

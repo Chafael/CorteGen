@@ -1,9 +1,8 @@
-"""NSGA-II sobre el modelo rectificado: búsqueda por rango y crowding, nunca por J."""
+"""NSGA-II por rango y diversidad; A solo resume el archivo para recomendar."""
 
 import random
 import time
 from dataclasses import dataclass
-from decimal import Decimal
 from math import isfinite
 
 from cortegen.dominancia import distancia_de_diversidad, domina, ordenar_por_frentes
@@ -11,12 +10,10 @@ from cortegen.operadores import cruce_uniforme, mutar
 
 from .constructor import decodificar, filas_desde_vector
 from .dominio import Escenario, Evaluacion, Plan, Referencias
-from .evaluacion import _evaluar_construido, calcular_referencias, puntuar
+from .evaluacion import _evaluar_construido, aptitud, calcular_referencias
 from .preparacion import preparar_escenario
 from .unidades import entero
 from .verificacion import verificar_plan
-
-PESOS_BASE = (Decimal("0.50"), Decimal("0.30"), Decimal("0.20"))
 
 
 @dataclass(frozen=True)
@@ -75,7 +72,6 @@ class ResultadoAG:
     genes_mutados: int
     p_mutacion_usada: float
     tiempo_computo_s: float
-    pesos_historial: tuple[Decimal, ...]
     motivo_parada: str = "presupuesto de generaciones completado"
 
 
@@ -132,7 +128,7 @@ def clasificar(poblacion) -> tuple[Clasificacion, ...]:
 
 def torneo(poblacion, atributos, rng: random.Random) -> Individuo:
     a, b = rng.sample(range(len(poblacion)), 2)
-    # Menor rango; después mayor crowding. Ninguna aptitud A o puntuación J.
+    # Menor rango; después mayor crowding. La aptitud A no altera el torneo.
     clave_a = (atributos[a].rango, -atributos[a].distancia)
     clave_b = (atributos[b].rango, -atributos[b].distancia)
     if clave_a == clave_b:
@@ -157,7 +153,7 @@ def supervivencia(candidatos, cantidad: int, rng: random.Random) -> tuple[Indivi
     return tuple(nueva)
 
 
-def _registro(g, poblacion, archivo, atributos, evaluaciones, referencias, pesos):
+def _registro(g, poblacion, archivo, atributos, evaluaciones, referencias):
     planes = archivo.planes()
     fila = {
         "generacion": g,
@@ -166,8 +162,8 @@ def _registro(g, poblacion, archivo, atributos, evaluaciones, referencias, pesos
         "planes_archivados": len(planes),
         "vectores_archivados": archivo.vectores,
         "firmas_poblacion": len({firma_fisica(i.plan) for i in poblacion}),
-        "J_archivo": float(
-            min(puntuar(Evaluacion(*v), referencias, pesos) for v in archivo.objetivos)
+        "A_archivo": float(
+            max(aptitud(Evaluacion(*v), referencias) for v in archivo.objetivos)
         ),
     }
     for m, nombre in enumerate(("C", "T", "F")):
@@ -181,19 +177,16 @@ def ejecutar_ag(
     escenario: Escenario,
     config: ConfigAG = ConfigAG(),
     al_avanzar=None,
-    pesos_historial=PESOS_BASE,
     debe_cancelar=None,
 ) -> ResultadoAG:
     """P iniciales + P hijos por generación; archivo observa todos, no alimenta torneos.
 
-    Los pesos solo se usan al registrar J de diagnóstico. No alteran el RNG,
+    A solo se usa para registrar el mejor plan del archivo. No altera el RNG,
     torneos, supervivencia ni la parada fija. No se ocultan errores del constructor.
     """
     inicio = time.perf_counter()
     contexto = preparar_escenario(escenario)
     referencias = calcular_referencias(escenario, contexto=contexto)
-    puntuar(Evaluacion(0, 0, 0), referencias, pesos_historial)  # validar antes de buscar
-    pesos_historial = tuple(Decimal(str(p)) for p in pesos_historial)
     rng = random.Random(config.semilla)
     genes = 4 * len(escenario.piezas)
     p_mutacion = 1 / genes if config.p_mutacion is None else config.p_mutacion
@@ -221,7 +214,7 @@ def ejecutar_ag(
     )
     atributos = clasificar(poblacion)
     historial = [
-        _registro(0, poblacion, archivo, atributos, evaluaciones, referencias, pesos_historial)
+        _registro(0, poblacion, archivo, atributos, evaluaciones, referencias)
     ]
     if al_avanzar:
         al_avanzar(0, config.generaciones)
@@ -246,7 +239,7 @@ def ejecutar_ag(
         poblacion = supervivencia((*poblacion, *hijos), config.poblacion, rng)
         atributos = clasificar(poblacion)  # recalcular dentro de los supervivientes
         historial.append(
-            _registro(g, poblacion, archivo, atributos, evaluaciones, referencias, pesos_historial)
+            _registro(g, poblacion, archivo, atributos, evaluaciones, referencias)
         )
         if al_avanzar:
             al_avanzar(g, config.generaciones)
@@ -264,7 +257,6 @@ def ejecutar_ag(
         genes_mutados,
         p_mutacion,
         time.perf_counter() - inicio,
-        pesos_historial,
         "cancelado por el usuario; resultados completos hasta la última generación terminada"
         if cancelado
         else "presupuesto de generaciones completado",

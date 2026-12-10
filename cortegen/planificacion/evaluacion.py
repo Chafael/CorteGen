@@ -1,10 +1,9 @@
-"""C/T/F, escalas previas y J posterior. No selecciona padres ni supervivientes."""
+"""C/T/F, referencias FFD y aptitud A. No selecciona padres ni supervivientes."""
 
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal
 
 from .dominio import Escenario, Evaluacion, Plan, Referencias
 from .preparacion import preparar_escenario
-from .unidades import decimal_finito
 from .verificacion import verificar_plan
 
 
@@ -35,44 +34,21 @@ def _evaluar_construido(escenario, plan, contexto):
 
 def calcular_referencias(escenario: Escenario, *, contexto=None) -> Referencias:
     contexto = preparar_escenario(escenario, contexto)
-    parametros = escenario.parametros
-    envolvente_ms = (
-        max(parametros.carga_ms, parametros.recarga_ms)
-        + parametros.ajuste_ms
-        + parametros.sujecion_ms
-        + parametros.traslado_ms
-        + parametros.cambio_disco_ms
-    )
-    costo = tiempo = 0
-    for pieza in escenario.piezas:
-        costo += max(
-            f.precio_centavos for f in contexto.completas[pieza.id] if f.id in contexto.precios
-        )
-        tiempos = [
-            contexto.tiempos[pieza.perfil_id, c.id]
-            for f in contexto.completas[pieza.id]
-            for c in contexto.configuraciones(pieza.id, f.material_id, f.longitud_cmm)
-        ]
-        tiempo += envolvente_ms + max(tiempos, default=0)
+    # Importación local: el comparador reutiliza evaluar; no participa en el AG ni consume RNG.
+    from .comparacion import heuristica_determinista
+
+    ffd = heuristica_determinista(escenario, contexto=contexto).archivo[0].evaluacion
     return Referencias(
-        costo,
-        tiempo,
-        len(escenario.piezas) * max(parametros.penalizacion_largo, parametros.penalizacion_pequeno),
+        ffd.costo_centavos or min(f.precio_centavos for f in escenario.ofertas),
+        ffd.tiempo_ms or 1,
+        ffd.fragmentacion or 1,
     )
 
 
-def puntuar(
-    evaluacion: Evaluacion,
-    referencias: Referencias,
-    pesos: tuple[Decimal, Decimal, Decimal] = (Decimal("0.50"), Decimal("0.30"), Decimal("0.20")),
-) -> Decimal:
-    """J redondeado a 12 decimales. Menor es preferible para recomendar después."""
-    if len(pesos) != 3:
-        raise ValueError("Se requieren tres pesos en orden C/T/F.")
-    valores = tuple(decimal_finito(p, "peso") for p in pesos)
-    if any(p < 0 for p in valores) or sum(valores) != 1:
-        raise ValueError("Los pesos deben ser no negativos y sumar uno.")
-    resultados = evaluacion.objetivos
+def aptitud(evaluacion: Evaluacion, referencias: Referencias) -> Decimal:
+    """A = Π 1/(1 + objetivo/referencia); mayor A recomienda el plan."""
     escalas = (referencias.costo_centavos, referencias.tiempo_ms, referencias.fragmentacion)
-    j = sum(p * Decimal(v) / r for p, v, r in zip(valores, resultados, escalas))
-    return j.quantize(Decimal("0.000000000001"), rounding=ROUND_HALF_UP)
+    resultado = Decimal(1)
+    for valor, referencia in zip(evaluacion.objetivos, escalas):
+        resultado *= Decimal(referencia) / (referencia + valor)
+    return resultado

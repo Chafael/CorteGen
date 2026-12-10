@@ -40,34 +40,6 @@ ESCENARIOS = {
 }
 
 
-def _pesos():
-    st.subheader("Preferencias para recomendar")
-    st.caption(
-        "Estos pesos eligen la recomendación al terminar; no cambian la selección de NSGA-II. Puedes cambiarlos después sin repetir la búsqueda."
-    )
-    columnas = st.columns(3)
-    pesos = tuple(
-        Decimal(
-            str(
-                col.number_input(
-                    etiqueta, min_value=0, max_value=100, value=valor, step=5, key=clave
-                )
-            )
-        )
-        / 100
-        for col, etiqueta, valor, clave in zip(
-            columnas,
-            ["Costo (%)", "Tiempo (%)", "Fragmentación (%)"],
-            [50, 30, 20],
-            ["peso_C", "peso_T", "peso_F"],
-        )
-    )
-    if sum(pesos) != 1:
-        st.error("Los porcentajes de recomendación deben sumar 100.")
-        return None
-    return pesos
-
-
 def _configuracion():
     with st.expander("Parámetros del algoritmo"):
         c1, c2, c3 = st.columns(3)
@@ -102,7 +74,7 @@ def _configuracion():
             )
         )
         st.caption(
-            f"Presupuesto: {p * (g + 1):,} evaluaciones. La generación inicial es la 0. El paro base depende del presupuesto, no del estancamiento de J."
+            f"Presupuesto: {p * (g + 1):,} evaluaciones. La generación inicial es la 0. El paro base depende del presupuesto."
         )
     return ConfigAG(int(p), int(g), float(cruce), pm, int(seed))
 
@@ -316,7 +288,6 @@ def mostrar_aplicacion():
             st.warning("Corrige los datos de Pedidos o Inventario antes de optimizar.")
         base = _herramientas_y_tiempos(base, identidad)
         config = _configuracion()
-        pesos = _pesos()
         tarifa = st.number_input(
             "Tarifa operativa (MXN/h)", min_value=0.0, value=300.0, step=10.0, key="tarifa"
         )
@@ -325,8 +296,7 @@ def mostrar_aplicacion():
             "Optimizar lote",
             type="primary",
             key="optimizar",
-            disabled=pesos is None
-            or not inventario_valido
+            disabled=not inventario_valido
             or not pedidos_validos
             or st.session_state.get("trabajo_ag") is not None,
         ):
@@ -336,7 +306,7 @@ def mostrar_aplicacion():
                 )
                 validar_escenario(escenario)
                 st.session_state.error_busqueda = None
-                st.session_state.trabajo_ag = TrabajoAG(escenario, config, pesos, firma).iniciar()
+                st.session_state.trabajo_ag = TrabajoAG(escenario, config, firma).iniciar()
                 st.rerun()
             except ValueError as exc:
                 st.error(str(exc))
@@ -345,7 +315,7 @@ def mostrar_aplicacion():
         mostrar_progreso()
         with st.expander("Cómo funciona la búsqueda"):
             st.write(
-                "p decide el orden; a reutiliza una barra abierta o abre otra; s selecciona la fuente completa; h elige una configuración compatible. NSGA-II compara C/T/F por rango y diversidad. J recomienda al terminar."
+                "p decide el orden; a reutiliza una barra abierta o abre otra; s selecciona la fuente completa; h elige una configuración compatible. NSGA-II compara C/T/F por rango y diversidad. La mayor aptitud A recomienda al terminar."
             )
     with resultados:
         resultado = st.session_state.get("ejecucion")
@@ -363,7 +333,5 @@ def mostrar_aplicacion():
             st.warning(
                 "Los pedidos o recursos cambiaron. Optimiza el lote para obtener resultados de estas entradas."
             )
-        elif pesos is None:
-            st.info("Corrige los porcentajes de recomendación en Configuración y ejecución.")
         else:
-            mostrar_resultados(resultado, pesos, int(Decimal(str(tarifa)) * 100))
+            mostrar_resultados(resultado, int(Decimal(str(tarifa)) * 100))

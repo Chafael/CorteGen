@@ -71,9 +71,10 @@ def _clave(posicion, cantidad):
     return (posicion + 0.5) / cantidad
 
 
-def heuristica_determinista(escenario):
+def heuristica_determinista(escenario, *, contexto=None):
     """Longitudes descendentes, primera abierta, fuente de menor desembolso, menor kerf."""
-    validar_escenario(escenario)
+    if contexto is None:
+        validar_escenario(escenario)
     barras = []
     estaciones = estaciones_iniciales(escenario)
     claves = [[0.0] * 4 for _ in escenario.piezas]
@@ -98,14 +99,21 @@ def heuristica_determinista(escenario):
         claves[i] = [_clave(paso, len(orden)), a, s, h]
         atender(escenario, pieza, barra, config, estaciones)
     vector = tuple(g for fila in claves for g in fila)
-    plan = decodificar(escenario, filas_desde_vector(vector, len(escenario.piezas)))
-    return ResultadoComparador((Individuo(0, vector, plan, evaluar(escenario, plan), 0),), 1)
+    plan = decodificar(
+        escenario, filas_desde_vector(vector, len(escenario.piezas)), contexto=contexto
+    )
+    evaluacion = (
+        _evaluar_construido(escenario, plan, contexto)
+        if contexto is not None
+        else evaluar(escenario, plan)
+    )
+    return ResultadoComparador((Individuo(0, vector, plan, evaluacion, 0),), 1)
 
 
 def enumerar_exacto(escenario, max_piezas=4, max_nodos=200000):
     """Todas las decisiones físicas y secuencias; nunca afirma exactitud al alcanzar un límite.
 
-    Los límites evitan una enumeración inadvertidamente enorme. No se poda por J:
+    Los límites evitan una enumeración inadvertidamente enorme. No se poda por A:
     el archivo final es el frente exacto del estado de estaciones de este escenario.
     """
     validar_escenario(escenario)

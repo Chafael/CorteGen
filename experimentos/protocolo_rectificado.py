@@ -1,7 +1,7 @@
 """Protocolo reproducible del modelo p/a/s/h: python -m experimentos.protocolo_rectificado.
 
 --piloto reduce P/G, conserva las 30 semillas y las seis familias. --sensibilidad
-agrega corridas independientes para tiempos, umbral y pesos. Nunca utiliza el
+agrega corridas independientes para tiempos y umbral. Nunca utiliza el
 constructor histórico ni atribuye optimalidad a una enumeración truncada.
 """
 
@@ -23,8 +23,8 @@ from cortegen.planificacion.comparacion import (
 )
 from cortegen.planificacion.dominio import BarraInventario, OfertaCompra
 from cortegen.planificacion.entrada_json import cargar_escenario
-from cortegen.planificacion.evaluacion import calcular_referencias, puntuar
-from cortegen.planificacion.evolucion import PESOS_BASE, ConfigAG, ejecutar_ag
+from cortegen.planificacion.evaluacion import aptitud, calcular_referencias
+from cortegen.planificacion.evolucion import ConfigAG, ejecutar_ag
 from cortegen.planificacion.reglas import validar_escenario
 from cortegen.planificacion.salidas import escenario_a_dict
 
@@ -96,7 +96,7 @@ def escenarios_del_protocolo():
 
 
 def variantes(escenario, sensibilidad=False):
-    yield "base", escenario, PESOS_BASE
+    yield "base", escenario
     if not sensibilidad:
         return
     for factor in (Decimal("0.5"), Decimal("2")):
@@ -108,7 +108,6 @@ def variantes(escenario, sensibilidad=False):
             yield (
                 f"{familia}_x{factor}",
                 replace(escenario, parametros=replace(escenario.parametros, **cambios)),
-                PESOS_BASE,
             )
     for factor in (Decimal("0.5"), Decimal("2")):
         corte = replace(
@@ -122,7 +121,7 @@ def variantes(escenario, sensibilidad=False):
                 for c in escenario.configuraciones
             ),
         )
-        yield f"corte_x{factor}", corte, PESOS_BASE
+        yield f"corte_x{factor}", corte
     for umbral in (150, 600):
         yield (
             f"umbral_{umbral}",
@@ -130,17 +129,11 @@ def variantes(escenario, sensibilidad=False):
                 escenario,
                 parametros=replace(escenario.parametros, umbral_remanente_cmm=umbral * 100),
             ),
-            PESOS_BASE,
         )
-    for etiqueta, pesos in [
-        ("prioridad_costo", ("0.7", "0.2", "0.1")),
-        ("prioridad_tiempo", ("0.2", "0.6", "0.2")),
-    ]:
-        yield etiqueta, escenario, tuple(Decimal(p) for p in pesos)
 
 
-def _fila(nombre, variante, metodo, semilla, resultado, referencias, pesos, duracion):
-    mejor = min(resultado.archivo, key=lambda i: (puntuar(i.evaluacion, referencias, pesos), i.id))
+def _fila(nombre, variante, metodo, semilla, resultado, referencias, duracion):
+    mejor = min(resultado.archivo, key=lambda i: (-aptitud(i.evaluacion, referencias), i.id))
     return dict(
         escenario=nombre,
         variante=variante,
@@ -150,7 +143,7 @@ def _fila(nombre, variante, metodo, semilla, resultado, referencias, pesos, dura
         C_centavos=mejor.evaluacion.costo_centavos,
         T_ms=mejor.evaluacion.tiempo_ms,
         F=mejor.evaluacion.fragmentacion,
-        J=str(puntuar(mejor.evaluacion, referencias, pesos)),
+        A=str(aptitud(mejor.evaluacion, referencias)),
         planes_archivados=len(resultado.archivo),
         vectores_archivados=len({i.objetivos for i in resultado.archivo}),
         computo_s=duracion,
@@ -167,13 +160,12 @@ def ejecutar_protocolo(config=ConfigAG(), semillas=range(42, 72), sensibilidad=F
     escenarios = escenarios_del_protocolo()
     entradas = []
     for original in escenarios:
-        for etiqueta, e, pesos in variantes(original, sensibilidad):
+        for etiqueta, e in variantes(original, sensibilidad):
             referencias = calcular_referencias(e)
             entradas.append(
                 dict(
                     nombre=original.descripcion,
                     variante=etiqueta,
-                    pesos=[str(p) for p in pesos],
                     referencias=asdict(referencias),
                     escenario=escenario_a_dict(e),
                 )
@@ -188,13 +180,12 @@ def ejecutar_protocolo(config=ConfigAG(), semillas=range(42, 72), sensibilidad=F
                     None,
                     heuristica,
                     referencias,
-                    pesos,
                     time.perf_counter() - inicio,
                 )
             )
             for seed in semillas:
                 inicio = time.perf_counter()
-                ag = ejecutar_ag(e, replace(config, semilla=seed), pesos_historial=pesos)
+                ag = ejecutar_ag(e, replace(config, semilla=seed))
                 filas.append(
                     _fila(
                         original.descripcion,
@@ -203,8 +194,7 @@ def ejecutar_protocolo(config=ConfigAG(), semillas=range(42, 72), sensibilidad=F
                         seed,
                         ag,
                         referencias,
-                        pesos,
-                        time.perf_counter() - inicio,
+                            time.perf_counter() - inicio,
                     )
                 )
                 inicio = time.perf_counter()
@@ -217,8 +207,7 @@ def ejecutar_protocolo(config=ConfigAG(), semillas=range(42, 72), sensibilidad=F
                         seed,
                         azar,
                         referencias,
-                        pesos,
-                        time.perf_counter() - inicio,
+                            time.perf_counter() - inicio,
                     )
                 )
             print(
@@ -230,18 +219,18 @@ def ejecutar_protocolo(config=ConfigAG(), semillas=range(42, 72), sensibilidad=F
         grupos.setdefault((f["escenario"], f["variante"], f["metodo"]), []).append(f)
     resumen = []
     for (nombre, variante, metodo), grupo in grupos.items():
-        valores = [float(f["J"]) for f in grupo]
+        valores = [float(f["A"]) for f in grupo]
         resumen.append(
             dict(
                 escenario=nombre,
                 variante=variante,
                 metodo=metodo,
                 repeticiones=len(grupo),
-                J_media=statistics.mean(valores),
-                J_mediana=statistics.median(valores),
-                J_desviacion=statistics.pstdev(valores),
-                J_min=min(valores),
-                J_max=max(valores),
+                A_media=statistics.mean(valores),
+                A_mediana=statistics.median(valores),
+                A_desviacion=statistics.pstdev(valores),
+                A_min=min(valores),
+                A_max=max(valores),
                 computo_mediano_s=statistics.median(f["computo_s"] for f in grupo),
             )
         )
@@ -271,7 +260,7 @@ def ejecutar_protocolo(config=ConfigAG(), semillas=range(42, 72), sensibilidad=F
         exacto=certificado,
         limites=[
             "La heurística evalúa un plan: no equivale al presupuesto evolutivo.",
-            "J compara recomendaciones; no mide por sí solo la cobertura del frente.",
+            "A compara recomendaciones; no mide por sí sola la cobertura del frente.",
             "No se compara contra el AG escalar histórico: su constructor es distinto.",
             "Solo la instancia marcada exhaustiva tiene un frente exacto certificado.",
         ],

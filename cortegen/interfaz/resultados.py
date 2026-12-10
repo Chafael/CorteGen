@@ -21,9 +21,9 @@ from cortegen.planificacion.salidas import (
 from .graficas import figura_plan, html_plan_3d
 
 
-def mostrar_resultados(resultado, pesos, tarifa_centavos_h):
+def mostrar_resultados(resultado, tarifa_centavos_h):
     escenario = resultado.escenario
-    alternativas = seleccionar_alternativas(resultado, pesos)
+    alternativas = seleccionar_alternativas(resultado)
     st.header("Resultados de la última ejecución")
     st.caption(
         f"{len(escenario.piezas)} piezas · {len({p.pedido_id for p in escenario.piezas})} pedidos · "
@@ -66,7 +66,7 @@ def mostrar_resultados(resultado, pesos, tarifa_centavos_h):
                         compra_MXN=a.individuo.evaluacion.costo_centavos / 100,
                         tiempo_s=a.individuo.evaluacion.tiempo_ms / 1000,
                         fragmentacion=a.individuo.evaluacion.fragmentacion,
-                        J=float(a.j),
+                        A=float(a.aptitud),
                     )
                     for a in alternativas
                 ]
@@ -78,7 +78,7 @@ def mostrar_resultados(resultado, pesos, tarifa_centavos_h):
         c1.metric("Compra adicional", f"${ind.evaluacion.costo_centavos / 100:,.2f}")
         c2.metric("Tiempo operativo", f"{ind.evaluacion.tiempo_ms / 1000:,.3f} s")
         c3.metric("Fragmentación", ind.evaluacion.fragmentacion)
-        c4.metric("Puntuación J", f"{alternativa.j:.12f}")
+        c4.metric("Aptitud A", f"{alternativa.aptitud:.12f}")
         if alternativa.objetivos_equivalentes:
             st.caption(
                 "Esta alternativa tiene decisiones físicas distintas y empata en C/T/F con otra mostrada."
@@ -152,14 +152,10 @@ def mostrar_resultados(resultado, pesos, tarifa_centavos_h):
                 ["planes_archivados", "vectores_archivados", "firmas_poblacion"]
             ]
         )
-        st.line_chart(historial.set_index("generacion")[["J_archivo"]])
+        st.line_chart(historial.set_index("generacion")[["A_archivo"]])
         st.caption(
-            f"J archivado se registró con pesos {tuple(str(p) for p in resultado.pesos_historial)}. Es un indicador de recomendación, no el criterio de selección."
+            "La mayor A del archivo resume el plan recomendado de cada generación; NSGA-II sigue seleccionando por rango y diversidad."
         )
-        if tuple(pesos) != resultado.pesos_historial:
-            st.info(
-                "La recomendación se recalculó con los pesos actuales. La búsqueda y su historial no se han vuelto a ejecutar."
-            )
         with st.expander("Parámetros y referencias de la ejecución"):
             st.json(
                 dict(
@@ -176,7 +172,7 @@ def mostrar_resultados(resultado, pesos, tarifa_centavos_h):
     d1, d2, d3 = st.columns(3)
     d1.download_button(
         "Ejecución completa (JSON)",
-        exportar_json(resultado, pesos),
+        exportar_json(resultado),
         "cortegen_ejecucion.json",
         "application/json",
     )
@@ -188,7 +184,7 @@ def mostrar_resultados(resultado, pesos, tarifa_centavos_h):
     )
     d3.download_button(
         "Reporte de alternativas (Excel)",
-        exportar_excel(resultado, pesos, tarifa_centavos_h),
+        exportar_excel(resultado, tarifa_centavos_h),
         "cortegen_resultados.xlsx",
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )

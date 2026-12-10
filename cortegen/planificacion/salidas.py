@@ -212,27 +212,25 @@ def escenario_a_dict(escenario: Escenario) -> dict:
     return {"schema_version": "1.1" if escenario.discos else "1.0", **_entrada(asdict(escenario))}
 
 
-def exportar_json(resultado, pesos) -> bytes:
-    alternativas = seleccionar_alternativas(resultado, pesos)
+def exportar_json(resultado) -> bytes:
+    alternativas = seleccionar_alternativas(resultado)
     datos = dict(
         schema_version="ejecucion-1.0",
         version_implementacion=__version__,
-        metodo="NSGA-II; recomendación posterior con J",
+        metodo="NSGA-II; recomendación posterior por mayor A con referencias FFD",
         escenario=escenario_a_dict(resultado.escenario),
         config=asdict(resultado.config),
         referencias=asdict(resultado.referencias),
-        pesos_recomendacion=[str(p) for p in pesos],
         evaluaciones=resultado.evaluaciones,
         generaciones_completadas=len(resultado.historial) - 1,
         tiempo_computo_s=resultado.tiempo_computo_s,
         motivo_parada=resultado.motivo_parada,
         historial=resultado.historial,
-        pesos_historial=[str(p) for p in resultado.pesos_historial],
         recomendados=[
             dict(
                 id=a.individuo.id,
                 etiqueta=a.etiqueta,
-                J=str(a.j),
+                A=str(a.aptitud),
                 equivalente=a.objetivos_equivalentes,
             )
             for a in alternativas
@@ -257,7 +255,7 @@ def _celda(valor):
     return valor
 
 
-def exportar_excel(resultado, pesos, tarifa_centavos_h=30000) -> bytes:
+def exportar_excel(resultado, tarifa_centavos_h=30000) -> bytes:
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
     from openpyxl.utils import get_column_letter
@@ -282,12 +280,12 @@ def exportar_excel(resultado, pesos, tarifa_centavos_h=30000) -> bytes:
                 45, max(14, max(len(str(c.value or "")) for c in col) + 2)
             )
 
-    alternativas = seleccionar_alternativas(resultado, pesos)
+    alternativas = seleccionar_alternativas(resultado)
     hoja(
         "Alternativas",
         [
             dict(
-                etiqueta=a.etiqueta, id=a.individuo.id, **asdict(a.individuo.evaluacion), J=str(a.j)
+                etiqueta=a.etiqueta, id=a.individuo.id, **asdict(a.individuo.evaluacion), A=str(a.aptitud)
             )
             for a in alternativas
         ],
@@ -323,7 +321,7 @@ def exportar_excel(resultado, pesos, tarifa_centavos_h=30000) -> bytes:
         "Reproduccion",
         [dict(parametro=k, valor=str(v)) for k, v in asdict(resultado.config).items()]
         + [dict(parametro="orden_objetivos", valor="C,T,F")]
-        + [dict(parametro=f"peso_{k}", valor=str(v)) for k, v in zip(("C", "T", "F"), pesos)],
+        + [dict(parametro="referencia", valor="FFD determinista; C/T/F")],
     )
     salida = io.BytesIO()
     libro.save(salida)

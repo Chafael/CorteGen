@@ -6,7 +6,7 @@ from cortegen.planificacion.evolucion import ejecutar_ag
 
 
 class TrabajoAG:
-    def __init__(self, escenario, config, pesos, firma):
+    def __init__(self, escenario, config, firma):
         self.firma = firma
         self.generaciones = config.generaciones
         self._cancelar = Event()
@@ -15,7 +15,7 @@ class TrabajoAG:
         self._generacion = -1
         self._resultado = None
         self._error = None
-        self._hilo = Thread(target=self._ejecutar, args=(escenario, config, pesos), daemon=True)
+        self._hilo = Thread(target=self._ejecutar, args=(escenario, config), daemon=True)
 
     def iniciar(self):
         self._hilo.start()
@@ -28,13 +28,12 @@ class TrabajoAG:
         with self._lock:
             self._generacion = generacion
 
-    def _ejecutar(self, escenario, config, pesos):
+    def _ejecutar(self, escenario, config):
         try:
             resultado = ejecutar_ag(
                 escenario,
                 config,
                 al_avanzar=self._progreso,
-                pesos_historial=pesos,
                 debe_cancelar=self._cancelar.is_set,
             )
             with self._lock:
