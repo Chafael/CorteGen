@@ -19,17 +19,17 @@ vigente se detalla en [RESTAURACION_MODELO.md](RESTAURACION_MODELO.md).
    IDs distintos, conservando pedido/cliente y precios de venta fijos.
 3. Se comprueba cobertura comercial bajo las herramientas disponibles. El
    precio o los objetivos no convierten una combinación incompatible en válida.
-4. Se fijan referencias C/T/F a partir de entradas y envolvente de eventos.
+4. Se evalúa un plan FFD determinista y se fijan sus referencias positivas C/T/F.
 5. Se crea un RNG local con la semilla; se generan P matrices de 4n reales.
 6. El constructor interpreta cada matriz, registra eventos y verifica el plan.
 7. Cada generación produce P hijos por torneo binario, cruza uniforme y mutación.
 8. La selección ambiental conserva P individuos desde padres+hijos por rango y
    crowding. El frente que no cabe se recorta por distancia y desempate sembrado.
 9. Cada individuo evaluado actualiza el archivo global de planes no dominados.
-10. Al terminar se elige el menor J del archivo y hasta dos alternativas diversas.
+10. Al terminar se elige el mayor A del archivo y hasta dos alternativas diversas.
 
 Los torneos comparan primero menor rango y después mayor distancia; empates
-completos se sortean. No utilizan A ni J. La cruza aplica probabilidad .90 a la
+completos se sortean. No utilizan A. La cruza aplica probabilidad .90 a la
 pareja y .50 por celda; el segundo hijo recibe el otro valor. La mutación
 reemplaza independientemente cada gen con probabilidad 1/(4n) por defecto.
 No se promete exactamente un gen cambiado ni mejora por cada hijo.
@@ -37,7 +37,7 @@ No se promete exactamente un gen cambiado ni mejora por cada hijo.
 Configuración inicial: P=100, G=200 y semilla=42. Se evalúan P(G+1)=20100
 individuos, incluyendo generación cero. Con P impar se sortea el hijo que queda
 antes de mutar/evaluar, sin evaluaciones adicionales ocultas. No se aplica el
-antiguo paro por 40 generaciones sin mejora de J. El archivo no participa en
+paro por estancamiento de A. El archivo no participa en
 los torneos y no se reserva además una plaza de élite escalar.
 
 ## Archivo y recomendación
@@ -53,34 +53,34 @@ apertura. Cambiar solo una clave inactiva no crea otra alternativa. Cada unidad
 de inventario conserva su identidad. El archivo no se limita a tres durante la
 búsqueda; ese número pertenece a la presentación.
 
-Las referencias son positivas y usan el orden (C,T,F). Para recomendar:
+Las referencias son positivas y usan el orden (C,T,F). Antes de iniciar el AG
+se construye un plan con piezas en orden descendente de longitud (FFD),
+respetando las compatibilidades del escenario. Sus C/T/F son las referencias;
+si C es cero se usa el precio comercial mínimo, y si F o T son cero se usa 1.
+Esta heurística no consume el generador aleatorio del AG. Para recomendar:
 
 ```text
-J = wC * C/C_ref + wT * T/T_ref + wF * F/F_ref
+A = 1/(1 + C/C_ref) × 1/(1 + F/F_ref) × 1/(1 + T/T_ref)
 ```
 
-Los pesos iniciales son .50/.30/.20. La segunda opción maximiza distancia al
-recomendado en el espacio normalizado; la tercera maximiza su menor distancia
-a los dos elegidos. Se usa distancia euclídea, sin mezclar MXN, ms y puntos sin
-normalización. Empates: menor J a doce decimales y después ID de descubrimiento.
-Esta regla de presentación no es crowding ni un requisito de NSGA-II.
+La mayor A recomienda. La segunda opción maximiza distancia al recomendado
+en el espacio normalizado; la tercera maximiza su menor distancia a los dos
+planes elegidos. Se usa distancia euclídea y se desempata por mayor A e ID.
+La regla de presentación no es crowding ni un requisito de NSGA-II.
 
 Si se encuentran menos de tres firmas, se informa la cantidad disponible. Si
 hay firmas diferentes con igual C/T/F, se indica el empate. No se inventan
 alternativas ni se etiqueta como óptimo global a lo mejor encontrado.
 
-Cambiar los pesos en la app vuelve a seleccionar sobre el mismo archivo. No
-genera nuevos individuos. El historial conserva el J archivado con los pesos
-de la ejecución original; la pantalla advierte si la recomendación actual usa
-otros. El mejor J de la población no está protegido. El mejor J del archivo no
-empeora con pesos no negativos fijos y el archivo sin recortes artificiales.
+El historial registra la mayor A del archivo. El archivo no se usa para
+seleccionar padres o supervivientes; A tampoco modifica la búsqueda.
 
 ## Navegación por pestañas
 
 La app mantiene cinco pestañas principales: Base de conocimiento (consulta y
 selección/importación del escenario), Inventario (existencias editables), Pedidos
 (captura/generación del lote), Configuración y ejecución (recursos activos,
-tiempos, AG, recomendación y ejecución) y Resultados (ejecución vigente).
+tiempos, AG y ejecución) y Resultados (ejecución vigente).
 Los widgets tienen claves estables y permanecen montados en las pestañas:
 consultar otra vista no descarta las ediciones ni vuelve a lanzar el algoritmo.
 
@@ -118,7 +118,7 @@ deshabilitar configuraciones, respetando la instalación inicial de cada máquin
 Las compatibilidades y mínimos permanecen como datos del escenario.
 
 Los cambios de pedidos, inventario, herramientas o tiempos invalidan la visualización del
-resultado previo; es necesario optimizar de nuevo. Cambiar pesos o tarifa no
+resultado previo; es necesario optimizar de nuevo. Cambiar la tarifa no
 altera los planes y permite recalcular la recomendación o el informe económico.
 Modificar población/generaciones/semilla prepara la siguiente ejecución; los
 parámetros de la última se conservan y pueden consultarse con los resultados.
@@ -137,9 +137,9 @@ parámetros de la última se conservan y pueden consultarse con los resultados.
 - Cotización con precio de venta fijo. Las compras se reparten por longitud
   entregada de cada pedido en cada barra; el cargo operativo se reparte por
   tiempo atribuido y los centavos restantes por mayor resto, con empate por ID.
-- Evolución de mínimos/promedios de C/T/F, diversidad, tamaño del archivo y J
+- Evolución de mínimos/promedios de C/T/F, diversidad, tamaño del archivo y A
   archivado. No se juntan mínimos de distintos planes en un individuo ficticio.
-- JSON con escenario, configuración, pesos, referencias, historial y todos los
+- JSON con escenario, configuración, referencias, historial y todos los
   planes completos del archivo; CSV de la hoja elegida y Excel de alternativas.
 
 El JSON exportado se puede volver a buscar por consola con `--optimizar`, que
@@ -155,12 +155,12 @@ objetivo. El tiempo de cómputo se muestra por separado de T.
 
 Las pruebas verifican recorte sin protección escalar, rango antes de distancia,
 archivo completo, deduplicación, P impar, reproducción por semilla, independencia
-respecto de pesos y escasez real de alternativas. Otras pruebas comprueban
+respecto de A y escasez real de alternativas. Otras pruebas comprueban
 pedidos conjuntos, reparto exacto de centavos, kerf de las figuras, importación,
 exportación y repetición de un JSON por consola.
 
 `tests/test_app_planificacion.py` recorre la pantalla real mediante AppTest:
-optimizar, cambiar alternativa, abrir 3D, generar varios pedidos, cambiar pesos
+optimizar, cambiar alternativa, abrir 3D, generar varios pedidos
 sin otra búsqueda, rechazar falta de herramientas y evitar resultados obsoletos.
 Las pruebas anteriores siguen ejecutándose sobre sus módulos y app histórica.
 

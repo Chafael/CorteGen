@@ -4,7 +4,7 @@
 
 # Restauración del modelo y cierre de la revisión
 
-Esta versión conserva las cuatro claves p/a/s/h y NSGA-II con J posterior.
+Esta versión conserva las cuatro claves p/a/s/h y NSGA-II con A posterior.
 Recupera datos y comprobaciones omitidas durante la integración. No reintroduce
 niveles de calidad ni una sustitución automática por material «superior».
 
@@ -112,7 +112,7 @@ que no existían ni modifican las cuentas de los ejemplos publicados.
 ## Ejecución y cancelación
 
 La búsqueda se ejecuta en un trabajador de la sesión con su escenario
-inmutable, configuración, pesos iniciales y firma de entradas. Ese trabajador
+inmutable, configuración y firma de entradas. Ese trabajador
 no llama a Streamlit. La interfaz consulta el progreso y permite seguir
 navegando. No puede iniciar otra búsqueda mientras el trabajo esté activo.
 
@@ -126,8 +126,8 @@ la cancelación; el botón no interrumpe un corte o evaluación a medias.
 
 Cambiar entradas mientras se busca no cambia el escenario del trabajador. Al
 terminar, la firma impide presentar sus resultados como si pertenecieran a las
-entradas nuevas. Cambiar pesos o tarifa puede recalcular la recomendación o el
-informe sobre el archivo de la búsqueda realizada.
+entradas nuevas. Cambiar la tarifa puede recalcular el informe sobre el
+archivo de la búsqueda realizada.
 
 El JSON de una corrida cancelada registra el presupuesto solicitado y las
 generaciones completadas. La consola reproduce por defecto las generaciones
@@ -158,10 +158,10 @@ heurística procesa longitudes descendentes, primera barra abierta factible,
 fuente de menor desembolso y configuración de menor kerf. Evalúa un único plan:
 se informa ese presupuesto y no se lo oculta como otra población evolutiva.
 
-Se exportan corridas individuales, escenarios completos, referencias, pesos,
-semillas, parámetros, huellas SHA-256 de los módulos, C/T/F del plan de menor J,
+Se exportan corridas individuales, escenarios completos, referencias,
+semillas, parámetros, huellas SHA-256 de los módulos, C/T/F del plan de mayor A,
 diversidad y tiempos de cómputo. El resumen contiene media, mediana, desviación,
-mínimo y máximo de J. Comparar solo J no mide toda la calidad multiobjetivo.
+mínimo y máximo de A. Comparar solo A no mide toda la calidad multiobjetivo.
 
 La enumeración exacta recorre decisiones físicas y secuencias con los mismos
 estados de estaciones y fuentes. Reconstruye claves que reproducen sus planes.
@@ -169,14 +169,11 @@ Solo certifica su frente cuando termina exhaustivamente; si alcanza el límite
 de tamaño o nodos, produce un error explícito, no un certificado parcial.
 
 `--sensibilidad` agrega experimentos independientes: tiempos de manipulación,
-cambios y corte ×0.5/×2; umbral de remanente 150/300/600 mm; pesos base,
-prioridad al costo y prioridad al tiempo. Cada escenario recalcula referencias
-antes de buscar. Cambiar pesos después de una sola búsqueda no sustituye este
-experimento.
+cambios y corte ×0.5/×2; umbral de remanente 150/300/600 mm; Cada escenario recalcula referencias antes de buscar.
 
 La evidencia del piloto se guarda en `resultados/rectificado`. No demuestra
 superioridad universal del AG: con este presupuesto pequeño, la heurística
-puede conseguir un menor J y deben conservarse esos resultados. La versión
+puede conseguir un mayor A y deben conservarse esos resultados. La versión
 completa y la sensibilidad completa quedan disponibles mediante los comandos;
 no se afirma haber ejecutado sus presupuestos si solo se entregan cifras del
 piloto.

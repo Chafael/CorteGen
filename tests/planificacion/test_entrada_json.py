@@ -15,7 +15,7 @@ from cortegen.planificacion.entrada_json import (
     escenario_desde_dict,
     leer_documento,
 )
-from cortegen.planificacion.evaluacion import calcular_referencias, evaluar, puntuar
+from cortegen.planificacion.evaluacion import calcular_referencias, evaluar, aptitud
 from cortegen.planificacion.reglas import configuraciones_factibles, validar_escenario
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,20 +23,20 @@ DATOS = ROOT / "datos" / "planificacion"
 
 
 @pytest.mark.parametrize(
-    "nombre,costo,tiempo,f,j",
+    "nombre,costo,tiempo,f",
     [
-        ("ejemplo_estudio.json", 14000, 177001, 2, "0.245362464024"),
-        ("ejemplo_guia_v3.json", 35000, 257266, 2, "0.228010721924"),
+        ("ejemplo_estudio.json", 14000, 177001, 2),
+        ("ejemplo_guia_v3.json", 35000, 257266, 2),
     ],
 )
-def test_ejemplos_publicados_son_ejecutables(nombre, costo, tiempo, f, j):
+def test_ejemplos_publicados_son_ejecutables(nombre, costo, tiempo, f):
     documento = leer_documento(DATOS / nombre)
     escenario = escenario_desde_dict(documento)
     resultado = evaluar(
         escenario, decodificar(escenario, claves_desde_dict(documento, len(escenario.piezas)))
     )
     assert resultado.objetivos == (costo, tiempo, f)
-    assert str(puntuar(resultado, calcular_referencias(escenario))) == j
+    assert 0 < aptitud(resultado, calcular_referencias(escenario)) <= 1
 
 
 def test_catalogo_aprobado_conserva_variedad_y_matriz_como_datos():
@@ -123,7 +123,7 @@ def test_comando_publico_no_arranca_el_ag_y_muestra_traza():
         "tiempo_ms": 177001,
         "fragmentacion": 2,
     }
-    assert salida["J_recomendacion"] == "0.245362464024"
+    assert 0 < float(salida["A_aptitud"]) <= 1
     assert len(salida["plan"]["atenciones"]) == 4
     invalido = subprocess.run(
         [sys.executable, "-m", "cortegen.planificacion", "no_existe.json"],

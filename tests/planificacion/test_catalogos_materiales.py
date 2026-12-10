@@ -12,7 +12,7 @@ from cortegen.planificacion.catalogos import CompatibilidadMaterial, Material
 from cortegen.planificacion.compatibilidad import material_compatible
 from cortegen.planificacion.constructor import decodificar
 from cortegen.planificacion.entrada_json import cargar_escenario, escenario_desde_dict
-from cortegen.planificacion.evolucion import PESOS_BASE, ConfigAG, ejecutar_ag
+from cortegen.planificacion.evolucion import ConfigAG, ejecutar_ag
 from cortegen.planificacion.pedidos import construir_lote, lineas_del_escenario
 from cortegen.planificacion.reglas import fuente_factible, validar_escenario
 from cortegen.planificacion.salidas import (
@@ -43,13 +43,13 @@ def test_catalogos_restaurados_y_procedencia_sobreviven_exportacion(base):
     assert doc["schema_version"] == "1.1"
     assert escenario_desde_dict(json.loads(json.dumps(doc))) == base
     r = ejecutar_ag(base, ConfigAG(6, 1))
-    salida = json.loads(exportar_json(r, PESOS_BASE))
+    salida = json.loads(exportar_json(r))
     assert len(salida["escenario"]["procedencia"]["fuentes"]) == len(base.procedencia.fuentes)
     assert all(
         f["aleacion"] == "6061" and f["temple"] == "T6" for f in hoja_corte(base, r.archivo[0].plan)
     )
     assert all(b["material"] == "6061-T6" for b in tabla_barras(base, r.archivo[0].plan))
-    wb = load_workbook(io.BytesIO(exportar_excel(r, PESOS_BASE)))
+    wb = load_workbook(io.BytesIO(exportar_excel(r)))
     assert {"Materiales", "Fuentes documentales", "Procedencia"} <= set(wb.sheetnames)
 
 

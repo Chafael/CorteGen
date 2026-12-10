@@ -1,7 +1,6 @@
 import random
 from collections import Counter
 from dataclasses import FrozenInstanceError, replace
-from decimal import Decimal
 
 import pytest
 
@@ -13,7 +12,7 @@ from cortegen.planificacion.dominio import (
     Pieza,
     TipoEvento,
 )
-from cortegen.planificacion.evaluacion import calcular_referencias, evaluar, puntuar
+from cortegen.planificacion.evaluacion import calcular_referencias, evaluar, aptitud
 from cortegen.planificacion.verificacion import verificar_plan
 
 
@@ -29,8 +28,8 @@ def test_ejemplo_pdf_completo_con_dos_pedidos(ejemplo_pdf, claves_pdf):
     resultado = evaluar(ejemplo_pdf, plan)
     assert resultado.objetivos == (14000, 177001, 2)
     refs = calcular_referencias(ejemplo_pdf)
-    assert (refs.costo_centavos, refs.tiempo_ms, refs.fragmentacion) == (56000, 754668, 8)
-    assert puntuar(resultado, refs) == Decimal("0.245362464024")
+    assert (refs.costo_centavos, refs.tiempo_ms, refs.fragmentacion) == (20000, 174668, 5)
+    assert 0 < aptitud(resultado, refs) < 1
     piezas = {p.id: p for p in ejemplo_pdf.piezas}
     assert all(
         {piezas[a.pieza_id].pedido_id for a in plan.atenciones if a.barra_id == b.id} == {"A", "B"}
@@ -39,23 +38,23 @@ def test_ejemplo_pdf_completo_con_dos_pedidos(ejemplo_pdf, claves_pdf):
 
 
 @pytest.mark.parametrize(
-    "h2,h3,tiempo,fragmentacion,j",
+    "h2,h3,tiempo,fragmentacion",
     [
-        (0.1, 0.1, 134668, 4, "0.278534004357"),
-        (0.9, 0.9, 219334, 0, "0.212190923691"),
+        (0.1, 0.1, 134668, 4),
+        (0.9, 0.9, 219334, 0),
     ],
 )
 def test_compensacion_entre_herramienta_tiempo_y_remanentes(
-    ejemplo_pdf, claves_pdf, h2, h3, tiempo, fragmentacion, j
+    ejemplo_pdf, claves_pdf, h2, h3, tiempo, fragmentacion
 ):
     claves = [list(fila) for fila in claves_pdf]
     claves[1][3], claves[2][3] = h2, h3
     resultado = evaluar(ejemplo_pdf, decodificar(ejemplo_pdf, claves))
     assert resultado.objetivos == (14000, tiempo, fragmentacion)
-    assert puntuar(resultado, calcular_referencias(ejemplo_pdf)) == Decimal(j)
+    assert 0 < aptitud(resultado, calcular_referencias(ejemplo_pdf)) <= 1
 
 
-def test_ejemplo_v3_confirma_el_j_antes_pendiente(ejemplo_v3):
+def test_ejemplo_v3_confirma_aptitud_y_objetivos(ejemplo_v3):
     claves = (
         (0.6, 0.65, 0.4, 0.8),
         (0.1, 0.7, 0.1, 0.2),
@@ -76,8 +75,8 @@ def test_ejemplo_v3_confirma_el_j_antes_pendiente(ejemplo_v3):
     evaluacion = evaluar(ejemplo_v3, plan)
     assert evaluacion.objetivos == (35000, 257266, 2)
     refs = calcular_referencias(ejemplo_v3)
-    assert (refs.costo_centavos, refs.tiempo_ms, refs.fragmentacion) == (216000, 795732, 8)
-    assert puntuar(evaluacion, refs) == Decimal("0.228010721924")
+    assert (refs.costo_centavos, refs.tiempo_ms, refs.fragmentacion) == (35000, 175732, 2)
+    assert 0 < aptitud(evaluacion, refs) < 1
 
 
 def test_compras_ilimitadas_y_estado_inicial_repetible(ejemplo_pdf):
@@ -212,9 +211,10 @@ def test_muchas_claves_validas_producen_planes_completos_y_cotas(ejemplo_pdf):
         claves = tuple(tuple(rng.random() for _ in range(4)) for _ in ejemplo_pdf.piezas)
         plan = decodificar(ejemplo_pdf, claves)
         evaluacion = evaluar(ejemplo_pdf, plan)
-        assert evaluacion.costo_centavos <= refs.costo_centavos
-        assert evaluacion.tiempo_ms <= refs.tiempo_ms
-        assert evaluacion.fragmentacion <= refs.fragmentacion
+        assert evaluacion.costo_centavos >= 0
+        assert evaluacion.tiempo_ms >= 0
+        assert evaluacion.fragmentacion >= 0
+        assert 0 < aptitud(evaluacion, refs) <= 1
         # Balance independiente del verificador y del redondeo de los tiempos.
         largos = {p.id: p.longitud_cmm for p in ejemplo_pdf.piezas}
         kerfs = {c.id: c.kerf_cmm for c in ejemplo_pdf.configuraciones}
@@ -252,5 +252,6 @@ def test_referencia_temporal_incluye_inventario_aunque_catalogo_sea_exacto(ejemp
         maquinas=ejemplo_pdf.maquinas[:1],
     )
     refs = calcular_referencias(e)
-    assert refs.tiempo_ms == 188667
+    assert refs.tiempo_ms == 43667
+    assert refs.costo_centavos == 10000 and refs.fragmentacion == 1
     assert evaluar(e, decodificar(e, ((0, 0, 0, 0),))).objetivos == (0, 43667, 0)

@@ -14,7 +14,7 @@ from cortegen.planificacion.entrada_json import (
     documento_desde_json,
     escenario_desde_dict,
 )
-from cortegen.planificacion.evolucion import PESOS_BASE, ConfigAG, ejecutar_ag
+from cortegen.planificacion.evolucion import ConfigAG, ejecutar_ag
 from cortegen.planificacion.pedidos import (
     construir_lote,
     expandir_lineas,
@@ -100,11 +100,11 @@ def test_hoja_y_graficas_respetan_kerf_por_corte_y_orden_global(ejemplo_pdf, cla
 
 def test_descargas_contienen_planes_y_datos_reproducibles(ejemplo_pdf):
     r = ejecutar_ag(ejemplo_pdf, ConfigAG(poblacion=8, generaciones=2))
-    salida = json.loads(exportar_json(r, PESOS_BASE))
+    salida = json.loads(exportar_json(r))
     assert salida["evaluaciones"] == 24 and len(salida["archivo"]) == len(r.archivo)
     assert escenario_desde_dict(salida["escenario"]) == ejemplo_pdf
     assert all("plan" in i and "claves" in i for i in salida["archivo"])
-    wb = load_workbook(io.BytesIO(exportar_excel(r, PESOS_BASE)))
+    wb = load_workbook(io.BytesIO(exportar_excel(r)))
     assert {
         "Alternativas",
         "1 Cortes",
@@ -120,7 +120,7 @@ def test_descargas_contienen_planes_y_datos_reproducibles(ejemplo_pdf):
 def test_consola_reproduce_el_archivo_exportado(ejemplo_pdf, tmp_path):
     resultado = ejecutar_ag(ejemplo_pdf, ConfigAG(poblacion=5, generaciones=2))
     ruta = tmp_path / "ejecucion.json"
-    ruta.write_bytes(exportar_json(resultado, PESOS_BASE))
+    ruta.write_bytes(exportar_json(resultado))
     proceso = subprocess.run(
         [sys.executable, "-m", "cortegen.planificacion", str(ruta), "--optimizar"],
         cwd=Path(__file__).resolve().parents[2],

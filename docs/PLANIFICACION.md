@@ -8,7 +8,7 @@ Este núcleo implementa el modelo de cortes acordado y alimenta el motor NSGA-II
 población y sin depender del motor anterior.
 
 **Estado:** integrado con NSGA-II y la interfaz actual `app.py`. La búsqueda
-utiliza rango y distancia; J recomienda después sobre planes completos
+utiliza rango y distancia; A recomienda después sobre planes completos
 archivados. La interfaz previa se conserva en `app_anterior.py`, con pruebas de
 regresión separadas. Consulta [AG e interfaz](AG_INTERFAZ.md) para el flujo actual.
 
@@ -32,16 +32,14 @@ importes son centavos MXN, las longitudes centésimas de mm y las duraciones ms.
 genética. El campo `esperado` de los ejemplos es información de estudio, no un
 resultado que el programa copie ni una regla que altere la evaluación.
 
-| Ejemplo | C en MXN | T en segundos | F | J |
+| Ejemplo | C en MXN | T en segundos | F | A |
 | --- | ---: | ---: | ---: | ---: |
-| PDF de estudio, plan mixto | 140.00 | 177.001 | 2 | 0.245362464024 |
-| Guía técnica v3 | 350.00 | 257.266 | 2 | 0.228010721924 |
+| PDF de estudio, plan mixto | 140.00 | 177.001 | 2 | 0.208690319495 |
+| Guía técnica v3 | 350.00 | 257.266 | 2 | 0.101462362413 |
 
 El primer ejemplo usa configuraciones hipotéticas para estudiar compensaciones.
 El segundo usa P06, C01 y C02 del contrato anterior y confirma su cuenta numérica.
-La actualización NSGA-II + J conserva esa cuenta de recomendación, pero cambia
-los mecanismos de búsqueda, supervivencia y archivo: los criterios escalares
-antiguos no se incorporan aquí.
+La búsqueda NSGA-II compara C/T/F por rango y diversidad. A solo elige la recomendación del archivo.
 
 ## Arquitectura y dependencias
 
@@ -55,7 +53,7 @@ inyección, repositorios ficticios ni clases de servicio sin responsabilidad.
 | `simulacion.py` | Transiciones de barra/estación y eventos, sobre estado local. |
 | `constructor.py` | Caso de uso determinista que interpreta p/a/s/h. |
 | `verificacion.py` | Integridad de recursos, piezas y reproducción de la traza. |
-| `evaluacion.py` | C/T/F, referencias previas y puntuación J posterior. |
+| `evaluacion.py` | C/T/F, referencias previas y aptitud A posterior. |
 | `entrada_json.py` | Adaptador de entrada: JSON a entidades y conversión de unidades. |
 | `__main__.py` | Entrada por consola y salida JSON. |
 
@@ -73,7 +71,7 @@ from cortegen.planificacion.entrada_json import (
     leer_documento, escenario_desde_dict, claves_desde_dict,
 )
 from cortegen.planificacion.evaluacion import (
-    evaluar, calcular_referencias, puntuar,
+    evaluar, calcular_referencias, aptitud,
 )
 
 datos = leer_documento("datos/planificacion/ejemplo_estudio.json")
@@ -83,7 +81,7 @@ referencias = calcular_referencias(escenario)  # una vez antes de evolucionar
 plan = decodificar(escenario, claves)
 resultado = evaluar(escenario, plan)
 print(resultado.objetivos)  # (14000, 177001, 2), en orden C/T/F
-print(puntuar(resultado, referencias))
+print(aptitud(resultado, referencias))
 ```
 
 `filas_desde_vector` convierte explícitamente un vector por filas de tamaño 4n
@@ -145,17 +143,14 @@ suman. Los tiempos de corte y avances son supuestos académicos, no mediciones
 de fabricante. Viruta y remanentes se derivan de los cortes; no son genes ni
 se agrega otro objetivo de viruta.
 
-Las referencias se calculan del escenario antes de la población: C_ref suma el
-mayor precio comercial individualmente factible para cada pieza; T_ref suma el
-mayor corte factible desde fuentes completas más una envolvente de eventos;
-F_ref es 2n con las penalizaciones base. Si se cambian parámetros, la envolvente
-usa máximo(carga, recarga), un ajuste, una sujeción, un traslado y un cambio de
-disco por pieza; F_ref usa la mayor penalización por barra. No se actualizan
-referencias según individuos, FFD ni generaciones.
+Las referencias se calculan antes de crear la población mediante un plan FFD
+determinista que respeta compatibilidades. C_ref, T_ref y F_ref son sus objetivos;
+si C es cero se usa el precio de la oferta más barata, y si T o F son cero se
+usa 1 como unidad positiva. No se actualizan durante la evolución.
 
-`puntuar` calcula J = .50 C/C_ref + .30 T/T_ref + .20 F/F_ref, a doce decimales.
-No selecciona padres ni supervivientes. El futuro motor NSGA-II utilizará
-dominancia y crowding; J servirá para la recomendación sobre el archivo.
+`aptitud` calcula A = 1/(1+C/C_ref) × 1/(1+F/F_ref) × 1/(1+T/T_ref).
+La mayor A recomienda un plan del archivo no dominado. Torneos y supervivencia
+siguen usando dominancia y diversidad.
 
 ## Datos de referencia y límites de este incremento
 

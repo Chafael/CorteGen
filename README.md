@@ -27,7 +27,7 @@ La navegación se divide en cinco pestañas:
 | **Base de conocimiento** | Consulta perfiles, compras ilimitadas, herramientas, máquinas, compatibilidad y tiempos de referencia. Aquí también se elige o importa el escenario. |
 | **Inventario** | Edita barras completas: ID/prefijo, perfil, longitud y cantidad. Cada unidad conserva una identidad física. |
 | **Pedidos** | Captura las líneas del lote o genera varios pedidos de ejemplo. |
-| **Configuración y ejecución** | Habilita herramientas, ajusta tiempos, parámetros del AG, pesos y tarifa. Revisa el resumen y pulsa **Optimizar lote**. |
+| **Configuración y ejecución** | Habilita herramientas, ajusta tiempos, parámetros del AG y tarifa. Revisa el resumen y pulsa **Optimizar lote**. |
 | **Resultados** | Elige una alternativa y consulta sus distintas representaciones y descargas. |
 
 El flujo habitual es **Pedidos → Configuración y ejecución → Resultados**;
@@ -41,7 +41,7 @@ Para abrir el visor: **Resultados → Visualización 3D → Mostrar vista 3D**.
 
 Modificar pedidos, inventario, herramientas o tiempos requiere otra búsqueda;
 se ocultan los resultados anteriores con un aviso de entradas cambiadas.
-Cambiar pesos o tarifa recalcula la recomendación o cotización sin ejecutar
+Cambiar la tarifa recalcula la cotización sin ejecutar
 el AG. Los parámetros iniciales son P=100, G=200, semilla=42; puedes reducirlos
 para probar la interfaz.
 
@@ -82,18 +82,18 @@ Detalle y límites: [restauración del modelo](docs/RESTAURACION_MODELO.md) y
 Se minimizan C (compra adicional), T (tiempo operativo simulado) y F
 (fragmentación final: un punto por remanente largo y dos por pequeño).
 NSGA-II utiliza rango de no dominación y distancia de amontonamiento para elegir
-padres y supervivientes. No protege la antigua aptitud A ni el menor J durante
+padres y supervivientes. No protege un máximo escalar de A durante
 la evolución.
 
 El archivo conserva planes completos no dominados encontrados durante toda la
-búsqueda. **J = .50 C/C_ref + .30 T/T_ref + .20 F/F_ref** recomienda sobre ese
+búsqueda. **A = 1/(1+C/C_ref) × 1/(1+F/F_ref) × 1/(1+T/T_ref)** recomienda por su mayor valor sobre ese
 archivo. Las otras dos opciones se eligen por separación normalizada, sin
 rellenar con copias cuando se encuentran menos de tres planes físicos.
 
 Las compras tienen disponibilidad ilimitada y cada unidad se cobra una vez. El
 inventario inicial contiene barras completas limitadas. Los sobrantes aparecen
 durante el plan y son reutilizables. Ningún plan ahorra entregando menos piezas.
-Las referencias se fijan antes de crear la población y no se recalculan durante
+Las referencias proceden de un plan FFD determinista y se fijan antes de crear la población y no se recalculan durante
 la evolución. Todos los individuos parten del mismo inventario inicial.
 
 Pérdidas, costos y eventos se comprueban en unidades exactas: centésimas de mm,
@@ -132,7 +132,7 @@ de cómputo se mide aparte y puede cambiar; no pertenece a T.
 | `cortegen/interfaz/` | Pantallas y figuras; invoca los casos de uso. |
 | `cortegen/planificacion/dominio.py`, `reglas.py` | Datos y restricciones del modelo. |
 | `constructor.py`, `simulacion.py`, `verificacion.py` | Construcción, estados y traza operativa. |
-| `evaluacion.py` | C/T/F, referencias y J posterior. |
+| `evaluacion.py` | C/T/F, referencias FFD y A posterior. |
 | `evolucion.py`, `recomendacion.py` | NSGA-II, archivo completo y elección final. |
 | `pedidos.py`, `salidas.py`, `entrada_json.py` | Adaptadores de pedidos, reportes y JSON. |
 | `cortegen/operadores.py`, `dominancia.py` | Operadores y comparación reutilizables. |

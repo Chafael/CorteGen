@@ -41,7 +41,7 @@ def test_capturar_lote_optimizar_y_revisar_alternativas():
     sin_errores(app)
     r = app.session_state["ejecucion"]
     assert r.evaluaciones == 48 and len({p.pedido_id for p in r.escenario.piezas}) == 2
-    assert {"Compra adicional", "Tiempo operativo", "Fragmentación", "Puntuación J"} <= {
+    assert {"Compra adicional", "Tiempo operativo", "Fragmentación", "Aptitud A"} <= {
         m.label for m in app.metric
     }
     app.selectbox(key="plan_seleccionado").select("Alternativa 1").run()
@@ -60,20 +60,6 @@ def test_generar_varios_pedidos_y_optimizarlos_juntos():
     esperar_busqueda(app)
     sin_errores(app)
     assert len({p.pedido_id for p in app.session_state["ejecucion"].escenario.piezas}) == 3
-
-
-def test_cambiar_pesos_recomienda_sin_ejecutar_el_ag():
-    app = iniciar()
-    app.button(key="optimizar").click().run()
-    esperar_busqueda(app)
-    r = app.session_state["ejecucion"]
-    app.number_input(key="peso_C").set_value(10)
-    app.number_input(key="peso_T").set_value(70)
-    app.number_input(key="peso_F").set_value(20)
-    app.run()
-    sin_errores(app)
-    assert app.session_state["ejecucion"] == r
-    assert any("recalculó" in x.value for x in app.info)
 
 
 def test_herramientas_no_disponibles_rechazan_el_lote():
@@ -100,11 +86,10 @@ def test_cambiar_pedidos_no_muestra_resultados_antiguos_como_nuevos():
     assert not next(t for t in app.tabs if t.label == "Resultados").metric
 
 
-def test_porcentajes_invalidos_no_permiten_buscar():
+def test_recomendacion_usa_aptitud_sin_porcentajes():
     app = iniciar()
-    app.number_input(key="peso_C").set_value(90).run()
-    assert app.button(key="optimizar").disabled
-    assert any("sumar 100" in x.value for x in app.error)
+    assert "peso_C" not in [n.key for n in app.number_input]
+    assert not app.button(key="optimizar").disabled
 
 
 def pestaña(app, nombre):

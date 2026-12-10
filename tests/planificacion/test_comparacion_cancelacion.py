@@ -61,11 +61,11 @@ def test_cancelacion_retorna_generaciones_completas_y_archivo_reproducible(ejemp
     assert r.archivo == completo.archivo and r.historial == completo.historial
     for i in r.archivo:
         verificar_plan(ejemplo_pdf, i.plan)
-    assert json.loads(exportar_json(r, r.pesos_historial))["generaciones_completadas"] == 2
+    assert json.loads(exportar_json(r))["generaciones_completadas"] == 2
 
 
 def test_trabajo_cancelable_conserva_escenario_inmutable(ejemplo_pdf):
-    t = TrabajoAG(ejemplo_pdf, ConfigAG(12, 200), ("0.5", "0.3", "0.2"), "firma")
+    t = TrabajoAG(ejemplo_pdf, ConfigAG(12, 200), "firma")
     t.cancelar()
     t.iniciar()
     assert t.esperar(10)
@@ -80,11 +80,8 @@ def test_protocolo_cubre_seis_familias_y_sensibilidades_independientes():
     assert len(escenarios) == 6
     e = escenarios[0]
     cambios = list(variantes(e, True))
-    assert len(cambios) == 11
-    assert any(
-        etiqueta == "prioridad_costo" and str(pesos[0]) == "0.7" for etiqueta, _, pesos in cambios
-    )
-    for _, escenario, _ in cambios:
+    assert len(cambios) == 9
+    for _, escenario in cambios:
         for ind in heuristica_determinista(escenario).archivo:
             verificar_plan(escenario, ind.plan)
     assert e == escenarios[0]

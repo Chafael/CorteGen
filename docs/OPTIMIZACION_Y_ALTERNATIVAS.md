@@ -21,8 +21,8 @@ todo el archivo, sin repetir el mismo ID. La función pública `evaluar` sigue
 verificando los planes externos: una importación o plan adulterado no se acepta
 por utilizar la ruta rápida del AG.
 
-El registro de J archivado calcula sobre vectores distintos, sin recalcular la
-misma puntuación por cada firma equivalente. La búsqueda aleatoria utiliza
+El registro de A archivada calcula sobre vectores distintos, sin recalcular la
+misma aptitud por cada firma equivalente. La búsqueda aleatoria utiliza
 la misma preparación y evaluación de planes construidos, para evitar atribuir
 al algoritmo una ventaja de implementación del constructor.
 

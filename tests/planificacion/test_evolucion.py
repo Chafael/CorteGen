@@ -1,6 +1,5 @@
 import random
 from dataclasses import replace
-from decimal import Decimal
 
 import pytest
 
@@ -60,21 +59,19 @@ def test_presupuesto_reproduccion_y_planes_completos(ejemplo_pdf, p):
     assert a.evaluaciones == p * 5 and len(a.poblacion) == p and len(a.historial) == 5
     assert a.poblacion == b.poblacion and a.archivo == b.archivo and a.historial == b.historial
     assert a.p_mutacion_usada == 1 / 16
-    assert all(x["J_archivo"] >= y["J_archivo"] for x, y in zip(a.historial, a.historial[1:]))
+    assert all(x["A_archivo"] <= y["A_archivo"] for x, y in zip(a.historial, a.historial[1:]))
     for i in a.poblacion + a.archivo:
         verificar_plan(ejemplo_pdf, i.plan)
         assert all(0 <= v < 1 for v in i.claves)
     assert len({firma_fisica(i.plan) for i in a.archivo}) == len(a.archivo)
 
 
-def test_pesos_no_modifican_la_busqueda(ejemplo_pdf):
+def test_aptitud_no_modifica_la_busqueda(ejemplo_pdf):
     config = ConfigAG(poblacion=12, generaciones=5, semilla=2)
     a = ejecutar_ag(ejemplo_pdf, config)
-    b = ejecutar_ag(
-        ejemplo_pdf, config, pesos_historial=(Decimal(".1"), Decimal(".8"), Decimal(".1"))
-    )
+    b = ejecutar_ag(ejemplo_pdf, config)
     assert a.poblacion == b.poblacion and a.archivo == b.archivo
-    assert seleccionar_alternativas(a)[0].j == min(x.j for x in seleccionar_alternativas(a))
+    assert seleccionar_alternativas(a)[0].aptitud == max(x.aptitud for x in seleccionar_alternativas(a))
 
 
 def test_una_sola_solucion_no_rellena_con_repetidos(ejemplo_pdf):
